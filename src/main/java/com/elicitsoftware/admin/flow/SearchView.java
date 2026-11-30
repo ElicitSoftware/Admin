@@ -130,6 +130,13 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
     private String activeActionAccessCode = null;
     /** Tracks the current action value for the active row. */
     private String activeActionValue = null;
+    /**
+     * Whether the active row is among the rows the grid last drew: cleared whenever the grid is
+     * about to redraw them all, and set again by the row itself if it is drawn. A choice on a row
+     * that a search, a sort or a page change took out of the list must not hold the automatic
+     * refresh back (UC-002 BR-190).
+     */
+    private boolean activeActionRowListed = false;
 
     /**
      * Constructs a new SearchView.
@@ -563,6 +570,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
             // Set value only if this is the active row
             if (activeActionAccessCode != null && activeActionAccessCode.equals(accessCode)) {
                 actionComboBox.setValue(activeActionValue);
+                activeActionRowListed = true;
             }
 
             Button submitButton = new Button(getTranslation("searchView.action.btnSubmit"));
@@ -588,6 +596,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
                     }
                     activeActionAccessCode = accessCode;
                     activeActionValue = value;
+                    activeActionRowListed = true;
                     if (!actionLayout.getChildren().anyMatch(c -> c.equals(submitButton))) {
                         actionLayout.add(submitButton);
                     }
@@ -641,6 +650,9 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
 
         // Set the data provider here
         subjectGrid.setDataProvider(pagingDataProvider);
+        // Both redraw every row, after which only a row that is drawn again counts as listed (BR-190).
+        pagingDataProvider.addDataProviderListener(e -> activeActionRowListed = false);
+        subjectGrid.addSortListener(e -> activeActionRowListed = false);
 
         paginationControls.onPageChanged(() -> subjectGrid.getDataProvider().refreshAll());
 
@@ -649,10 +661,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
         // ui.access() on a detached UI after navigation.
         refreshTask = scheduler.scheduleAtFixedRate(() -> {
             if (ui != null) {
-                ui.access(() -> {
-                    // Replace existing data
-                    pagingDataProvider.refreshAll();
-                });
+                ui.access(this::autoRefresh);
             }
         }, 0, 10, TimeUnit.SECONDS);
 
@@ -867,6 +876,20 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
      */
     String departmentLabel(Status status) {
         return status.isAutoRegistered() ? getTranslation("searchView.filter.autoRegistered") : status.getDepartmentName();
+    }
+
+    /**
+     * The scheduled refresh (UC-002 step 7), skipped while a listed row has an action chosen and
+     * not yet submitted (BR-190). Refreshing redraws the action column, which discards the row's
+     * Submit button on the server while the browser still shows it; the console has no server
+     * push, so the click that follows would arrive for a button that no longer exists and be
+     * dropped without a word.
+     */
+    void autoRefresh() {
+        if (activeActionAccessCode != null && activeActionRowListed) {
+            return;
+        }
+        pagingDataProvider.refreshAll();
     }
 
     /**

@@ -21,7 +21,7 @@
 4. The user optionally narrows the results by department, access code, first name, last name, email, or phone and submits the search.
 5. The system resets to the first page and displays the matching subjects.
 6. The user pages through and sorts the results.
-7. The system automatically refreshes the list periodically so progress stays current.
+7. The system automatically refreshes the list periodically so progress stays current, except while a row action is waiting to be submitted (BR-190).
 
 ## Alternative Flows
 
@@ -81,8 +81,12 @@ Access code, first name, last name, and email filters match case-insensitively a
 
 A respondent Survey auto-registered from an unrecognized access code (Survey UC-001 A2, `accessCode.autoRegister`) has no subject row and so no department, no name and no contact details. The list still shows it, identified by its access code and status, with "Auto-registered" where the department would be. It holds no personal data, so it is visible to every console user regardless of their departments (an exception to BR-005): the department filter offers "Auto-registered" to everyone, and "All Departments" includes these respondents. Its row offers the report and the export, but not editing (UC-003) or email (UC-004).
 
+### BR-190: A chosen row action is not refreshed away
+
+While a listed row has an action chosen and not yet submitted, the automatic refresh is skipped: redrawing the list would discard the row's Submit button before the click arrives, and the action would silently not run. The refresh resumes on the next tick after the action is submitted or cleared, or once the row is no longer listed (after a search, a sort or a page change). A search the user submits always refreshes the list.
+
 ---
 
 ## Reference
 
-Derived from `SearchView`, `StatusDataSource`, the `survey.status` view (`V0.0.1__CREATE_ADMIN_SCHEMA.sql`), and `Status`. BR-181 (Admin #96): `V0.0.27__Status_Auto_Registered.sql` makes the view start from `survey.respondents` and left-join the subject and its department, so an auto-registered respondent is a row with no department; its `id` is the respondent's id negated, so it can never equal a subject's.
+Derived from `SearchView`, `StatusDataSource`, the `survey.status` view (`V0.0.1__CREATE_ADMIN_SCHEMA.sql`), and `Status`. BR-181 (Admin #96): `V0.0.27__Status_Auto_Registered.sql` makes the view start from `survey.respondents` and left-join the subject and its department, so an auto-registered respondent is a row with no department; its `id` is the respondent's id negated, so it can never equal a subject's. BR-190 (Admin #235): `SearchView.autoRefresh`.
