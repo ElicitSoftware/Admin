@@ -861,6 +861,73 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         assertTrue(refreshes[0] >= 1, "the scheduled task refreshes the grid through ui.access");
     }
 
+    // ---- the automatic refresh and a chosen row action (UC-002 BR-190) --------------------------
+
+    /** How many times the grid's data is refreshed by one automatic refresh that has come due. */
+    private int refreshesOfOneAutomaticRefresh() {
+        int[] refreshes = {0};
+        var registration = grid().getDataProvider().addDataProviderListener(e -> refreshes[0]++);
+        try {
+            view.autoRefresh();
+        } finally {
+            registration.remove();
+        }
+        return refreshes[0];
+    }
+
+    @Test
+    void given_anActionChosen_when_theAutomaticRefreshIsDue_then_theListIsLeftAloneAndSubmitStillRuns() {
+        buildWithRows("elicit_user");
+        HorizontalLayout cell = actionCell(0);
+        actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
+        Button submit = submit(cell);
+
+        assertEquals(0, refreshesOfOneAutomaticRefresh(),
+                "a refresh would discard the Submit button the user is about to click (BR-190)");
+        test(submit).click();
+        assertEquals(List.of("AAA111"), emailed);
+
+        assertEquals(1, refreshesOfOneAutomaticRefresh(), "the refresh resumes once the action is submitted");
+    }
+
+    @Test
+    void given_theChosenActionCleared_when_theAutomaticRefreshIsDue_then_theListIsRefreshed() {
+        buildWithRows("elicit_user");
+        ComboBox<String> box = actionBox(actionCell(0));
+        box.setValue(SearchView.ACTION_SEND_EMAIL);
+        box.clear();
+
+        assertEquals(1, refreshesOfOneAutomaticRefresh(), "nothing is waiting to be submitted (BR-190)");
+    }
+
+    @Test
+    void given_theActiveRowNoLongerListedAfterASearch_when_theAutomaticRefreshIsDue_then_theListIsRefreshed() {
+        buildWithRows("elicit_user");
+        actionBox(actionCell(0)).setValue(SearchView.ACTION_SEND_EMAIL);
+
+        // The search no longer finds the row the action was chosen on.
+        data.rows.remove(0);
+        data.total = 1;
+        test(byId(view, "search-button", Button.class)).click();
+        actionCell(0);
+
+        assertEquals(1, refreshesOfOneAutomaticRefresh(),
+                "a choice on a row that left the list does not hold the refresh back (BR-190)");
+    }
+
+    @Test
+    void given_theActiveRowStillListedAfterASearch_when_theAutomaticRefreshIsDue_then_theListIsLeftAlone() {
+        buildWithRows("elicit_user");
+        actionBox(actionCell(0)).setValue(SearchView.ACTION_SEND_EMAIL);
+
+        test(byId(view, "search-button", Button.class)).click();
+        HorizontalLayout redrawn = actionCell(0);
+        assertEquals(SearchView.ACTION_SEND_EMAIL, actionBox(redrawn).getValue(), "the choice survives the search");
+
+        assertEquals(0, refreshesOfOneAutomaticRefresh(),
+                "the redrawn row's Submit button is still waiting (BR-190)");
+    }
+
     @Test
     void given_theView_when_detached_then_theRefreshTaskIsCancelledAndTheSchedulerStopped() {
         buildWithRows("elicit_user");
