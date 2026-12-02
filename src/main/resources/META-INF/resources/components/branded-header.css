@@ -33,6 +33,15 @@
     box-sizing: border-box;
 }
 
+/* The header runs edge to edge, as it does in Survey and Author. Aura insets the navbar by
+   default (1.5vmin above and at both ends), which left a strip of the page background above
+   and beside the bar. */
+vaadin-app-layout {
+    --vaadin-app-layout-navbar-padding-top: 0px;
+    --vaadin-app-layout-navbar-padding-inline-start: 0px;
+    --vaadin-app-layout-navbar-padding-inline-end: 0px;
+}
+
 /* Default brand styling - uses brand header variables for all brands */
 .branded-header {
     background: var(--brand-header-background);
