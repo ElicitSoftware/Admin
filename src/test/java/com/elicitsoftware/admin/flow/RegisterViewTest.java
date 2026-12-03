@@ -12,6 +12,7 @@ package com.elicitsoftware.admin.flow;
  */
 
 import com.elicitsoftware.model.Department;
+import com.elicitsoftware.request.AddRequest;
 import com.elicitsoftware.model.User;
 import com.elicitsoftware.test.DepartmentFixtures;
 import com.elicitsoftware.test.PostgresTestResource;
@@ -20,7 +21,9 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.ComponentUtil;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.ListItem;
+import com.vaadin.flow.component.html.Pre;
 import com.vaadin.flow.component.html.UnorderedList;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.server.VaadinSession;
@@ -32,10 +35,16 @@ import jakarta.enterprise.inject.spi.CDI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.elicitsoftware.admin.flow.ResultDialogSupport.detailsIn;
 import static com.elicitsoftware.admin.flow.ResultDialogSupport.errorsIn;
@@ -246,5 +255,80 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
         assertEquals(EXPECTED_COLUMNS.size(),
                 find(Span.class, view).withClassName("inline-name").all().size(),
                 "each documented CSV column name should carry the inline-name class");
+    }
+
+    // ---- one field list, one order (Admin#193) --------------------------------------------------
+
+    /** The keys of a JSON example's first object, in the order written. */
+    private static List<String> keysOfFirstObject(String json) {
+        String first = json.substring(json.indexOf('{'), json.indexOf('}'));
+        List<String> keys = new ArrayList<>();
+        Matcher matcher = Pattern.compile("\"(\\w+)\"\\s*:").matcher(first);
+        while (matcher.find()) {
+            keys.add(matcher.group(1));
+        }
+        return keys;
+    }
+
+    private List<String> preTexts() {
+        return find(Pre.class, view).all().stream().map(Pre::getText).toList();
+    }
+
+    /**
+     * UC-010 BR-191: the request class declares the nine fields in the order of a CSV row, so
+     * what a client reads in the code is what the Register page shows.
+     */
+    @Test
+    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    void addRequestDeclaresItsFieldsInTheCsvColumnOrder() {
+        List<String> declared = Arrays.stream(AddRequest.class.getDeclaredFields())
+                .filter(f -> !f.isSynthetic() && !Modifier.isStatic(f.getModifiers()))
+                .map(Field::getName).toList();
+
+        assertEquals(EXPECTED_COLUMNS, declared);
+    }
+
+    /**
+     * UC-010 BR-191: the single and bulk request body examples on the Register page name the same
+     * nine fields, in the same order, as the CSV header shown beside them.
+     */
+    @Test
+    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    void jsonExamplesListTheFieldsInTheCsvHeaderOrder() {
+        List<String> pres = preTexts();
+        String csvHeader = pres.stream().filter(t -> t.startsWith("surveyId,") && !t.contains("\n"))
+                .findFirst().orElseThrow(() -> new AssertionError("no CSV header shown: " + pres));
+        List<String> csvColumns = List.of(csvHeader.split(","));
+        assertEquals(EXPECTED_COLUMNS, csvColumns);
+
+        String single = pres.stream().filter(t -> t.startsWith("{") && t.contains("\"surveyId\"")
+                && !t.contains("statuses")).findFirst().orElseThrow(() -> new AssertionError("no single example"));
+        assertEquals(csvColumns, keysOfFirstObject(single), "the single request body example");
+
+        String bulk = pres.stream().filter(t -> t.startsWith("[")).findFirst()
+                .orElseThrow(() -> new AssertionError("no bulk example"));
+        assertEquals(csvColumns, keysOfFirstObject(bulk), "the first record of the bulk example");
+
+        // The second record leaves the optional fields out; what it has keeps the same order.
+        List<String> second = keysOfFirstObject(bulk.substring(bulk.indexOf('}') + 1));
+        assertFalse(second.isEmpty());
+        assertEquals(csvColumns.stream().filter(second::contains).toList(), second,
+                "the second record of the bulk example");
+    }
+
+    /**
+     * UC-003 BR-192: the registration form shows Department, then Survey, then the other seven
+     * fields in the order of a CSV row; the order of the form's components is the tab order.
+     */
+    @Test
+    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    void registrationFormShowsDepartmentThenSurveyThenTheCsvOrder() {
+        FormLayout form = find(FormLayout.class, view).single();
+
+        List<String> ids = form.getChildren().map(c -> c.getId().orElse("?")).toList();
+
+        assertEquals(List.of("register-department", "register-survey", "register-xid", "register-first-name",
+                "register-last-name", "register-middle-name", "register-dob", "register-email",
+                "register-phone"), ids);
     }
 }

@@ -17,8 +17,8 @@
 ## Main Success Scenario
 
 1. The user opens the registration view.
-2. The system presents a form with a department selector scoped to the user's departments (pre-selected if the user has exactly one).
-3. The user enters the subject's first name, last name, and email, and optionally middle name, date of birth, phone, and external ID.
+2. The system presents a form whose fields are, in order: department, survey, external ID, first name, last name, middle name, date of birth, email, phone (BR-192). The department selector is scoped to the user's departments (pre-selected if the user has exactly one).
+3. The user chooses the department and the survey, optionally enters the external ID, enters the first name and last name, optionally the middle name and date of birth, enters the email, and optionally the phone.
 4. The user saves the form.
 5. The system validates the entered values.
 6. The system confirms the external ID is not on the department's exclusion list.
@@ -133,6 +133,10 @@ Invitation/reminder messages are generated when a subject is first registered. U
 ### BR-174: The survey choice follows the department
 
 The form offers only the surveys of the department chosen in it (UC-006 BR-172), and refuses a save whose department does not have the survey chosen.
+
+### BR-192: The form follows the order of a CSV row
+
+The registration form shows its fields as department, survey, external ID, first name, last name, middle name, date of birth, email, phone, and that is its tab order. From the external ID on this is the order of a CSV row and of a JSON request (UC-010 BR-191). The first two are the other way round on the form only: department comes before survey because the survey choice offers the chosen department's surveys (BR-174). The request body examples the page shows for the registration API list the nine fields in the order of UC-010 BR-191.
 
 ### BR-175: A CSV upload names its survey on every row
 

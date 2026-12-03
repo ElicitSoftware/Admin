@@ -17,7 +17,7 @@
 
 ## Main Success Scenario
 
-1. The client submits one or more subject records (as a single object, an array, or a CSV file).
+1. The client submits one or more subject records (as a single object, an array, or a CSV file). Whatever the form, a record carries the same nine fields (BR-191).
 2. For each record, the system confirms the record's department has the record's survey (BR-177) and the external ID is not excluded for the department.
 3. The system confirms no subject with that external ID already exists in the department.
 4. The system generates a unique access code and creates a respondent (UC-015).
@@ -108,9 +108,27 @@
 
 Single-subject registration, batch registration and CSV import accept the `elicit_importer` role and no other. A person registers subjects on the Register page (UC-003), whose CSV upload is a console function under the user's own role and department assignments and not a use of this API.
 
+### BR-191: One record, the same nine fields in the same order
+
+A subject record carries nine fields, and every way of supplying one lists them in this order:
+
+| # | Field | Name in a JSON request and in the CSV header |
+|---|-------|-----------------------------------------------|
+| 1 | Survey ID | `surveyId` |
+| 2 | Department ID | `departmentId` |
+| 3 | External ID | `xid` |
+| 4 | First name | `firstName` |
+| 5 | Last name | `lastName` |
+| 6 | Middle name | `middleName` |
+| 7 | Date of birth | `dob` |
+| 8 | Email | `email` |
+| 9 | Phone | `phone` |
+
+A CSV row supplies them by position (BR-035). A JSON request, single or batch, names them, and the request class and every request body example the system shows list them in this order; JSON binds by name, so a request that sends them in another order is accepted as before. The Register page form follows the same order from the external ID on (UC-003 BR-192).
+
 ### BR-035: CSV column order
 
-A CSV row supplies fields in the order: survey ID, department ID, external ID, first name, last name, middle name, date of birth, email, phone. Lines beginning with `#` and blank lines are ignored.
+A CSV row supplies the nine fields of BR-191 by position, in that order: survey ID, department ID, external ID, first name, last name, middle name, date of birth, email, phone. Lines beginning with `#` and blank lines are ignored.
 
 ### BR-177: A record's department must have its survey
 
@@ -122,7 +140,7 @@ Every data row of a CSV upload carries its survey ID as the first column. An upl
 
 ### BR-036: CSV required fields
 
-Each CSV row requires a parseable survey ID and department ID, first name, last name, and email; date of birth accepts `yyyy-MM-dd` or `MM/dd/yyyy`.
+Of the nine fields (BR-191), each CSV row requires a parseable survey ID and department ID, first name, last name, and email; date of birth accepts `yyyy-MM-dd` or `MM/dd/yyyy`.
 
 ### BR-188: A record must satisfy the subject rules
 
