@@ -768,11 +768,12 @@ async function ensureSubject() {
   const exists = (await resultRows()).length > 0;
 
   await goto('/register');
-  if (await host('Survey').isVisible().catch(() => false)) {
-    await combo('Survey', SURVEY);
-  }
+  // Department first: the survey list offers only the chosen department's surveys (UC-003 BR-174).
   if (!(await host('Department').locator('input').first().inputValue())) {
     await combo('Department', DEPARTMENT.name);
+  }
+  if (await host('Survey').isVisible().catch(() => false)) {
+    await combo('Survey', SURVEY);
   }
   await fill('First name', SUBJECT.firstName);
   await fill('Last name', SUBJECT.lastName);
