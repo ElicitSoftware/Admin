@@ -779,7 +779,7 @@ async function ensureSubject() {
   await fill('Email', SUBJECT.email);
   await fill('Phone', SUBJECT.phone);
   await shot('10-register-subject', { marks: [
-    [2, host('Survey')], [3, host('First name')], [4, host('Email')], [5, host('External ID')],
+    [2, host('Department')], [3, host('External ID')], [4, host('First name')], [5, host('Email')],
     [6, byId('register-save-button')],
   ] });
 

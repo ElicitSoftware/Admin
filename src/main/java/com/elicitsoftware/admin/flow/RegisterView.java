@@ -307,7 +307,10 @@ public class RegisterView extends HorizontalLayout implements HasDynamicTitle, B
         xid.setId("register-xid");
         xid.addThemeVariants(TextFieldVariant.LUMO_SMALL);
 
-        formLayout.add(surveyComboBox, departmentComboBox, firstName, lastName, middleName, dob, email, phone, xid);
+        // UC-003 BR-192: department first, because the survey list depends on it, then the survey
+        // and the other seven fields in the order of a CSV row (UC-010 BR-191). The order added is
+        // the order shown and the tab order.
+        formLayout.add(departmentComboBox, surveyComboBox, xid, firstName, lastName, middleName, dob, email, phone);
 
         binder = new Binder<>(Subject.class);
 
@@ -958,13 +961,13 @@ public class RegisterView extends HorizontalLayout implements HasDynamicTitle, B
                 new Pre("{\n" +
                         "  \"surveyId\": 1,\n" +
                         "  \"departmentId\": 1,\n" +
+                        "  \"xid\": \"EXT001\",\n" +
                         "  \"firstName\": \"John\",\n" +
                         "  \"lastName\": \"Doe\",\n" +
                         "  \"middleName\": \"Michael\",\n" +
                         "  \"dob\": \"1990-01-15\",\n" +
                         "  \"email\": \"john.doe@email.com\",\n" +
-                        "  \"phone\": \"123-456-7890\",\n" +
-                        "  \"xid\": \"EXT001\"\n" +
+                        "  \"phone\": \"123-456-7890\"\n" +
                         "}"),
                 // i18n:ignore-end
 
@@ -984,21 +987,21 @@ public class RegisterView extends HorizontalLayout implements HasDynamicTitle, B
                         "  {\n" +
                         "    \"surveyId\": 1,\n" +
                         "    \"departmentId\": 1,\n" +
+                        "    \"xid\": \"EXT001\",\n" +
                         "    \"firstName\": \"John\",\n" +
                         "    \"lastName\": \"Doe\",\n" +
                         "    \"middleName\": \"Michael\",\n" +
                         "    \"dob\": \"1990-01-15\",\n" +
                         "    \"email\": \"john.doe@email.com\",\n" +
-                        "    \"phone\": \"123-456-7890\",\n" +
-                        "    \"xid\": \"EXT001\"\n" +
+                        "    \"phone\": \"123-456-7890\"\n" +
                         "  },\n" +
                         "  {\n" +
                         "    \"surveyId\": 1,\n" +
                         "    \"departmentId\": 1,\n" +
+                        "    \"xid\": \"EXT002\",\n" +
                         "    \"firstName\": \"Jane\",\n" +
                         "    \"lastName\": \"Smith\",\n" +
-                        "    \"email\": \"jane.smith@email.com\",\n" +
-                        "    \"xid\": \"EXT002\"\n" +
+                        "    \"email\": \"jane.smith@email.com\"\n" +
                         "  }\n" +
                         "]"),
                 // i18n:ignore-end

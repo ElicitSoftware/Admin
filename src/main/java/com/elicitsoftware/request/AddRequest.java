@@ -41,13 +41,18 @@ import java.time.LocalDate;
  * - Date of birth should be a reasonable date (not future dates)
  * - External ID (xid) should be unique within the survey context
  * <p>
+ * The nine fields are declared in the order of a CSV row's columns (UC-010 BR-191,
+ * {@code CsvImportService}): survey, department, external ID, first, last and middle name, date
+ * of birth, email, phone. JSON binds by name, so a client may send them in any order; the order
+ * here is the one the documentation shows.
+ * <p>
  * Usage example:
  * <pre>
  * {@code
  * AddRequest request = new AddRequest();
  * request.surveyId = 12345;
- * request.xid = "EXT-ID-001";
  * request.departmentId = 42;
+ * request.xid = "EXT-ID-001";
  * request.firstName = "John";
  * request.lastName = "Doe";
  * request.middleName = "Michael";
@@ -109,6 +114,20 @@ public class AddRequest {
     public int surveyId;
 
     /**
+     * The unique identifier of the department this participant is affiliated with.
+     * <p>
+     * This field establishes the organizational context for the participant,
+     * which may affect:
+     * - Data access permissions and privacy settings
+     * - Reporting and analytics groupings
+     * - Workflow routing and approval processes
+     * - Administrative oversight and management
+     * <p>
+     * The department ID must reference a valid, active department in the system.
+     */
+    public int departmentId;
+
+    /**
      * External identifier for cross-system participant tracking.
      * <p>
      * This field allows integration with external systems by providing a way
@@ -125,20 +144,6 @@ public class AddRequest {
      * participant entries when integrating with external data sources.
      */
     public String xid;
-
-    /**
-     * The unique identifier of the department this participant is affiliated with.
-     * <p>
-     * This field establishes the organizational context for the participant,
-     * which may affect:
-     * - Data access permissions and privacy settings
-     * - Reporting and analytics groupings
-     * - Workflow routing and approval processes
-     * - Administrative oversight and management
-     * <p>
-     * The department ID must reference a valid, active department in the system.
-     */
-    public int departmentId;
 
     /**
      * The participant's first name.
