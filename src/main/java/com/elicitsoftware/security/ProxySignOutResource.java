@@ -19,11 +19,11 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.core.Response;
 
-import java.net.URI;
 import java.util.Locale;
 
 /**
@@ -65,9 +65,9 @@ public class ProxySignOutResource {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
         if (proxyHeader.logoutUrl().isPresent()) {
-            return Response.seeOther(URI.create(proxyHeader.logoutUrl().get())).build();
+            return redirect(proxyHeader.logoutUrl().get()).build();
         }
-        return Response.seeOther(URI.create(SIGNED_OUT_PATH)).cookie(mark(true)).build();
+        return redirect(SIGNED_OUT_PATH).cookie(mark(true)).build();
     }
 
     /**
@@ -118,7 +118,15 @@ public class ProxySignOutResource {
         if (!proxyHeader.isEnabled()) {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return Response.seeOther(URI.create("/")).cookie(mark(false)).build();
+        return redirect("/").cookie(mark(false)).build();
+    }
+
+    /**
+     * A 303 to exactly this address. {@code Response.seeOther} would resolve a path against the
+     * REST root, turning {@code /} into {@code /api/}; the header is set as written instead.
+     */
+    private static Response.ResponseBuilder redirect(String location) {
+        return Response.status(Response.Status.SEE_OTHER).header(HttpHeaders.LOCATION, location);
     }
 
     /** The signed-out mark: set until the browser closes, or expired at once. */

@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -42,7 +41,7 @@ class ProxySignOutTest {
         Response response = given().redirects().follow(false)
                 .header(ProxyHeaderTestProfile.HEADER, "admin")
                 .when().get(ProxySignOutResource.SIGN_OUT_PATH);
-        response.then().statusCode(303).header("Location", endsWith(ProxySignOutResource.SIGNED_OUT_PATH));
+        response.then().statusCode(303).header("Location", locatedAt(ProxySignOutResource.SIGNED_OUT_PATH));
         assertNotNull(response.getCookie(ProxyHeader.SIGNED_OUT_COOKIE));
     }
 
@@ -55,7 +54,7 @@ class ProxySignOutTest {
         given().redirects().follow(false).header(ProxyHeaderTestProfile.HEADER, "admin")
                 .cookie(ProxyHeader.SIGNED_OUT_COOKIE, "1")
                 .when().get(ADMIN_ONLY)
-                .then().statusCode(303).header("Location", endsWith(ProxySignOutResource.SIGNED_OUT_PATH));
+                .then().statusCode(303).header("Location", locatedAt(ProxySignOutResource.SIGNED_OUT_PATH));
     }
 
     /** A4 step 3 / BR-200: the page is reached without signing in, names no one, offers the way back. */
@@ -74,7 +73,13 @@ class ProxySignOutTest {
     void signingInAgainRemovesTheMark() {
         Response response = given().redirects().follow(false).cookie(ProxyHeader.SIGNED_OUT_COOKIE, "1")
                 .when().get(ProxySignOutResource.SIGN_IN_AGAIN_PATH);
-        response.then().statusCode(303).header("Location", endsWith("/"));
+        response.then().statusCode(303).header("Location", locatedAt("/"));
         assertEquals(0, response.getDetailedCookie(ProxyHeader.SIGNED_OUT_COOKIE).getMaxAge());
+    }
+
+    /** The redirect's path is exactly {@code path}, whether the Location is absolute or not. */
+    private static org.hamcrest.Matcher<String> locatedAt(String path) {
+        return org.hamcrest.Matchers.anyOf(org.hamcrest.Matchers.equalTo(path),
+                org.hamcrest.Matchers.matchesPattern("^https?://[^/]+" + java.util.regex.Pattern.quote(path) + "$"));
     }
 }

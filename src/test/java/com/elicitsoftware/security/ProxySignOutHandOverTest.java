@@ -20,7 +20,6 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.endsWith;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /** UC-033 A4 step 2 / BR-201: with the gatekeeper's sign-out address named, Logout goes there. */
@@ -32,7 +31,13 @@ class ProxySignOutHandOverTest {
     @Test
     void signingOutHandsOverToTheGatekeeper() {
         Response response = given().redirects().follow(false).when().get(ProxySignOutResource.SIGN_OUT_PATH);
-        response.then().statusCode(303).header("Location", endsWith(ProxyHeaderTestProfile.WithLogoutUrl.LOGOUT_URL));
+        response.then().statusCode(303).header("Location", locatedAt(ProxyHeaderTestProfile.WithLogoutUrl.LOGOUT_URL));
         assertNull(response.getCookie(ProxyHeader.SIGNED_OUT_COOKIE));
+    }
+
+    /** The redirect's path is exactly {@code path}, whether the Location is absolute or not. */
+    private static org.hamcrest.Matcher<String> locatedAt(String path) {
+        return org.hamcrest.Matchers.anyOf(org.hamcrest.Matchers.equalTo(path),
+                org.hamcrest.Matchers.matchesPattern("^https?://[^/]+" + java.util.regex.Pattern.quote(path) + "$"));
     }
 }
