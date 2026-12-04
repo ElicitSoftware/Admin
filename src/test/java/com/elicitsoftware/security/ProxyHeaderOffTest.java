@@ -29,6 +29,15 @@ class ProxyHeaderOffTest {
     @Inject
     ProxyHeader proxyHeader;
 
+    /** UC-033 BR-197: the sign-out pages do not exist without the header. */
+    @Test
+    void theSignOutPagesAnswerNotFound() {
+        for (String path : new String[]{ProxySignOutResource.SIGN_OUT_PATH, ProxySignOutResource.SIGNED_OUT_PATH,
+                ProxySignOutResource.SIGN_IN_AGAIN_PATH}) {
+            given().redirects().follow(false).when().get(path).then().statusCode(404);
+        }
+    }
+
     @Test
     void theHeaderIsIgnored() {
         assertFalse(proxyHeader.isEnabled());

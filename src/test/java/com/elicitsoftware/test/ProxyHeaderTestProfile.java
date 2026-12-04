@@ -32,6 +32,20 @@ public class ProxyHeaderTestProfile implements QuarkusTestProfile {
                 "elicit.authorization.mode", "DATABASE");
     }
 
+    /** The same, behind a gatekeeper with a sign-out address of its own (UC-033 BR-201). */
+    public static class WithLogoutUrl extends ProxyHeaderTestProfile {
+        /** The gatekeeper's sign-out address. */
+        public static final String LOGOUT_URL = "/oauth2/sign_out";
+
+        @Override
+        public Map<String, String> getConfigOverrides() {
+            return Map.of(
+                    "elicit.auth.header", HEADER,
+                    "elicit.authorization.mode", "DATABASE",
+                    "elicit.auth.logout-url", LOGOUT_URL);
+        }
+    }
+
     /** The same, with a trust list that does not cover the tests' loopback address (UC-033 A1). */
     public static class Untrusted extends ProxyHeaderTestProfile {
         @Override

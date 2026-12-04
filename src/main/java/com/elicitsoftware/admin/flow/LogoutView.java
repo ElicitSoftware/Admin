@@ -17,6 +17,7 @@ import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Route;
 import com.elicitsoftware.security.ProxyHeader;
+import com.elicitsoftware.security.ProxySignOutResource;
 import com.vaadin.flow.server.VaadinSession;
 import jakarta.inject.Inject;
 import jakarta.annotation.security.PermitAll;
@@ -106,10 +107,11 @@ public class LogoutView extends VerticalLayout implements BeforeEnterObserver {
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         if (proxyHeader != null && proxyHeader.isEnabled()) {
-            // UC-033 A4: there is no identity provider to sign out of; the proxy in front keeps its
-            // own sign-in, as it does for every application behind it.
+            // UC-033 A4: there is no identity provider to sign out of, and the proxy in front keeps
+            // sending its header; the sign-out page marks this browser so that header is ignored,
+            // or hands over to the gatekeeper's own sign-out.
             VaadinSession.getCurrent().close();
-            com.vaadin.flow.component.UI.getCurrent().getPage().setLocation("/");
+            com.vaadin.flow.component.UI.getCurrent().getPage().setLocation(ProxySignOutResource.SIGN_OUT_PATH);
             return;
         }
         VaadinSession.getCurrent().close();

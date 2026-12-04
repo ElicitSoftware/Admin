@@ -51,6 +51,10 @@ public class ProxyHeaderAuthentication implements HttpAuthenticationMechanism {
         if (!proxyHeader.isEnabled()) {
             return Uni.createFrom().nullItem();
         }
+        if (signedOut(context)) {
+            // A4 / BR-199: this browser signed out; the gatekeeper's header no longer counts.
+            return Uni.createFrom().nullItem();
+        }
         String username = context.request().getHeader(proxyHeader.name().get());
         if (username == null || username.isBlank()) {
             // A2: no name, no sign-in.
@@ -82,10 +86,19 @@ public class ProxyHeaderAuthentication implements HttpAuthenticationMechanism {
 
     @Override
     public Uni<ChallengeData> getChallenge(RoutingContext context) {
+        if (!proxyHeader.isEnabled()) {
+            return Uni.createFrom().nullItem();
+        }
+        if (signedOut(context)) {
+            // A4: a signed-out browser is shown the signed-out page, which offers the way back in.
+            return Uni.createFrom().item(new ChallengeData(303, "Location", ProxySignOutResource.SIGNED_OUT_PATH));
+        }
         // With the header named, a request without it is answered 401: the proxy is where people sign in.
-        return proxyHeader.isEnabled()
-                ? Uni.createFrom().item(new ChallengeData(401, null, null))
-                : Uni.createFrom().nullItem();
+        return Uni.createFrom().item(new ChallengeData(401, null, null));
+    }
+
+    private static boolean signedOut(RoutingContext context) {
+        return context.request().getCookie(ProxyHeader.SIGNED_OUT_COOKIE) != null;
     }
 
     @Override
