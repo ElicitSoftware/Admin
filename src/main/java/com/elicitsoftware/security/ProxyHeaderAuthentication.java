@@ -101,6 +101,17 @@ public class ProxyHeaderAuthentication implements HttpAuthenticationMechanism {
         return context.request().getCookie(ProxyHeader.SIGNED_OUT_COOKIE) != null;
     }
 
+    /**
+     * Above the identity provider's mechanism, so that while the header is named this mechanism's
+     * challenge is the one sent: the signed-out page for a marked browser, 401 otherwise. Without
+     * it the two share the default priority and the order is not fixed. With no header named this
+     * mechanism neither authenticates nor challenges, so its rank changes nothing.
+     */
+    @Override
+    public int getPriority() {
+        return DEFAULT_PRIORITY + 1000;
+    }
+
     @Override
     public Set<Class<? extends AuthenticationRequest>> getCredentialTypes() {
         return Set.of(TrustedAuthenticationRequest.class);
