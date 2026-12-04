@@ -7,6 +7,7 @@ actor "Integration Client" as importer
 actor "OIDC Provider" as oidc
 actor "Scheduler" as scheduler
 actor "Report Service" as reportsvc
+actor "Trusted Proxy" as proxy
 actor "Survey Application" as surveyapp
 
 rectangle "Elicit Admin" {
@@ -24,7 +25,7 @@ rectangle "Elicit Admin" {
     usecase "UC-008\nManage Users" as UC008
     usecase "UC-016\nManage User Role Assignments" as UC016
     usecase "UC-032\nManage Import Clients" as UC032
-    usecase "UC-033\nSign In from an Access File" as UC033
+    usecase "UC-033\nSign In Through a Trusted Proxy" as UC033
 
     ' --- Integration and data lifecycle ---
     usecase "UC-010\nRegister Subjects via Integration API" as UC010
@@ -83,7 +84,8 @@ admin --> UC007
 admin --> UC008
 admin --> UC016
 admin --> UC032
-admin --> UC033
+user --> UC033
+proxy --> UC033
 UC033 ..> UC016 : <<include>>\n(roles come from the database)
 admin --> UC009
 admin --> UC011

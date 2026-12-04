@@ -15,7 +15,7 @@
 ## Main Success Scenario
 
 1. The user opens the diagnostics view, either from the OIDC entry of the System section (administrators, FR-026) or by its address.
-2. The system displays the current identity's details: principal name, whether the identity is anonymous, the full set of roles, how the session signed in (identity provider or access file, UC-033), the authorization mode (BR-193), whether roles came from the identity provider or the database, the checks for the admin and user roles, and the identity and access tokens, masked to their last four characters (BR-142).
+2. The system displays the current identity's details: principal name, whether the identity is anonymous, the full set of roles, how the session signed in (identity provider or a trusted proxy's header, UC-033), the authorization mode (BR-193), whether roles came from the identity provider or the database, the checks for the admin and user roles, and the identity and access tokens, masked to their last four characters (BR-142).
 3. The user reads the information to diagnose an access issue.
 
 ## Alternative Flows
