@@ -326,6 +326,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `debugView.user` | User: {0} | Debug page (diagnostics) · label in a monospace block | 40 | params: {0} = user name |
 | `debugView.isAnonymous` | Is Anonymous: {0} | Debug page (diagnostics) · label | 40 | params: {0} = true/false |
 | `debugView.roles` | Roles: {0} | Debug page (diagnostics) · label | 40 | params: {0} = role list identical |
+| `debugView.authorizationMode` | Authorization Mode: {0} | Debug page (diagnostics) · label (where roles may come from) | 40 | params: {0} = OIDC or DATABASE, a setting value that stays as it is |
 | `debugView.roleSource` | Role Source: {0} | Debug page (diagnostics) · label | 40 | params: {0} = source name |
 | `debugView.hasAdminRole` | Has elicit_admin: {0} | Debug page (diagnostics) · label; elicit_admin is a technical role name, keep it | 40 | params: {0} = true/false |
 | `debugView.hasUserRole` | Has elicit_user: {0} | Debug page (diagnostics) · label; elicit_user is a technical role name, keep it | 40 | params: {0} = true/false |
@@ -1062,6 +1063,7 @@ debugView.title=Debug Information
 debugView.user=User: {0}
 debugView.isAnonymous=Is Anonymous: {0}
 debugView.roles=Roles: {0}
+debugView.authorizationMode=Authorization Mode: {0}
 debugView.roleSource=Role Source: {0}
 debugView.hasAdminRole=Has elicit_admin: {0}
 debugView.hasUserRole=Has elicit_user: {0}

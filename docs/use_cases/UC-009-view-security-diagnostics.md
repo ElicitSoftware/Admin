@@ -15,7 +15,7 @@
 ## Main Success Scenario
 
 1. The user opens the diagnostics view, either from the OIDC entry of the System section (administrators, FR-026) or by its address.
-2. The system displays the current identity's details: principal name, whether the identity is anonymous, the full set of roles, whether roles came from the identity provider or the database, the checks for the admin and user roles, and the identity and access tokens, masked to their last four characters (BR-142).
+2. The system displays the current identity's details: principal name, whether the identity is anonymous, the full set of roles, the authorization mode (BR-193), whether roles came from the identity provider or the database, the checks for the admin and user roles, and the identity and access tokens, masked to their last four characters (BR-142).
 3. The user reads the information to diagnose an access issue.
 
 ## Alternative Flows
@@ -42,6 +42,10 @@
 ### BR-033: Role source is visible
 
 The diagnostics view reports whether the effective roles were supplied by the OIDC provider or the local database fallback (see UC-001).
+
+### BR-193: The authorization mode is visible
+
+The diagnostics view names the authorization mode the console runs in, `OIDC` or `DATABASE` (`elicit.authorization.mode`). The role source alone cannot tell the two apart: a user whose roles the identity provider sent reads `oidc` in both modes, because a provider role takes precedence over the database fallback (UC-001).
 
 ### BR-142: Raw tokens are shown in development mode only
 

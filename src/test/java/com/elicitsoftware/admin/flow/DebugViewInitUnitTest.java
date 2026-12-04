@@ -11,6 +11,7 @@ package com.elicitsoftware.admin.flow;
  * ***LICENSE_END***
  */
 
+import com.elicitsoftware.security.AuthorizationModeConfig;
 import com.elicitsoftware.security.RoleSecurityIdentityAugmentor;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Pre;
@@ -82,6 +83,7 @@ class DebugViewInitUnitTest extends PlainSmallViewTestSupport {
         DebugView view = new DebugView();
         view.developmentMode = () -> developmentMode;
         view.identity = admin();
+        view.authorizationModeConfig = mode(AuthorizationModeConfig.AuthorizationMode.OIDC);
         view.idTokenInstance = id;
         view.accessTokenInstance = access;
         view.revealTokens = reveal;
@@ -93,9 +95,35 @@ class DebugViewInitUnitTest extends PlainSmallViewTestSupport {
         return t("debugView.user", "ada") + "\n"
                 + t("debugView.isAnonymous", false) + "\n"
                 + t("debugView.roles", Set.of("elicit_admin")) + "\n"
+                + t("debugView.authorizationMode", "OIDC") + "\n"
                 + t("debugView.roleSource", "oidc") + "\n"
                 + t("debugView.hasAdminRole", true) + "\n"
                 + t("debugView.hasUserRole", false) + "\n\n";
+    }
+
+    private static AuthorizationModeConfig mode(AuthorizationModeConfig.AuthorizationMode mode) {
+        // The field is package-private to com.elicitsoftware.security; the view reads only getMode().
+        return new AuthorizationModeConfig() {
+            @Override
+            public AuthorizationMode getMode() {
+                return mode;
+            }
+        };
+    }
+
+    /** UC-009 BR-193: in DATABASE mode the page says so, though the role source reads oidc. */
+    @Test
+    void given_databaseMode_when_opened_then_theModeIsNamed() {
+        DebugView view = new DebugView();
+        view.developmentMode = () -> false;
+        view.identity = admin();
+        view.authorizationModeConfig = mode(AuthorizationModeConfig.AuthorizationMode.DATABASE);
+        view.idTokenInstance = instance(false, () -> null);
+        view.accessTokenInstance = instance(false, () -> null);
+        view.init();
+        String text = info(view).getText();
+        assertTrue(text.contains(t("debugView.authorizationMode", "DATABASE")), text);
+        assertTrue(text.contains(t("debugView.roleSource", "oidc")), text);
     }
 
     private static Pre info(DebugView view) {

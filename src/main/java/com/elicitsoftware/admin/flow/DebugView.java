@@ -11,6 +11,7 @@ package com.elicitsoftware.admin.flow;
  * ***LICENSE_END***
  */
 
+import com.elicitsoftware.security.AuthorizationModeConfig;
 import com.elicitsoftware.security.RoleSecurityIdentityAugmentor;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Pre;
@@ -63,6 +64,12 @@ public class DebugView extends VerticalLayout implements HasDynamicTitle {
     SecurityIdentity identity;
 
     /**
+     * The authorization mode, named on the page (UC-009 BR-193).
+     */
+    @Inject
+    AuthorizationModeConfig authorizationModeConfig;
+
+    /**
      * Instance holder for the ID token containing user identity information.
      */
     @Inject
@@ -104,6 +111,8 @@ public class DebugView extends VerticalLayout implements HasDynamicTitle {
         sb.append(getTranslation("debugView.user", identity.getPrincipal().getName())).append("\n");
         sb.append(getTranslation("debugView.isAnonymous", identity.isAnonymous())).append("\n");
         sb.append(getTranslation("debugView.roles", identity.getRoles())).append("\n");
+        // UC-009 BR-193: the mode, so DATABASE is visible even for a user whose roles the provider sent.
+        sb.append(getTranslation("debugView.authorizationMode", authorizationModeConfig.getMode().name())).append("\n");
         String roleSource = identity.getAttribute(RoleSecurityIdentityAugmentor.ROLE_SOURCE_ATTRIBUTE);
         sb.append(getTranslation("debugView.roleSource", roleSource)).append("\n");
         sb.append(getTranslation("debugView.hasAdminRole", identity.hasRole("elicit_admin"))).append("\n");
