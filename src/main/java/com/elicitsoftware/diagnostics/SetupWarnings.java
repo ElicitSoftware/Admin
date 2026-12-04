@@ -11,6 +11,7 @@ package com.elicitsoftware.diagnostics;
  * ***LICENSE_END***
  */
 
+import com.elicitsoftware.security.ProxyHeader;
 import io.quarkus.runtime.LaunchMode;
 import org.eclipse.microprofile.config.ConfigProvider;
 import com.elicitsoftware.model.Department;
@@ -62,6 +63,9 @@ public class SetupWarnings {
     @Inject
     BrandDiagnostics brand;
 
+    @Inject
+    ProxyHeader proxyHeader;
+
     /** Creates the bean; CDI injects its checks. */
     public SetupWarnings() {
         // CDI managed bean
@@ -100,6 +104,11 @@ public class SetupWarnings {
         } else if (MessageTemplate.count("message like ?1", "%<ACCESS_CODE>%") == 0) {
             warnings.add(new Warning(Translations.get("systemOverviewView.warning.noAccessCodeTemplate"),
                     Remedy.MESSAGE_TEMPLATES));
+        }
+        // UC-033 BR-198: with the shipped trust list, any machine in the private ranges can name a user.
+        if (proxyHeader != null && proxyHeader.isTrustTooBroad()) {
+            warnings.add(new Warning(Translations.get("systemOverviewView.warning.proxyHeaderBroadTrust",
+                    ProxyHeader.VARIABLE, "ELICIT_TRUSTED_PROXIES"), Remedy.NONE));
         }
         // UC-020 BR-163: the token the compose stack supplies is public knowledge.
         if (serviceToken.isDevelopmentValue()) {

@@ -803,6 +803,10 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `participationView.duration.minutes` | {0} min | Participation page and exports · a duration | 12 | params: {0} = minutes identical in es-419 |
 | `participationView.duration.hoursMinutes` | {0} h {1} min | Participation page and exports · a duration | 16 | params: {0} = hours, {1} = minutes identical in es-419 |
 | `participationView.duration.daysHours` | {0} d {1} h | Participation page and exports · a duration | 16 | params: {0} = days, {1} = hours identical in es-419 |
+| `debugView.signIn` | Signed In Through: {0} | Debug page (diagnostics) · label | 40 | params: {0} = one of the two debugView.signIn.* values |
+| `debugView.signIn.provider` | identity provider | Debug page (diagnostics) · value of Signed In Through | 30 |  |
+| `debugView.signIn.header` | trusted proxy header {0} | Debug page (diagnostics) · value of Signed In Through (a proxy in front of the console signed the person in) | 40 | params: {0} = a header name such as X-Forwarded-User, stays as it is |
+| `systemOverviewView.warning.proxyHeaderBroadTrust` | {0} is set while the trusted proxies are still the default (loopback and every private range): any machine there can name a user. Set {1} to the proxy''s address. | System overview · outstanding item | 220 | params: {0} and {1} = environment variable names, stay as they are |
 
 ## English source file
 
@@ -1540,4 +1544,8 @@ participationView.duration.underMinute=< 1 min
 participationView.duration.minutes={0} min
 participationView.duration.hoursMinutes={0} h {1} min
 participationView.duration.daysHours={0} d {1} h
+debugView.signIn=Signed In Through: {0}
+debugView.signIn.provider=identity provider
+debugView.signIn.header=trusted proxy header {0}
+systemOverviewView.warning.proxyHeaderBroadTrust={0} is set while the trusted proxies are still the default (loopback and every private range): any machine there can name a user. Set {1} to the proxy''s address.
 ```

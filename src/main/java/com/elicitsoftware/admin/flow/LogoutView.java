@@ -16,7 +16,9 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Route;
+import com.elicitsoftware.security.ProxyHeader;
 import com.vaadin.flow.server.VaadinSession;
+import jakarta.inject.Inject;
 import jakarta.annotation.security.PermitAll;
 
 /**
@@ -52,6 +54,10 @@ import jakarta.annotation.security.PermitAll;
 @Route("logout")
 @PermitAll
 public class LogoutView extends VerticalLayout implements BeforeEnterObserver {
+
+    /** Sign-in through a trusted proxy (UC-033); null when the view is built outside CDI. */
+    @Inject
+    ProxyHeader proxyHeader;
 
     /**
      * Constructs a new LogoutView.
@@ -99,6 +105,13 @@ public class LogoutView extends VerticalLayout implements BeforeEnterObserver {
      */
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
+        if (proxyHeader != null && proxyHeader.isEnabled()) {
+            // UC-033 A4: there is no identity provider to sign out of; the proxy in front keeps its
+            // own sign-in, as it does for every application behind it.
+            VaadinSession.getCurrent().close();
+            com.vaadin.flow.component.UI.getCurrent().getPage().setLocation("/");
+            return;
+        }
         VaadinSession.getCurrent().close();
         // setLocation already triggers a full browser navigation away from this view,
         // so no event.forwardTo(...) is needed (or reachable) afterward.

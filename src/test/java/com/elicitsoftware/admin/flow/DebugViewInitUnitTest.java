@@ -95,6 +95,7 @@ class DebugViewInitUnitTest extends PlainSmallViewTestSupport {
         return t("debugView.user", "ada") + "\n"
                 + t("debugView.isAnonymous", false) + "\n"
                 + t("debugView.roles", Set.of("elicit_admin")) + "\n"
+                + t("debugView.signIn", t("debugView.signIn.provider")) + "\n"
                 + t("debugView.authorizationMode", "OIDC") + "\n"
                 + t("debugView.roleSource", "oidc") + "\n"
                 + t("debugView.hasAdminRole", true) + "\n"
