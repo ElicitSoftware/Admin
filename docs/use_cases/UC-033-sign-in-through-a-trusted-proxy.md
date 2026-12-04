@@ -52,7 +52,10 @@
 **Trigger:** The person chooses Logout (step 5).
 **Flow:**
 
-1. The system ends the console session and returns to the start page; the proxy keeps its own sign-in.
+1. The system ends the console session.
+2. When the site has named its gatekeeper's sign-out address, the system sends the browser there and the gatekeeper ends its own sign-in (BR-201).
+3. Otherwise the system marks this browser as signed out, ignores the header the proxy still sends, and shows a page saying the person has signed out with a way to sign in again (BR-199).
+4. When the person chooses to sign in again, the system removes the mark and the next request is signed in from the header.
 
 ## Postconditions
 
@@ -87,8 +90,20 @@ Without `ELICIT_AUTH_HEADER` the header is ignored, whatever a request carries.
 
 While the header is named and the trusted proxies are still the shipped default (loopback and every private range), the console writes a warning at start and lists it among the System overview's outstanding items, because any machine in those ranges could name a user.
 
+### BR-199: Signing out is honoured even though the header keeps coming
+
+A gatekeeper such as a basic-authentication proxy has no sign-out of its own and keeps sending the header. After signing out, the console ignores it for that browser until the person chooses to sign in again. The mark lasts until the browser is closed and does not end the gatekeeper's own sign-in.
+
+### BR-200: The signed-out page names no one
+
+The signed-out page and its way back in are reachable without signing in and show nothing about the person or the site's data.
+
+### BR-201: A gatekeeper's own sign-out takes over
+
+`ELICIT_AUTH_LOGOUT_URL` names the gatekeeper's sign-out address (`/oauth2/sign_out` for oauth2-proxy, for example). When it is set, Logout sends the browser there and does not mark the browser.
+
 ---
 
 ## Reference
 
-Derived from `ProxyHeaderAuthentication`, `ProxyHeaderIdentityProvider`, `TrustedProxies`, `ProxyHeader` and `ProxyHeaderConfigSourceFactory` (under `com.elicitsoftware.security`). The umbrella's `docker-compose.yml` carries an nginx test proxy behind the `header-auth` profile that replicates such a gatekeeper with basic authentication. Verified by `ProxyHeaderSignInTest`, `ProxyHeaderUntrustedTest`, `ProxyHeaderOffTest` and `TrustedProxiesTest`. Author has the same setting (Author UC-058).
+Derived from `ProxyHeaderAuthentication`, `ProxyHeaderIdentityProvider`, `TrustedProxies`, `ProxyHeader` and `ProxyHeaderConfigSourceFactory` (under `com.elicitsoftware.security`), with `ProxySignOutResource` and `LogoutView` for signing out (A4). The umbrella's `docker-compose.yml` carries an nginx test proxy behind the `header-auth` profile that replicates such a gatekeeper with basic authentication. Verified by `ProxyHeaderSignInTest`, `ProxyHeaderUntrustedTest`, `ProxyHeaderOffTest`, `ProxySignOutTest` and `TrustedProxiesTest`. Author has the same setting (Author UC-058).
