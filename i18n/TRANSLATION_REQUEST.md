@@ -326,6 +326,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `debugView.user` | User: {0} | Debug page (diagnostics) · label in a monospace block | 40 | params: {0} = user name |
 | `debugView.isAnonymous` | Is Anonymous: {0} | Debug page (diagnostics) · label | 40 | params: {0} = true/false |
 | `debugView.roles` | Roles: {0} | Debug page (diagnostics) · label | 40 | params: {0} = role list identical |
+| `debugView.authorizationMode` | Authorization Mode: {0} | Debug page (diagnostics) · label (where roles may come from) | 40 | params: {0} = OIDC or DATABASE, a setting value that stays as it is |
 | `debugView.roleSource` | Role Source: {0} | Debug page (diagnostics) · label | 40 | params: {0} = source name |
 | `debugView.hasAdminRole` | Has elicit_admin: {0} | Debug page (diagnostics) · label; elicit_admin is a technical role name, keep it | 40 | params: {0} = true/false |
 | `debugView.hasUserRole` | Has elicit_user: {0} | Debug page (diagnostics) · label; elicit_user is a technical role name, keep it | 40 | params: {0} = true/false |
@@ -802,6 +803,13 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `participationView.duration.minutes` | {0} min | Participation page and exports · a duration | 12 | params: {0} = minutes identical in es-419 |
 | `participationView.duration.hoursMinutes` | {0} h {1} min | Participation page and exports · a duration | 16 | params: {0} = hours, {1} = minutes identical in es-419 |
 | `participationView.duration.daysHours` | {0} d {1} h | Participation page and exports · a duration | 16 | params: {0} = days, {1} = hours identical in es-419 |
+| `debugView.signIn` | Signed In Through: {0} | Debug page (diagnostics) · label | 40 | params: {0} = one of the two debugView.signIn.* values |
+| `debugView.signIn.provider` | identity provider | Debug page (diagnostics) · value of Signed In Through | 30 |  |
+| `debugView.signIn.header` | trusted proxy header {0} | Debug page (diagnostics) · value of Signed In Through (a proxy in front of the console signed the person in) | 40 | params: {0} = a header name such as X-Forwarded-User, stays as it is |
+| `systemOverviewView.warning.proxyHeaderBroadTrust` | {0} is set while the trusted proxies are still the default (loopback and every private range): any machine there can name a user. Set {1} to the proxy''s address. | System overview · outstanding item | 220 | params: {0} and {1} = environment variable names, stay as they are |
+| `signedOutPage.title` | Signed out | Signed-out page (behind a trusted proxy) · heading and browser tab title | 30 |  |
+| `signedOutPage.message` | You have signed out of Admin. The sign-in in front of it may still remember you: close the browser to sign out of that too, or sign in again here. | Signed-out page · paragraph; the sign-in in front of it is the site's gatekeeper, such as a password prompt | 240 |  |
+| `signedOutPage.signInAgain` | Sign in again | Signed-out page · button | 25 |  |
 
 ## English source file
 
@@ -1062,6 +1070,7 @@ debugView.title=Debug Information
 debugView.user=User: {0}
 debugView.isAnonymous=Is Anonymous: {0}
 debugView.roles=Roles: {0}
+debugView.authorizationMode=Authorization Mode: {0}
 debugView.roleSource=Role Source: {0}
 debugView.hasAdminRole=Has elicit_admin: {0}
 debugView.hasUserRole=Has elicit_user: {0}
@@ -1538,4 +1547,11 @@ participationView.duration.underMinute=< 1 min
 participationView.duration.minutes={0} min
 participationView.duration.hoursMinutes={0} h {1} min
 participationView.duration.daysHours={0} d {1} h
+debugView.signIn=Signed In Through: {0}
+debugView.signIn.provider=identity provider
+debugView.signIn.header=trusted proxy header {0}
+systemOverviewView.warning.proxyHeaderBroadTrust={0} is set while the trusted proxies are still the default (loopback and every private range): any machine there can name a user. Set {1} to the proxy''s address.
+signedOutPage.title=Signed out
+signedOutPage.message=You have signed out of Admin. The sign-in in front of it may still remember you: close the browser to sign out of that too, or sign in again here.
+signedOutPage.signInAgain=Sign in again
 ```
