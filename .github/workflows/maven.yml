@@ -78,7 +78,7 @@ jobs:
       # directory from the umbrella's default branch, the line this release is built against.
       - name: Fetch the brand package from the umbrella repository
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/ElicitSoftware/Elicit.git "$RUNNER_TEMP/elicit"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/ElicitSoftware/ElicitSurvey.git "$RUNNER_TEMP/elicit"
           git -C "$RUNNER_TEMP/elicit" sparse-checkout set docs/manual
           mkdir -p ../docs
           ln -s "$RUNNER_TEMP/elicit/docs/manual" ../docs/manual
