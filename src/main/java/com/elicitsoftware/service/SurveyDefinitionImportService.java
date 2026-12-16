@@ -537,6 +537,7 @@ public class SurveyDefinitionImportService {
     /**
      * Inserts a new survey row using a fresh sequence ID.
      * Fields: source_id|survey_key|name|display_order|title|description|initial_display_key|post_survey_url|published_by|published_comment
+     * and, optionally, base_language|content_languages|url_path
      * <p>
      * Note: display_order is computed as MAX(display_order) + 1 to avoid unique constraint
      * violations, rather than using the value from the export file. published_by/published_comment
@@ -562,6 +563,14 @@ public class SurveyDefinitionImportService {
             throw new IllegalStateException(Translations.get("definition.keyExists", String.valueOf(surveyKey), String.valueOf(existingId)));
         }
 
+        // BR-202, BR-203: the survey's address path. A file written before paths existed gets
+        // the slug of the survey's name; either way no other survey here may hold it already.
+        String urlPath = SurveyDefinitionFileFields.urlPathInFile(fields);
+        if (urlPath == null) {
+            urlPath = SurveyDefinitionFileFields.urlPathSlug(nullIfEmpty(fields[2]));
+        }
+        SurveyDefinitionFileFields.requireFreeUrlPath(em, urlPath, null);
+
         Query seqQuery = em.createNativeQuery("SELECT nextval('survey.surveys_seq')");
         Long newId = ((Number) seqQuery.getSingleResult()).longValue();
 
@@ -573,8 +582,8 @@ public class SurveyDefinitionImportService {
         Query query = em.createNativeQuery("""
                 INSERT INTO survey.surveys
                     (id, survey_key, name, display_order, title, description, initial_display_key, post_survey_url,
-                     base_language, content_languages)
-                VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+                     base_language, content_languages, url_path)
+                VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)
                 """);
         query.setParameter(1, newId);
         query.setParameter(2, surveyKey);
@@ -592,6 +601,7 @@ public class SurveyDefinitionImportService {
         String baseLanguage = fields.length > 10 ? nullIfEmpty(fields[10]) : null;
         query.setParameter(9, baseLanguage != null ? baseLanguage : "en");
         query.setParameter(10, fields.length > 11 ? nullIfEmpty(fields[11]) : null);
+        query.setParameter(11, urlPath);
         query.executeUpdate();
         return new SurveyInsertResult(newId, surveyKey);
     }

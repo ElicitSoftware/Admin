@@ -428,4 +428,70 @@ class SurveyDefinitionImportServiceTest {
         assertEquals(1L, queryLong("SELECT count(*) FROM survey.steps WHERE survey_id = ?1", surveyId));
         assertEquals(0L, queryLong("SELECT count(*) FROM survey.steps WHERE survey_id = ?1 AND name = 'Retired Step'", surveyId));
     }
+
+    private String surveyFile(java.util.UUID key, String name, String urlPathField) {
+        return "# ELICIT_SURVEY_EXPORT_V1\n\n"
+                + "surveys: 1|" + key + "|" + name + "|1|Title|||||" + urlPathField + "\n";
+    }
+
+    private String urlPathOf(java.util.UUID key) {
+        return (String) em.createNativeQuery("SELECT url_path FROM survey.surveys WHERE survey_key = ?1")
+                .setParameter(1, key).getSingleResult();
+    }
+
+    /** UC-014 BR-202: a file written before paths existed gets the slug of the survey's name. */
+    @Test
+    @TestTransaction
+    void aFileWithoutAnAddressPathGetsTheSlugOfTheSurveyName() {
+        java.util.UUID key = java.util.UUID.randomUUID();
+
+        assertTrue(surveyDefinitionImportService.importFromFile(
+                toStream(surveyFile(key, "Path Fallback: Survey 7", "")), "old.elicit").isSuccess());
+
+        assertEquals("path-fallback-survey-7", urlPathOf(key));
+    }
+
+    /** UC-014 BR-202, UC-013 BR-205: the file's path is installed as written and exported again. */
+    @Test
+    @TestTransaction
+    void theAddressPathInTheFileIsInstalledAndExported() {
+        java.util.UUID key = java.util.UUID.randomUUID();
+
+        assertTrue(surveyDefinitionImportService.importFromFile(
+                toStream(surveyFile(key, "ImpPath", "|en||my_own-path")), "path.elicit").isSuccess());
+
+        assertEquals("my_own-path", urlPathOf(key));
+        int id = (int) queryLong("SELECT id FROM survey.surveys WHERE survey_key = ?1", key);
+        String surveysLine = surveyDefinitionExportService.exportSurvey(id).lines()
+                .filter(l -> l.startsWith("surveys: ")).findFirst().orElseThrow();
+        assertTrue(surveysLine.endsWith("|en||my_own-path"), surveysLine);
+    }
+
+    /** UC-014 BR-203: a path another survey here holds is refused, naming that survey; nothing is installed. */
+    @Test
+    @TestTransaction
+    void anAddressPathAnotherSurveyHoldsIsRefused() {
+        java.util.UUID first = java.util.UUID.randomUUID();
+        java.util.UUID second = java.util.UUID.randomUUID();
+        surveyDefinitionImportService.importFromFile(toStream(surveyFile(first, "ImpTakenA", "|en||taken-path")), "a.elicit");
+
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> surveyDefinitionImportService
+                .importFromFile(toStream(surveyFile(second, "ImpTakenB", "|en||taken-path")), "b.elicit"));
+
+        assertTrue(ex.getMessage().contains("taken-path") && ex.getMessage().contains("ImpTakenA"), ex.getMessage());
+        assertEquals(0L, queryLong("SELECT count(*) FROM survey.surveys WHERE survey_key = ?1", second));
+    }
+
+    /** UC-014 BR-203: a reserved or malformed path is refused. */
+    @Test
+    @TestTransaction
+    void aReservedOrMalformedAddressPathIsRefused() {
+        for (String bad : new String[]{"report", "Has Space", "UPPER", "-lead"}) {
+            java.util.UUID key = java.util.UUID.randomUUID();
+            RuntimeException ex = assertThrows(RuntimeException.class, () -> surveyDefinitionImportService
+                    .importFromFile(toStream(surveyFile(key, "ImpBad", "|en||" + bad)), "bad.elicit"), bad);
+            assertTrue(ex.getMessage().contains(bad), ex.getMessage());
+            assertEquals(0L, queryLong("SELECT count(*) FROM survey.surveys WHERE survey_key = ?1", key));
+        }
+    }
 }

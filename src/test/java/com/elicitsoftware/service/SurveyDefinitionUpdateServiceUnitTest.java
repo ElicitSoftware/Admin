@@ -900,13 +900,14 @@ class SurveyDefinitionUpdateServiceUnitTest {
 
     @Test
     void given_aSurveyRecordEqualToTheTarget_when_applied_then_itIsUnchangedButStillWritten() {
-        languages = List.of((Object) new Object[]{"es", "en,es"});
+        // The file carries no address path, so the survey keeps the one it has (BR-204).
+        languages = List.of((Object) new Object[]{"es", "en,es", "family"});
         assertEquals(ChangeType.UNCHANGED, call("applySurveyAttributes", surveyFields(), target()));
         ScriptedEntityManager.Call langs = db.only("SELECT base_language, content_languages");
         assertEquals(SURVEY_ID, langs.param(1));
         ScriptedEntityManager.Call update = db.only("UPDATE survey.surveys");
         assertEquals(List.of("Family", "Title", "Desc", "0007-0001-0000-0001-0000-0000-0000", "http://post", "pub", "cmt",
-                "es", "en,es", SURVEY_ID), List.copyOf(update.params().values()));
+                "es", "en,es", SURVEY_ID, "family"), List.copyOf(update.params().values()));
         assertTrue(!update.sql().contains("survey_key") && !update.sql().contains("display_order"));
     }
 
@@ -916,7 +917,7 @@ class SurveyDefinitionUpdateServiceUnitTest {
                 6, "0007-0002-0000-0001-0000-0000-0000", 7, "http://elsewhere", 10, "fr", 11, "en");
         fieldChanges.forEach((index, value) -> {
             setUp();
-            languages = List.of((Object) new Object[]{"es", "en,es"});
+            languages = List.of((Object) new Object[]{"es", "en,es", null});
             assertEquals(ChangeType.VERSIONED, call("applySurveyAttributes", with(surveyFields(), index, value), target()),
                     "field " + index);
         });
@@ -924,18 +925,18 @@ class SurveyDefinitionUpdateServiceUnitTest {
 
     @Test
     void given_aSurveyRecordWithoutLanguages_when_applied_then_englishAndNoneAreAssumed() {
-        languages = List.of((Object) new Object[]{"en", null});
+        languages = List.of((Object) new Object[]{"en", null, null});
         assertEquals(ChangeType.UNCHANGED, call("applySurveyAttributes", Arrays.copyOf(surveyFields(), 10), target()));
         ScriptedEntityManager.Call update = db.only("UPDATE survey.surveys");
         assertEquals("en", update.param(8));
         assertNull(update.param(9));
 
         setUp();
-        languages = List.of((Object) new Object[]{"en", null});
+        languages = List.of((Object) new Object[]{"en", null, null});
         assertEquals(ChangeType.UNCHANGED, call("applySurveyAttributes", with(with(surveyFields(), 10, ""), 11, ""), target()));
 
         setUp();
-        languages = List.of((Object) new Object[]{"en", null});
+        languages = List.of((Object) new Object[]{"en", null, null});
         assertEquals(ChangeType.VERSIONED, call("applySurveyAttributes", Arrays.copyOf(surveyFields(), 11), target()),
                 "an 11-field record still carries its base language");
     }

@@ -85,6 +85,10 @@ The comment lines at the head of the file carry values as they are, except that 
 
 Static lookup references (such as question type, operator, and action) are exported as-is and must already exist in the target system.
 
+### BR-205: Export carries the survey's address path
+
+The `surveys:` record ends with the survey's address path (`url_path`, after `content_languages`), so a file exported here installs the survey at the same path elsewhere (UC-014 BR-202).
+
 ### BR-060: Export carries the stable survey key
 
 Every export includes the survey's stable, cross-instance-portable key (assigned once and never reassigned) alongside preserved source identifiers, so the same authored survey can be recognized across separate deployments (e.g., different institutions) and matched for an update (UC-017) or for respondent data consolidation.

@@ -304,4 +304,32 @@ class SurveyDefinitionFileFieldsUnitTest {
         db.answer = call -> null;
         assertNull(SurveyDefinitionFileFields.getLongResult(db.em.createNativeQuery("SELECT 'x'")));
     }
+
+    // ---------------------------------------------------------------- address path (BR-202, BR-203)
+
+    @Test
+    void given_aSurveyName_when_slugged_then_itIsALowercaseHyphenatedPath() {
+        assertEquals("family-history-survey", SurveyDefinitionFileFields.urlPathSlug("Family History Survey"));
+        assertEquals("a-b-2", SurveyDefinitionFileFields.urlPathSlug("  A & B (2)  "));
+        assertEquals("survey", SurveyDefinitionFileFields.urlPathSlug("???"));
+        assertEquals("survey", SurveyDefinitionFileFields.urlPathSlug(null));
+        assertEquals("report-survey", SurveyDefinitionFileFields.urlPathSlug("Report"));
+        assertTrue(SurveyDefinitionFileFields.urlPathSlug("x".repeat(200)).length() <= 63);
+    }
+
+    @Test
+    void given_aSurveysRecord_when_itsPathIsRead_then_absentIsNullAndABadOneIsRefused() {
+        String[] old = new String[12];
+        assertNull(SurveyDefinitionFileFields.urlPathInFile(old));
+        String[] fields = new String[13];
+        assertNull(SurveyDefinitionFileFields.urlPathInFile(fields));
+        fields[12] = " my_path-2 ";
+        assertEquals("my_path-2", SurveyDefinitionFileFields.urlPathInFile(fields));
+        fields[12] = "login";
+        assertEquals(Translations.get("definition.urlPathReserved", "login"),
+                assertThrows(IllegalArgumentException.class, () -> SurveyDefinitionFileFields.urlPathInFile(fields)).getMessage());
+        fields[12] = "Not Valid";
+        assertEquals(Translations.get("definition.urlPathInvalid", "Not Valid"),
+                assertThrows(IllegalArgumentException.class, () -> SurveyDefinitionFileFields.urlPathInFile(fields)).getMessage());
+    }
 }

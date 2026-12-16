@@ -163,6 +163,15 @@ public class Survey extends PanacheEntityBase {
     public String postSurveyURL;
 
     /**
+     * The path the survey's login is served at by the Survey application, {@code /<urlPath>}
+     * (Survey V027; Survey UC-001 BR-022). Authored in Author and carried by the definition
+     * file; the import and update services write it with their own statements, so the mapping
+     * is read-only.
+     */
+    @Column(name = "url_path", length = 63, insertable = false, updatable = false)
+    public String urlPath;
+
+    /**
      * The name of this survey's own reporting schema at this site (Survey V021; Survey UC-008
      * BR-006), assigned by Survey's ETL the first time the survey is built, changed only by a
      * rename (UC-030) and null until then. Site-local: a survey definition file never carries

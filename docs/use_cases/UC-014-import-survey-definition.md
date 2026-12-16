@@ -88,6 +88,14 @@ The entire survey import runs as a single transaction; any failure rolls back th
 
 A created survey retains the stable key from the source file if present, establishing it as another deployment of the same authored survey; if the file predates key assignment, the system assigns a fresh key at import time.
 
+### BR-202: The survey's address path is installed from the file
+
+The `surveys:` record carries the path the Survey application serves the survey's login at (`url_path`, its thirteenth field; Survey UC-001 BR-022), and the import writes it as authored. A file written before paths existed carries none and the survey gets the slug of its name: lower case, every run of other characters as one `-` ("Family History Survey" becomes `family-history-survey`).
+
+### BR-203: A malformed, reserved or taken address path is refused
+
+A path that is not lowercase letters, digits, `-` and `_` (starting with a letter or digit, at most 63 characters), that is a name the Survey application serves itself (Survey UC-001 BR-023), or that another survey of this instance already holds fails the import with a message that says which, and for a taken path names the survey that holds it. Nothing is installed (BR-049). The path is the author's: the administrator has it changed in Author rather than here.
+
 ### BR-062: No duplicate deployments
 
 A create-import is rejected if a survey with the file's stable key already exists in the destination instance; altering that survey requires UC-017.

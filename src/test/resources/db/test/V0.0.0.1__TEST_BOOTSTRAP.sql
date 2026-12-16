@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS survey.surveys
     -- Survey V021: the survey's own reporting schema at this site, assigned by Survey's first
     -- build and shown/renamed by UC-030. Read-only for this console.
     report_schema       character varying(63),
+    -- Survey V027: the path the survey's login is served at. Carried by the definition file.
+    url_path            character varying(63),
     -- Content language, Survey V019: the language the survey's content is written in, and
     -- the comma-separated set it is published in. Both are carried by the definition file
     -- and updated in place by the update service.

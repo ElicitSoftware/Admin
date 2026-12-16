@@ -1043,4 +1043,50 @@ class SurveyDefinitionUpdateServiceTest {
     void asStored_toleratesNoRevision() {
         assertNull(SurveyDefinitionUpdateService.asStored(null), "a file may carry no revision header");
     }
+
+    private void setUrlPath(Survey survey, String path) {
+        QuarkusTransaction.requiringNew().run(() -> em.createNativeQuery("UPDATE survey.surveys SET url_path = ?1 WHERE id = ?2")
+                .setParameter(1, path).setParameter(2, survey.id).executeUpdate());
+    }
+
+    private String surveysLineWithPath(Survey survey, String path) {
+        String exported = surveyDefinitionExportService.exportSurvey(survey.id);
+        String line = exported.lines().filter(l -> l.startsWith("surveys: ")).findFirst().orElseThrow();
+        String[] f = line.split("\\|", -1);
+        assertEquals(13, f.length, line);
+        String replaced = path == null
+                ? String.join("|", java.util.Arrays.copyOf(f, 12))
+                : String.join("|", java.util.Arrays.copyOf(f, 12)) + "|" + path;
+        return exported.replace(line, replaced);
+    }
+
+    /**
+     * UC-017 BR-204: a file that carries no address path leaves the survey's path alone; one
+     * that carries another moves the survey; a path a different survey holds is refused.
+     */
+    @Test
+    @TestTransaction
+    void theAddressPathIsKeptMovedOrRefused() {
+        Survey survey = newSurvey("UpdPath");
+        setUrlPath(survey, "upd-path-" + survey.id);
+        Survey other = newSurvey("UpdPathOther");
+        setUrlPath(other, "upd-other-" + other.id);
+
+        SurveyDefinitionUpdateService.UpdateResult kept = applyTo(survey, surveysLineWithPath(survey, null), "nopath.elicit");
+        assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), kept.getCounts().get("surveys"));
+        assertEquals("upd-path-" + survey.id, queryOne("SELECT url_path FROM survey.surveys WHERE id = ?1", survey.id));
+
+        applyTo(survey, surveysLineWithPath(survey, "moved-" + survey.id), "moved.elicit");
+        assertEquals("moved-" + survey.id, queryOne("SELECT url_path FROM survey.surveys WHERE id = ?1", survey.id));
+
+        String taken = surveysLineWithPath(survey, "upd-other-" + other.id);
+        try {
+            SurveyDefinitionUpdateService.UpdateResult refused =
+                    surveyDefinitionUpdateService.updateFromFile(toStream(taken), "taken.elicit", survey.id);
+            assertFalse(refused.isSuccess(), "a path another survey holds must be refused");
+            assertTrue(refused.getErrors().toString().contains("UpdPathOther"), refused.getErrors().toString());
+        } catch (RuntimeException e) {
+            assertTrue(e.getMessage().contains("UpdPathOther"), e.getMessage());
+        }
+    }
 }

@@ -106,6 +106,10 @@
 
 An update is applied only when the uploaded file's stable survey key equals the selected target survey's stable key; any mismatch aborts the update with no changes made.
 
+### BR-204: The address path follows the file, when the file carries one
+
+A file whose `surveys:` record carries an address path moves the survey to it, unless the path is malformed, reserved or held by a different survey of this instance, which refuses the update as on import (UC-014 BR-203). A file that carries none (written before paths existed) leaves the survey's path as it is, because links to it have been sent. Moving a survey breaks the invitation links already sent for it.
+
 ### BR-064: Survey shell and Type 1 tables update in place; Type 2 structure is versioned
 
 Updating a survey changes its own attributes (e.g., title, description, `published_by`, `published_comment`) in place, as do the survey-definition tables with no version history (reports, post-survey actions, dimensions, ontology, metadata). Changes to the eight Type 2 structural children are versioned instead: the prior effective-dated version is closed and a new one is inserted, never overwritten.

@@ -36,7 +36,7 @@ import java.util.List;
  * # survey_key: 3fa85f64-5717-4562-b3fc-2c963f66afa6
  * # survey_name: My Survey
  * # survey_revision: 2026-09-15T14:32:07.412-04:00
- * surveys: source_id|survey_key|name|display_order|title|description|initial_display_key|post_survey_url|published_by|published_comment
+ * surveys: source_id|survey_key|name|display_order|title|description|initial_display_key|post_survey_url|published_by|published_comment|base_language|content_languages|url_path
  * select_groups: source_id|element_key|name|description|data_type|version|effective_from|effective_to|published_by|published_comment
  * select_items: source_id|element_key|select_group_id|display_text|display_order|coded_value|version|effective_from|effective_to|published_by|published_comment
  * steps: source_id|element_key|display_order|name|dimension_name|description|version|effective_from|effective_to|published_by|published_comment
@@ -182,7 +182,7 @@ public class SurveyDefinitionExportService {
         out.append("# survey_revision: ").append(exportedAt).append("\n");
         out.append("\n");
 
-        // surveys: source_id|survey_key|name|display_order|title|description|initial_display_key|post_survey_url|published_by|published_comment
+        // surveys: source_id|survey_key|name|display_order|title|description|initial_display_key|post_survey_url|published_by|published_comment|base_language|content_languages|url_path
         out.append("surveys: ");
         out.append(escapeField(survey[0]));                                    // source_id
         out.append(FIELD_DELIMITER).append(escapeField(survey[1]));            // survey_key
@@ -196,6 +196,7 @@ public class SurveyDefinitionExportService {
         out.append(FIELD_DELIMITER).append(escapeField(survey[9]));            // published_comment
         out.append(FIELD_DELIMITER).append(escapeField(survey[10]));           // base_language (V019)
         out.append(FIELD_DELIMITER).append(escapeField(survey[11]));           // content_languages (V019)
+        out.append(FIELD_DELIMITER).append(escapeField(survey[12]));           // url_path (V027)
         out.append("\n");
 
         // select_groups: source_id(=select_group_id)|element_key|name|description|data_type|version|effective_from|effective_to|published_by|published_comment
@@ -470,7 +471,7 @@ public class SurveyDefinitionExportService {
     private Object[] getSurvey(Integer surveyId) {
         Query query = em.createNativeQuery(
                 "SELECT id, survey_key, name, display_order, title, description, initial_display_key, post_survey_url, " +
-                "published_by, published_comment, base_language, content_languages " +
+                "published_by, published_comment, base_language, content_languages, url_path " +
                 "FROM survey.surveys WHERE id = :surveyId");
         query.setParameter("surveyId", surveyId);
         List<Object[]> results = toObjectArrayRows(query.getResultList(), "surveys");
