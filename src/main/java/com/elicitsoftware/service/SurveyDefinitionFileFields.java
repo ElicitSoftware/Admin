@@ -39,6 +39,77 @@ final class SurveyDefinitionFileFields {
      */
     static final String REVISION_HEADER = "# survey_revision:";
 
+    /** Index of {@code url_path} on a {@code surveys:} record; optional, after content_languages. */
+    static final int URL_PATH_INDEX = 12;
+
+    /** What a survey's path is made of (Survey V027, Survey UC-001 BR-022). */
+    private static final java.util.regex.Pattern URL_PATH = java.util.regex.Pattern.compile("[a-z0-9][a-z0-9_-]{0,62}");
+
+    /**
+     * Paths the Survey application serves itself, so no survey may have them (Survey UC-001
+     * BR-023). The same list is in Author's validation and in Survey's V027.
+     */
+    static final java.util.Set<String> RESERVED_URL_PATHS = java.util.Set.of(
+            "section", "report", "review", "about", "version", "logout", "login",
+            "api", "brand", "q", "vaadin", "icons", "images", "themes", "connect", "error");
+
+    /**
+     * The path a survey named {@code name} gets when its file carries none: the name in lower
+     * case with every run of other characters as one {@code -} ("Family History Survey" gives
+     * {@code family-history-survey}), {@code survey} for a name with no letter or digit, and
+     * {@code -survey} appended to a reserved word.
+     */
+    static String urlPathSlug(String name) {
+        String slug = (name == null ? "" : name).toLowerCase(java.util.Locale.ROOT)
+                .replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
+        if (slug.isEmpty()) {
+            slug = "survey";
+        }
+        if (slug.length() > 56) {
+            slug = slug.substring(0, 56).replaceAll("-+$", "");
+        }
+        return RESERVED_URL_PATHS.contains(slug) ? slug + "-survey" : slug;
+    }
+
+    /**
+     * The path a {@code surveys:} record carries (UC-014 BR-202), or null when the file was
+     * written before paths existed. A path that is malformed or reserved is refused.
+     *
+     * @throws IllegalArgumentException with the message for the administrator
+     */
+    static String urlPathInFile(String[] fields) {
+        String path = fields.length > URL_PATH_INDEX ? nullIfEmpty(fields[URL_PATH_INDEX]) : null;
+        if (path == null) {
+            return null;
+        }
+        path = path.trim();
+        if (!URL_PATH.matcher(path).matches()) {
+            throw new IllegalArgumentException(Translations.get("definition.urlPathInvalid", path));
+        }
+        if (RESERVED_URL_PATHS.contains(path)) {
+            throw new IllegalArgumentException(Translations.get("definition.urlPathReserved", path));
+        }
+        return path;
+    }
+
+    /**
+     * Refuses a path another survey of this site already has (UC-014 BR-203). The path is the
+     * author's, so it is not altered here: the administrator is told which survey holds it.
+     *
+     * @param ownSurveyId the survey being updated, which may keep its own path; null on import
+     * @throws IllegalStateException with the message for the administrator
+     */
+    static void requireFreeUrlPath(EntityManager em, String path, Integer ownSurveyId) {
+        Query query = em.createNativeQuery("SELECT id, name FROM survey.surveys WHERE url_path = ?1 AND id <> ?2");
+        query.setParameter(1, path);
+        query.setParameter(2, ownSurveyId == null ? -1 : ownSurveyId);
+        List<?> rows = query.getResultList();
+        if (!rows.isEmpty()) {
+            Object[] holder = (Object[]) rows.get(0);
+            throw new IllegalStateException(Translations.get("definition.urlPathTaken", path, String.valueOf(holder[1]), String.valueOf(holder[0])));
+        }
+    }
+
     /**
      * Extracts the revision from a header line, or returns {@code null} if the line is not the
      * revision header.

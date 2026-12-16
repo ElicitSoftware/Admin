@@ -151,6 +151,10 @@ class SurveyDefinitionImportServiceUnitTest {
         if (sql.startsWith("SELECT id FROM survey.surveys WHERE survey_key")) {
             return existingSurveyId;
         }
+        if (sql.startsWith("SELECT id, name FROM survey.surveys WHERE url_path")) {
+            // BR-203: no other survey holds the path.
+            return List.of();
+        }
         if (sql.startsWith("SELECT id FROM survey.dimensions")) {
             return existingDimensionId;
         }

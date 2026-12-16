@@ -112,6 +112,7 @@ A person registered to take a survey, associated with a department and linked to
 | description       | Description                                    | String    |                  | Optional              |
 | initialDisplayKey | Key of the first item to display               | String    |                  | Optional              |
 | postSurveyURL     | URL to redirect to after completion            | String    |                  | Optional              |
+| urlPath           | Path the Survey application serves the survey's login at (Survey V027); carried by the definition file | String | 63 | Optional, Unique where set |
 | publishedBy       | Who last published/updated the survey shell   | String    |                  | Optional              |
 | publishedComment  | Comment recorded with the last publish/update  | String    |                  | Optional              |
 | reportSchema      | Name of this survey's own reporting schema at this site (Survey UC-008 BR-006); assigned by Survey's first build, changed by UC-030, null until built. Read-only here: Survey's ETL is the only writer. Site-local, never carried in a definition file | String    | 63               | Optional, Unique |

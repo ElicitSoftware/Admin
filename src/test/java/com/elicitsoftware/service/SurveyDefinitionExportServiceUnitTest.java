@@ -63,7 +63,7 @@ class SurveyDefinitionExportServiceUnitTest {
     }
 
     static final Object[] SURVEY = {5, "11111111-1111-1111-1111-111111111111", "Name|with\\odd", 2, "Title",
-            null, "0005-0001-0000-0001-0000-0000-0000", "http://post", "pub", "cmt", "es", "en,es"};
+            null, "0005-0001-0000-0001-0000-0000-0000", "http://post", "pub", "cmt", "es", "en,es", "name-with-odd"};
 
     ScriptedEntityManager db;
     SurveyDefinitionExportService service;
@@ -117,7 +117,7 @@ class SurveyDefinitionExportServiceUnitTest {
         int blank = lines.indexOf("");
         List<String> data = lines.subList(blank + 1, lines.size() - 1);
         assertEquals("surveys: 5|11111111-1111-1111-1111-111111111111|Name\\|with\\\\odd|2|Title|"
-                + "|0005-0001-0000-0001-0000-0000-0000|http://post|pub|cmt|es|en,es", data.get(0));
+                + "|0005-0001-0000-0001-0000-0000-0000|http://post|pub|cmt|es|en,es|name-with-odd", data.get(0));
         assertEquals(expected, data.subList(1, data.size()));
         assertEquals("", lines.get(lines.size() - 1), "the file ends with a newline");
         assertTrue(out.endsWith("translations1.12\n"));

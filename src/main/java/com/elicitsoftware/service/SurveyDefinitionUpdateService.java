@@ -646,6 +646,14 @@ public class SurveyDefinitionUpdateService {
         String baseLanguage = rawBaseLanguage != null ? rawBaseLanguage : "en";
         String contentLanguages = fields.length > 11 ? SurveyDefinitionFileFields.nullIfEmpty(fields[11]) : null;
         Object[] languages = currentSurveyLanguages(target.id);
+        // BR-204: the address path. A file that carries none (written before paths existed)
+        // leaves the survey's path alone: links to it have been sent. One that carries another
+        // path moves the survey, unless a different survey here holds that path already.
+        String filePath = SurveyDefinitionFileFields.urlPathInFile(fields);
+        String urlPath = filePath != null ? filePath : (String) languages[2];
+        if (filePath != null && !filePath.equals(languages[2])) {
+            SurveyDefinitionFileFields.requireFreeUrlPath(em, filePath, target.id);
+        }
 
         boolean unchanged = Objects.equals(name, target.name)
                 && Objects.equals(title, target.title)
@@ -653,7 +661,8 @@ public class SurveyDefinitionUpdateService {
                 && Objects.equals(initialDisplayKey, target.initialDisplayKey)
                 && Objects.equals(postSurveyUrl, target.postSurveyURL)
                 && Objects.equals(baseLanguage, languages[0])
-                && Objects.equals(contentLanguages, languages[1]);
+                && Objects.equals(contentLanguages, languages[1])
+                && Objects.equals(urlPath, languages[2]);
         // published_by/published_comment are not modeled on the Survey entity's current fields
         // (kept NULL by import); an update file is the one path that legitimately sets them.
 
@@ -661,7 +670,7 @@ public class SurveyDefinitionUpdateService {
                 UPDATE survey.surveys
                 SET name = ?1, title = ?2, description = ?3, initial_display_key = ?4,
                     post_survey_url = ?5, published_by = ?6, published_comment = ?7,
-                    base_language = ?8, content_languages = ?9
+                    base_language = ?8, content_languages = ?9, url_path = ?11
                 WHERE id = ?10
                 """);
         query.setParameter(1, name);
@@ -674,6 +683,7 @@ public class SurveyDefinitionUpdateService {
         query.setParameter(8, baseLanguage);
         query.setParameter(9, contentLanguages);
         query.setParameter(10, target.id);
+        query.setParameter(11, urlPath);
         query.executeUpdate();
 
         return unchanged ? ChangeType.UNCHANGED : ChangeType.VERSIONED;
@@ -682,10 +692,10 @@ public class SurveyDefinitionUpdateService {
     /** The target's stored {@code base_language} and {@code content_languages}, for the comparison above. */
     private Object[] currentSurveyLanguages(Integer surveyId) {
         Query query = em.createNativeQuery(
-                "SELECT base_language, content_languages FROM survey.surveys WHERE id = ?1");
+                "SELECT base_language, content_languages, url_path FROM survey.surveys WHERE id = ?1");
         query.setParameter(1, surveyId);
         List<?> rows = query.getResultList();
-        return rows.isEmpty() ? new Object[]{null, null} : (Object[]) rows.get(0);
+        return rows.isEmpty() ? new Object[]{null, null, null} : (Object[]) rows.get(0);
     }
 
     // -------------------------------------------------------------------------

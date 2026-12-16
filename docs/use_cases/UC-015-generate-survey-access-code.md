@@ -52,9 +52,9 @@
 
 Access codes are drawn from a character set that omits visually ambiguous characters (such as `0`/`O` and `1`/`l`/`I`) to reduce transcription errors: the 20 upper-case consonants `BCDFGHJKLMNPQRSTVWXZ`, the 19 lower-case consonants without `l`, and the digits `2 4 5 6 7 8 9` — 46 characters, 9 positions. Each permitted character appears in the set once, so each is equally likely at every position.
 
-### BR-051: Access code uniqueness within a survey
+### BR-051: Access code uniqueness across surveys
 
-An access code must be unique among respondents of the same survey.
+A generated access code must be unique among the respondents of every survey of the site, not only of its own. The database still constrains uniqueness per survey only (`UNIQUE (survey_id, access_code)`), and imported or self-chosen (auto-registered) codes are not checked across surveys. The wider check is what lets Survey's login at an address that names no survey find the respondent by the code alone (Survey UC-001 BR-024).
 
 ---
 

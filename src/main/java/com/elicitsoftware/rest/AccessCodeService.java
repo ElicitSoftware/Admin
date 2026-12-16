@@ -342,8 +342,8 @@ public class AccessCodeService {
     /**
      * Generates a unique access code for a survey.
      * <p>
-     * Creates a new respondent record with an access code that is unique within the specified
-     * survey. If access code generation fails after multiple attempts, throws an
+     * Creates a new respondent record with an access code that no respondent of any survey
+     * has (UC-015 BR-051). If access code generation fails after multiple attempts, throws an
      * exception to prevent infinite loops.
      *
      * @param surveyId the ID of the survey to generate an access code for
@@ -358,8 +358,10 @@ public class AccessCodeService {
         try {
             while (tries > 0) {
                 accessCode = generator.nextString();
-                respondent = Respondent.findBySurveyAndAccessCode(surveyId, accessCode);
-                if (respondent == null) {
+                // BR-051: unique across every survey, not only this one. Survey's login at an
+                // address that names no survey finds the respondent by the code alone (Survey
+                // UC-001 BR-024), which needs the code to belong to one respondent.
+                if (Respondent.count("accessCode", accessCode) == 0) {
                     respondent = new Respondent();
                     respondent.survey = survey;
                     respondent.accessCode = accessCode;

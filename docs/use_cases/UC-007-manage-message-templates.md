@@ -57,7 +57,7 @@ The department chosen for a template is limited to the departments the authoring
 
 ### BR-079: Access code placeholder
 
-A template body may contain the placeholder `<ACCESS_CODE>`, which is replaced with the subject's survey access code when the message is built or sent (UC-004, BR-015). Use it to build the subject's personal login link, e.g. `https://survey.example.org/login/<ACCESS_CODE>`.
+A template body may contain the placeholder `<ACCESS_CODE>`, which is replaced with the subject's survey access code when the message is built or sent (UC-004, BR-015). An invitation link is written into the template as `https://<survey host>/<survey path>/<ACCESS_CODE>` (Survey UC-001 A6); the path is the survey's own and is not a placeholder. Use it to build the subject's personal login link, e.g. `https://survey.example.org/login/<ACCESS_CODE>`.
 
 ### BR-141: The preview is inert
 
