@@ -434,7 +434,7 @@
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <!-- 0.8.15 supports Java 26 class files; 0.8.12 fails to instrument
                      them (the JDK on this machine is newer than the Java 21 target). -->
-                <version>0.8.16</version>
+                <version>0.8.15</version>
                 <executions>
                     <execution>
                         <!--
