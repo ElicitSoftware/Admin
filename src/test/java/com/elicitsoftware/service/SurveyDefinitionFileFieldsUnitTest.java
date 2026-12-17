@@ -314,6 +314,10 @@ class SurveyDefinitionFileFieldsUnitTest {
         assertEquals("survey", SurveyDefinitionFileFields.urlPathSlug("???"));
         assertEquals("survey", SurveyDefinitionFileFields.urlPathSlug(null));
         assertEquals("report-survey", SurveyDefinitionFileFields.urlPathSlug("Report"));
+        // Umbrella #263: where the framework serves its theme and asset files.
+        assertEquals("aura-survey", SurveyDefinitionFileFields.urlPathSlug("Aura"));
+        assertEquals("lumo-survey", SurveyDefinitionFileFields.urlPathSlug("Lumo"));
+        assertEquals("assets-survey", SurveyDefinitionFileFields.urlPathSlug("Assets"));
         assertTrue(SurveyDefinitionFileFields.urlPathSlug("x".repeat(200)).length() <= 63);
     }
 
@@ -328,6 +332,11 @@ class SurveyDefinitionFileFieldsUnitTest {
         fields[12] = "login";
         assertEquals(Translations.get("definition.urlPathReserved", "login"),
                 assertThrows(IllegalArgumentException.class, () -> SurveyDefinitionFileFields.urlPathInFile(fields)).getMessage());
+        for (String reserved : new String[]{"aura", "lumo", "assets"}) {
+            fields[12] = reserved;
+            assertEquals(Translations.get("definition.urlPathReserved", reserved),
+                    assertThrows(IllegalArgumentException.class, () -> SurveyDefinitionFileFields.urlPathInFile(fields)).getMessage());
+        }
         fields[12] = "Not Valid";
         assertEquals(Translations.get("definition.urlPathInvalid", "Not Valid"),
                 assertThrows(IllegalArgumentException.class, () -> SurveyDefinitionFileFields.urlPathInFile(fields)).getMessage());
