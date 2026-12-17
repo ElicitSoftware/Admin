@@ -17,6 +17,7 @@ import com.elicitsoftware.service.EmailService;
 import com.elicitsoftware.service.ReportingService;
 import com.elicitsoftware.service.StatusDataSource;
 import com.elicitsoftware.service.StatusQuery;
+import com.vaadin.browserless.ExecutedJavaScript;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -702,13 +703,13 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         buildWithRows("elicit_admin");
         HorizontalLayout cell = actionCell(1);
         actionBox(cell).setValue(SearchView.ACTION_EXPORT);
-        UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations();
+        ExecutedJavaScript sent = ExecutedJavaScript.capture();
 
         test(submit(cell)).click();
 
-        assertTrue(UI.getCurrent().getInternals().dumpPendingJavaScriptInvocations().stream()
-                .anyMatch(js -> js.getInvocation().getExpression().contains("window.open")
-                        && js.getInvocation().getParameters().contains("/api/secured/respondent/export?id=102")));
+        assertTrue(sent.getExecutions().stream()
+                .anyMatch(js -> js.getExpression().contains("window.open")
+                        && js.getParameters().contains("/api/secured/respondent/export?id=102")));
         assertEquals(List.of(t("searchView.action.exportDownloading")), notifications());
         assertTrue(emailed.isEmpty());
         assertTrue(printed.isEmpty());

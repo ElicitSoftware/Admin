@@ -12,6 +12,7 @@ package com.elicitsoftware.admin.flow;
  */
 
 import com.elicitsoftware.model.User;
+import com.vaadin.browserless.ExecutedJavaScript;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -85,11 +86,12 @@ class SignInPagesUnitTest extends PlainSmallViewTestSupport {
     void given_unauthorizedViewAttached_when_logoutClicked_then_browserIsSentToLogout() {
         UnauthorizedView view = new UnauthorizedView();
         UI.getCurrent().add(view);
-        pendingJs();
+        ExecutedJavaScript js = ExecutedJavaScript.capture();
 
         test(logoutButton(view)).click();
 
-        assertTrue(pendingJs().contains("/logout"), "the page location must be set to /logout");
+        assertTrue(js.getExecutions().stream().anyMatch(sent -> sent.getParameters().toString().contains("/logout")),
+                "the page location must be set to /logout");
     }
 
     @Test
