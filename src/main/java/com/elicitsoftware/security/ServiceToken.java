@@ -27,8 +27,9 @@ import java.util.Set;
 /**
  * The deployment's service token (NFR-024): the shared secret Elicit's services authenticate
  * their calls to each other with. The console is a caller only. It sends the token to Survey's
- * {@code /api} paths (UC-018 BR-159) and to a report service whose origin this site's
- * configuration names as trusted (UC-018 BR-160), and to nothing else.
+ * {@code /api} paths (UC-018 BR-159), to a report service at a site service this console maps
+ * (UC-005 BR-206), and to a report service whose origin this site's configuration names as
+ * trusted (UC-018 BR-160), and to nothing else.
  * <p>
  * The value is read here and nowhere else, and it leaves this class only as the value of an
  * {@code Authorization} header. It is never logged, rendered, put in an address or included in
@@ -193,7 +194,8 @@ public class ServiceToken {
     /**
      * The {@code Authorization} header value for a call to an address this site's own
      * configuration names: Survey's {@code /api} paths under {@code elicit.survey.url} (UC-018
-     * BR-159). Never for an address that came from a survey definition; that is
+     * BR-159), or a site service resolved through {@code elicit.services.<name>.url} (UC-005
+     * BR-206). Never for an address that came from a survey definition; that is
      * {@link #authorizationFor(URI)}.
      *
      * @return the header value, {@code Bearer} followed by the token

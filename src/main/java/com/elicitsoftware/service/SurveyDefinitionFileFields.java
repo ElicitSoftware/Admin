@@ -417,6 +417,28 @@ final class SurveyDefinitionFileFields {
     }
 
     /**
+     * UC-018 BR-207: the addresses of a definition file's reports and post-survey actions (the
+     * fifth field of each record), in file order, which an apply checks for site services this
+     * console cannot resolve. Blank addresses are left out.
+     */
+    static java.util.List<String> reportAndActionAddresses(String content) {
+        java.util.List<String> addresses = new java.util.ArrayList<>();
+        for (String raw : content.split("\\R")) {
+            String line = raw.trim();
+            String lower = line.toLowerCase();
+            if (!lower.startsWith("reports:") && !lower.startsWith("post_survey_actions:")) {
+                continue;
+            }
+            String[] fields = parseFields(line.substring(line.indexOf(':') + 1).trim());
+            String url = fields.length > 4 && fields[4] != null ? fields[4].trim() : "";
+            if (!url.isEmpty()) {
+                addresses.add(url);
+            }
+        }
+        return addresses;
+    }
+
+    /**
      * Resolves a required (NOT NULL) FK reference. Throws if not found in map.
      */
     static Long resolveRequired(Long oldId, Map<Long, Long> map, String entityDesc) {

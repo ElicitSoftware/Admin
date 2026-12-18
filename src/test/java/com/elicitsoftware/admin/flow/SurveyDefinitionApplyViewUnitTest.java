@@ -144,6 +144,22 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
                 "no reporting line when none was reported");
     }
 
+    /** UC-018 A9, BR-207: unmapped site services are named under their own heading; the apply stands. */
+    @Test
+    void given_unmappedSiteServices_when_applied_then_theyAreListedUnderTheirHeadingAndTheTitleIsUnchanged() {
+        String line = "Site service 'fhhs' is not mapped on this console: set elicit.services.fhhs.url (ELICIT_SERVICES_FHHS_URL)";
+        answer = new ApplyResult(Action.UPDATE, KEY, true, "Updated",
+                new SurveyDefinitionUpdateService.UpdateResult(true, List.of(), null, KEY, List.of(line)));
+
+        view.handleUpload(new byte[0], "f.elicit");
+
+        ResultDialog dialog = openDialog();
+        assertEquals(t("surveyDefinitionApplyView.surveyUpdated"), dialog.getHeaderTitle());
+        assertEquals(List.of(t("surveyDefinitionApplyView.siteServices")), headingsIn(dialog));
+        assertEquals(List.of(line), detailsIn(dialog));
+        assertEquals(List.of(), errorsIn(dialog), "a warning, not an error");
+    }
+
     @Test
     void given_revisionFile_when_applied_then_updateCountsAreSummarised() {
         Map<String, TableUpdateCounts> counts = new LinkedHashMap<>();

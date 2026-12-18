@@ -381,6 +381,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `surveyDefinitionApplyView.recordsInstalled` | Records installed: {0} | Apply survey definition screen · result summary line | 40 | params: {0} = count |
 | `surveyDefinitionApplyView.countsHeader` | created / versioned / unchanged / retired: | Apply survey definition screen · heading above per-table counts in that order | 60 |  |
 | `surveyDefinitionApplyView.errors` | Errors: | Apply survey definition screen · result summary heading | 15 |  |
+| `surveyDefinitionApplyView.siteServices` | Site services to map: | Apply Survey Definition result · heading over the site services still to be mapped; the apply succeeded | 60 |  |
 | `unauthorizedView.title` | Access Restricted | Access restricted screen · heading | 30 |  |
 | `unauthorizedView.message` | You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'elicit_user' or 'elicit_admin' role. | Access restricted screen · paragraph; elicit_user and elicit_admin are technical role names, keep them | 200 |  |
 | `unauthorizedView.logout` | Logout | Access restricted screen · button | 15 |  |
@@ -727,6 +728,11 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `reportingRebuild.disabled` | Reporting ETL is disabled (elicit.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
 | `serviceToken.notConfigured` | service token not configured (ELICIT_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another Elicit service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
 | `serviceToken.refused` | the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another Elicit service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
+| `siteServices.unmapped` | Site service ''{0}'' is not mapped: set {1} ({2}) | Report error block, Connections result · why a report was not requested or an address not checked; the setting and variable names stay | 160 | params: {0} = service name, {1} = setting name, {2} = environment variable |
+| `siteServices.badMapping` | Site service ''{0}'' is mapped wrongly: {1} ({2}) must be an absolute http or https address with a host and no user information, query or fragment | Report error block, Connections result, Apply Survey Definition result · why a site service's configured address cannot be used; the setting and variable names, http and https stay | 240 | params: {0} = service name, {1} = setting name, {2} = environment variable |
+| `siteServices.malformed` | The address names a site service in a form that is not understood: write {0} followed by nothing or a path beginning with / | Report error block, Connections result · why an address that names a site service is refused | 180 | params: {0} = the form {service:<name>}, which stays |
+| `siteServices.unmappedAtApply` | Site service ''{0}'' is not mapped on this console: set {1} ({2}) on every module that calls it, Admin and Survey for a report and Survey for a post-survey action | Apply Survey Definition result · one line under surveyDefinitionApplyView.siteServices; Admin and Survey are module names and stay | 260 | params: {0} = service name, {1} = setting name, {2} = environment variable |
+| `siteServices.malformedAtApply` | The address {0} names a site service in a form that is not understood: write {1} followed by nothing or a path beginning with / | Apply Survey Definition result · one line under surveyDefinitionApplyView.siteServices | 260 | params: {0} = the address as the definition writes it, {1} = the form {service:<name>}, which stays |
 | `mainLayout.nav.participation` | Participation | Navigation drawer · menu item | 25 |  |
 | `participationView.title` | Participation | Participation page · page heading and browser tab title | 40 |  |
 | `participationView.intro` | How one survey is doing in your departments: who was registered, started and finished, and how finished respondents answered the questions the survey's author marked for this report. Every figure is a count; no respondent is shown. | Participation page · explanation under the heading | 300 |  |
@@ -1128,6 +1134,7 @@ surveyDefinitionApplyView.inNoDepartment=This survey is in no department yet. Ad
 surveyDefinitionApplyView.recordsInstalled=Records installed: {0}
 surveyDefinitionApplyView.countsHeader=created / versioned / unchanged / retired:
 surveyDefinitionApplyView.errors=Errors:
+surveyDefinitionApplyView.siteServices=Site services to map:
 unauthorizedView.title=Access Restricted
 unauthorizedView.message=You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'elicit_user' or 'elicit_admin' role.
 unauthorizedView.logout=Logout
@@ -1474,6 +1481,11 @@ searchView.status.finished=Finished
 reportingRebuild.disabled=Reporting ETL is disabled (elicit.etl.enabled=false)
 serviceToken.notConfigured=service token not configured (ELICIT_SERVICE_TOKEN is not set)
 serviceToken.refused=the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services
+siteServices.unmapped=Site service ''{0}'' is not mapped: set {1} ({2})
+siteServices.badMapping=Site service ''{0}'' is mapped wrongly: {1} ({2}) must be an absolute http or https address with a host and no user information, query or fragment
+siteServices.malformed=The address names a site service in a form that is not understood: write {0} followed by nothing or a path beginning with /
+siteServices.unmappedAtApply=Site service ''{0}'' is not mapped on this console: set {1} ({2}) on every module that calls it, Admin and Survey for a report and Survey for a post-survey action
+siteServices.malformedAtApply=The address {0} names a site service in a form that is not understood: write {1} followed by nothing or a path beginning with /
 mainLayout.nav.participation=Participation
 participationView.title=Participation
 participationView.intro=How one survey is doing in your departments: who was registered, started and finished, and how finished respondents answered the questions the survey's author marked for this report. Every figure is a count; no respondent is shown.

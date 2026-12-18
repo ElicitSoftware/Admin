@@ -86,6 +86,7 @@ public class SurveyDefinitionImportResource {
             if (result.isSuccess()) {
                 // The import has committed (importFromFile is transactional and has returned),
                 // so Survey can see the new survey; the rebuild's outcome never fails the import.
+                response.setWarnings(result.getWarnings());
                 response.setReporting(reportingSchemaRebuildClient.rebuild(result.getSurveyKey()).summaryLine());
                 return Response.ok(response).build();
             } else {
@@ -117,6 +118,7 @@ public class SurveyDefinitionImportResource {
         private String message;
         private java.util.Map<String, Integer> counts;
         private String reporting;
+        private java.util.List<String> warnings = java.util.List.of();
 
         /**
          * Default constructor for JSON serialization.
@@ -200,5 +202,19 @@ public class SurveyDefinitionImportResource {
          * @param counts breakdown of records by table
          */
         public void setCounts(java.util.Map<String, Integer> counts) { this.counts = counts; }
+
+        /**
+         * Returns the site services the applied survey names that this console cannot resolve.
+         *
+         * @return one line per service, with the setting that maps it (UC-018 BR-207); empty when none
+         */
+        public java.util.List<String> getWarnings() { return warnings; }
+
+        /**
+         * Sets the site services the applied survey names that this console cannot resolve.
+         *
+         * @param warnings one line per service (UC-018 BR-207)
+         */
+        public void setWarnings(java.util.List<String> warnings) { this.warnings = warnings; }
     }
 }

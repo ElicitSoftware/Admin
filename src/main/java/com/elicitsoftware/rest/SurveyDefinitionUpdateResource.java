@@ -99,6 +99,7 @@ public class SurveyDefinitionUpdateResource {
             if (result.isSuccess()) {
                 // The update has committed (updateFromFile is transactional and has returned),
                 // so Survey can see the new versions; the rebuild's outcome never fails the update.
+                response.setWarnings(result.getWarnings());
                 response.setReporting(reportingSchemaRebuildClient.rebuild(result.getSurveyKey()).summaryLine());
                 return Response.ok(response).build();
             } else {
@@ -141,6 +142,7 @@ public class SurveyDefinitionUpdateResource {
         private String message;
         private Map<String, SurveyDefinitionUpdateService.TableUpdateCounts> counts;
         private String reporting;
+        private java.util.List<String> warnings = java.util.List.of();
 
         /**
          * Default constructor for JSON serialization.
@@ -219,5 +221,19 @@ public class SurveyDefinitionUpdateResource {
          * @param counts per-table created/versioned/unchanged breakdown
          */
         public void setCounts(Map<String, SurveyDefinitionUpdateService.TableUpdateCounts> counts) { this.counts = counts; }
+
+        /**
+         * Returns the site services the applied survey names that this console cannot resolve.
+         *
+         * @return one line per service, with the setting that maps it (UC-018 BR-207); empty when none
+         */
+        public java.util.List<String> getWarnings() { return warnings; }
+
+        /**
+         * Sets the site services the applied survey names that this console cannot resolve.
+         *
+         * @param warnings one line per service (UC-018 BR-207)
+         */
+        public void setWarnings(java.util.List<String> warnings) { this.warnings = warnings; }
     }
 }

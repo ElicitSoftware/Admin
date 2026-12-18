@@ -133,6 +133,7 @@ public class SurveyDefinitionApplyView extends VerticalLayout {
                         installed.add(ResultDialog.Line.detail(table + ": " + count)));
                 sections.add(new ResultDialog.Section(installed));
                 addErrors(sections, imported.getErrors());
+                addSiteServices(sections, imported.getWarnings());
             }
             case SurveyDefinitionUpdateService.UpdateResult updated -> {
                 Map<String, SurveyDefinitionUpdateService.TableUpdateCounts> counts = updated.getCounts();
@@ -146,6 +147,7 @@ public class SurveyDefinitionApplyView extends VerticalLayout {
                     sections.add(new ResultDialog.Section(reconciled));
                 }
                 addErrors(sections, updated.getErrors());
+                addSiteServices(sections, updated.getWarnings());
             }
             case null, default -> {
                 // A rejection carries no per-table detail (a null detail, which a pattern switch
@@ -157,6 +159,19 @@ public class SurveyDefinitionApplyView extends VerticalLayout {
             sections.add(ResultDialog.Section.of(ResultDialog.Line.message(result.reporting())));
         }
         return sections;
+    }
+
+    /**
+     * UC-018 A9, BR-207: the site services the applied survey names that this console cannot
+     * resolve, under a heading of their own. The apply stands; the title is not changed.
+     */
+    private void addSiteServices(List<ResultDialog.Section> sections, List<String> warnings) {
+        if (warnings != null && !warnings.isEmpty()) {
+            List<ResultDialog.Line> lines = new ArrayList<>();
+            lines.add(ResultDialog.Line.heading(getTranslation("surveyDefinitionApplyView.siteServices")));
+            warnings.forEach(warning -> lines.add(ResultDialog.Line.detail(warning)));
+            sections.add(new ResultDialog.Section(lines));
+        }
     }
 
     private void addErrors(List<ResultDialog.Section> sections, List<String> errors) {
