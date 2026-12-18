@@ -25,7 +25,7 @@
    - For the remaining tables that are part of the survey definition but not Type 2 versioned (reports, post-survey actions, dimensions, ontology, metadata): a matched record with different content is updated in place (no version history); an element key with no match is inserted as a brand-new record. Dimensions, being a shared lookup, are also matched by name.
    - A file record marked as retired (its validity window closed by the authoring tool when the element was removed) has the target's current version closed as of now, with nothing inserted; a record already retired here, or never installed here, is left alone. Respondents who started earlier keep the element; new respondents do not see it.
    - A target record whose element key no longer appears anywhere in the file is left untouched; this use case never deletes.
-6. The system reports success with per-table counts of records created, versioned (or updated in place), retired, or left unchanged.
+6. The system reports success with per-table counts of records created, versioned (or updated in place), retired, or left unchanged, and names each site service the survey's report and post-survey action addresses name that this console has not mapped (UC-018 BR-207).
 7. The system asks the Survey application to rebuild its reporting schema (Survey UC-008, `POST /api/etl/build`) so renamed steps and sections, new dimensions and newly tagged questions are reportable without a restart, and adds the outcome to its report: "Reporting schema rebuilt." or "Reporting schema not rebuilt: reason".
 
 ## Alternative Flows
@@ -88,6 +88,14 @@
 1. The system reports the update as successful, with "Reporting schema not rebuilt:" and the reason as the last line of the result, and logs the reason at WARN (UC-018 BR-108).
 2. The administrator fixes the cause and re-applies the same file -- an equal revision passes the regression check (BR-070) and every record reconciles as unchanged -- or restarts Survey.
 
+### A9: An address names a site service this console has not mapped
+
+**Trigger:** A report or post-survey action address in the file names a site service that this console has not mapped, has mapped wrongly, or names in a form that is not understood (step 6).
+**Flow:**
+
+1. The system reports the update as successful and names each such service with the setting that maps it, as UC-018 A9 states (UC-018 BR-207). The update is not refused for it.
+2. Use case continues at step 7.
+
 ## Postconditions
 
 ### Success Postconditions
@@ -112,7 +120,7 @@ A file whose `surveys:` record carries an address path moves the survey to it, u
 
 ### BR-064: Survey shell and Type 1 tables update in place; Type 2 structure is versioned
 
-Updating a survey changes its own attributes (e.g., title, description, `published_by`, `published_comment`) in place, as do the survey-definition tables with no version history (reports, post-survey actions, dimensions, ontology, metadata). Changes to the eight Type 2 structural children are versioned instead: the prior effective-dated version is closed and a new one is inserted, never overwritten.
+Updating a survey changes its own attributes (e.g., title, description, `published_by`, `published_comment`) in place, as do the survey-definition tables with no version history (reports, post-survey actions, dimensions, ontology, metadata). Changes to the eight Type 2 structural children are versioned instead: the prior effective-dated version is closed and a new one is inserted, never overwritten. A report or post-survey action address is therefore the file's after an update, and a site's own hand edit of it is undone; an address that names a site service (UC-005 BR-206) carries only the name, and the address it resolves to stays in the site's configuration, which an update never touches (UC-018 BR-207).
 
 ### BR-065: Stable key and database identifier never change
 

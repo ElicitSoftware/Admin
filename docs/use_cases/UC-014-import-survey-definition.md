@@ -18,7 +18,7 @@
 1. The administrator uploads a survey definition file.
 2. The system validates the file's format header.
 3. The system inserts the survey with a fresh identifier and a recomputed display order, then each dependent record, rewriting all references from source identifiers to the newly assigned ones. The survey's stable, cross-instance key is carried over from the file if present, or freshly assigned if the file predates key assignment.
-4. The system reports success with per-table counts of the records imported.
+4. The system reports success with per-table counts of the records imported, and names each site service the survey's report and post-survey action addresses name that this console has not mapped (UC-018 BR-207).
 5. The system asks the Survey application to rebuild its reporting schema (Survey UC-008, `POST /api/etl/build`) so the new survey is reportable without a restart, and adds the outcome to its report: "Reporting schema rebuilt." or "Reporting schema not rebuilt: reason".
 
 ## Alternative Flows
@@ -58,6 +58,14 @@
 
 1. The system reports the import as successful, with "Reporting schema not rebuilt:" and the reason as the last line of the result, and logs the reason at WARN (UC-018 BR-108).
 2. The administrator fixes the cause and re-applies the file through UC-018 (every record reconciles as unchanged) or restarts Survey.
+
+### A6: An address names a site service this console has not mapped
+
+**Trigger:** A report or post-survey action address in the file names a site service that this console has not mapped, has mapped wrongly, or names in a form that is not understood (step 4).
+**Flow:**
+
+1. The system reports the import as successful and names each such service with the setting that maps it, as UC-018 A9 states (UC-018 BR-207). The import is not refused for it.
+2. Use case continues at step 5.
 
 ## Postconditions
 
@@ -106,7 +114,7 @@ After the import has committed, the Survey application is asked once to rebuild 
 
 ### Post-survey action fields (Elicit#95)
 
-A post-survey action is installed with its method and whether it sends the External ID, and a definition with an External-ID action at a non-`https` address is refused (UC-018 BR-134, BR-135).
+A post-survey action is installed with its method and whether it sends the External ID, and a definition with an External-ID action at a non-`https` address, a site-service address included, is refused (UC-018 BR-134, BR-135). A report or action address that names a site service is installed as written, never resolved, so the row carries only the service's name (UC-005 BR-206).
 
 ---
 

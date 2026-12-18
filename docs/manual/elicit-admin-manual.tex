@@ -568,6 +568,13 @@ built-in respondent report, or a small service the deployment runs, such as the 
 of the Family Health History Survey. A survey that lists none prints an empty document.
 \ui{System} $>$ \ui{Connections} lists the report services this deployment will call and checks
 that each one answers.
+
+A report's address may name a \term{site service}, such as \texttt{\{service:fhhs\}/proband/report},
+rather than a full address. The definition then carries only the service's name, and each
+deployment says once in its configuration where that service runs, so the same file works
+everywhere and applying it again never moves the call. If the console does not know where a
+named service runs, that report's error block names the setting to give it, such as
+\opt{elicit.services.fhhs.url}; pass that on to whoever runs the deployment.
 \end{elicitnote}
 
 If one report fails, the PDF carries an error block in its place and the others print as
@@ -737,6 +744,11 @@ Two other endings need someone's attention:
         the cause is fixed, or ask whoever runs the deployment to restart Survey. When the
         deployment builds reporting tables only at a restart, the result says nothing about
         them at all.
+  \item[\ui{Site services to map}] The survey is installed, but some of its reports or
+        post-survey actions name a site service this console has not been told the address of.
+        Each line names the service and the setting that gives its address. Pass the lines on to
+        whoever runs the deployment: the service must be configured on every part of Elicit that
+        calls it. Nothing needs applying again once it is.
 \end{description}
 
 \subsection{Exporting a definition}
@@ -858,6 +870,10 @@ dependency, checked one at a time or all at once.}
 
 Each check sends one read-only request and gives up after a few seconds. Post-survey actions are
 never invoked and no report is generated, so checking is safe at any time.
+
+An address that names a site service is shown where this console's configuration sends it. One
+the console has not been told the address of is not checked; its row names the setting that is
+missing.
 
 \subsection{OIDC}
 
