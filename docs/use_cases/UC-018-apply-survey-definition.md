@@ -152,7 +152,7 @@ A `post_survey_actions` record may carry two fields after its `execution_order`:
 
 ### BR-135: An action that sends the External ID must use https
 
-The subject's External ID usually identifies a person in another system, so an action that sends it must be called at an `https` address (Survey UC-015 BR-002). A definition carrying such an action at any other address is refused as a whole, before anything is written, naming the action; the authoring tool refuses it too (Author UC-052), so only a hand-edited file meets this rule. An action address that names a site service (UC-005 BR-206) is not `https` as far as this console can tell, because the scheme is in the site's mapping and the action is called by Survey, not by this console; such an action that sends the External ID is refused too, and is written with its full `https` address.
+The subject's External ID usually identifies a person in another system, so an action that sends it must be called at an `https` address (Survey UC-015 BR-002). A definition carrying such an action at any other address is refused as a whole, before anything is written, naming the action; the authoring tool refuses it too (Author UC-052), so only a hand-edited file meets this rule. An action address that names a site service (UC-005 BR-206) is not refused here: its scheme is the site's mapping, which this console cannot see and does not use, because Survey calls the action. Survey holds the mapped address to `https` before it calls (Survey UC-015 BR-002), as the authoring tool leaves it to do (Author UC-052 BR-011).
 
 ### BR-207: An unmapped site service is reported at apply, never refused
 

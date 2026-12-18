@@ -41,4 +41,14 @@ class PostSurveyActionFieldsTest {
                 "post_survey_actions: 4|d|Old|d|http://x.example/old|4");
         assertEquals(List.of("Leaky"), SurveyDefinitionFileFields.externalIdActionsWithoutHttps(file));
     }
+
+    /** UC-018 BR-135, UC-005 BR-206: a site service's scheme is the site's mapping, which Survey checks. */
+    @Test
+    void anExternalIdActionNamingASiteServiceIsLeftToSurvey() {
+        String file = String.join("\n",
+                "# ELICIT_SURVEY_EXPORT_V1",
+                "post_survey_actions: 1|a|Mapped|d|{service:records}/send/{externalId}|1|POST|true",
+                "post_survey_actions: 2|b|Leaky|d|http://x.example/{externalId}|2|GET|true");
+        assertEquals(List.of("Leaky"), SurveyDefinitionFileFields.externalIdActionsWithoutHttps(file));
+    }
 }
