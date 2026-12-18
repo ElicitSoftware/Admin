@@ -90,7 +90,7 @@ public final class SiteServices {
 
     /** Why an address that names a site service cannot be called. */
     public enum Problem {
-        /** The address begins {@code {service:} but is not a reference followed by a path. */
+        /** The address begins <code>{service:</code> but is not a reference followed by a path. */
         MALFORMED,
         /** This console has no mapping for the name. */
         UNMAPPED,
@@ -155,7 +155,7 @@ public final class SiteServices {
      * Whether an address names a site service, well formed or not.
      *
      * @param address a report's or post-survey action's address, or null
-     * @return true when it begins {@code {service:}
+     * @return true when it begins <code>{service:</code>
      */
     public static boolean namesService(String address) {
         return address != null && address.startsWith(PREFIX);
@@ -167,7 +167,7 @@ public final class SiteServices {
      * @param address a report's or post-survey action's address, or null
      * @return the reference, or empty for an address that does not name a site service
      * @throws UnresolvedException ({@link Problem#MALFORMED}) for an address that begins
-     *                             {@code {service:} in any other form
+     *                             <code>{service:</code> in any other form
      */
     public static Optional<Reference> reference(String address) {
         if (!namesService(address)) {
