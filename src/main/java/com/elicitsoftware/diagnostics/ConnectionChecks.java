@@ -13,6 +13,7 @@ package com.elicitsoftware.diagnostics;
 
 import com.elicitsoftware.admin.i18n.Translations;
 import com.elicitsoftware.service.ReportingService;
+import com.elicitsoftware.service.SiteServices;
 import com.elicitsoftware.model.PostSurveyAction;
 import com.elicitsoftware.model.ReportDefinition;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -78,6 +79,12 @@ public class ConnectionChecks {
             .followRedirects(HttpClient.Redirect.NEVER)
             .build();
 
+    /**
+     * Resolves an address that names a site service through this console's mapping (UC-025
+     * BR-208). Not a bean: it reads the configuration at every call.
+     */
+    SiteServices siteServices = new SiteServices();
+
     /** Creates the bean; CDI manages its lifecycle. */
     public ConnectionChecks() {
         // CDI managed bean
@@ -111,13 +118,14 @@ public class ConnectionChecks {
             if (report.url != null && !report.url.isBlank()) {
                 String survey = report.survey != null ? report.survey.name : "?";
                 targets.add(new Target(Translations.get("systemConnectionsView.group.reportService"), report.name + " (" + survey + ")",
-                        reportAddress(surveyUrl, report.url), Kind.HTTP));
+                        reportAddress(surveyUrl, report.url, siteServices), Kind.HTTP));
             }
         }
         for (PostSurveyAction action : PostSurveyAction.<PostSurveyAction>listAll()) {
             if (action.url != null && !action.url.isBlank()) {
                 String survey = action.survey != null ? action.survey.name : "?";
-                targets.add(new Target(Translations.get("systemConnectionsView.group.postSurveyAction"), action.name + " (" + survey + ")", action.url, Kind.HTTP));
+                targets.add(new Target(Translations.get("systemConnectionsView.group.postSurveyAction"), action.name + " (" + survey + ")",
+                        siteAddress(action.url, siteServices).orElse(action.url), Kind.HTTP));
             }
         }
 
@@ -141,13 +149,40 @@ public class ConnectionChecks {
      * address that cannot be resolved is returned as stored, and the probe reports why it fails.
      */
     static String reportAddress(String surveyUrl, String reportUrl) {
-        if (surveyUrl == null) {
+        return reportAddress(surveyUrl, reportUrl, new SiteServices());
+    }
+
+    /**
+     * As {@link #reportAddress(String, String)}, with an address that names a site service
+     * resolved through {@code siteServices} (UC-025 BR-208) and returned as stored when it cannot be.
+     */
+    static String reportAddress(String surveyUrl, String reportUrl, SiteServices siteServices) {
+        Optional<String> site = siteAddress(reportUrl, siteServices);
+        if (site.isPresent()) {
+            return site.get();
+        }
+        if (SiteServices.namesService(reportUrl) || surveyUrl == null) {
             return reportUrl;
         }
         try {
             return ReportingService.resolveReportUri(surveyUrl, reportUrl).toString();
         } catch (URISyntaxException | RuntimeException e) {
             return reportUrl;
+        }
+    }
+
+    /**
+     * Where an address that names a site service is called (UC-025 BR-208): the mapped address
+     * followed by the rest of the stored one.
+     *
+     * @return the resolved address; empty for an address that names no site service, or one this
+     *         console cannot resolve, which is then shown as stored and not probed
+     */
+    static Optional<String> siteAddress(String address, SiteServices siteServices) {
+        try {
+            return siteServices.resolve(address);
+        } catch (SiteServices.UnresolvedException e) {
+            return Optional.empty();
         }
     }
 
@@ -159,6 +194,15 @@ public class ConnectionChecks {
      */
     public CheckResult check(Target target) {
         long start = System.nanoTime();
+        if (target.kind() == Kind.HTTP && SiteServices.namesService(target.address())) {
+            // UC-025 A5: still a site-service reference, so this console cannot resolve it; the
+            // reason names the setting, and nothing is sent.
+            try {
+                siteServices.resolve(target.address());
+            } catch (SiteServices.UnresolvedException e) {
+                return CheckResult.unknown(target.name(), e.describe());
+            }
+        }
         try {
             return switch (target.kind()) {
                 case OIDC_DISCOVERY -> discovery(target, start);

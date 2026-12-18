@@ -18,6 +18,7 @@ import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 import org.eclipse.microprofile.rest.client.RestClientBuilder;
 
@@ -133,6 +134,12 @@ public class ReportingService {
     ServiceToken serviceToken;
 
     /**
+     * Resolves a report address that names a site service through this console's mapping
+     * (UC-005 BR-206). Not a bean: it reads the configuration at every call.
+     */
+    SiteServices siteServices = new SiteServices();
+
+    /**
      * Default constructor for ReportingService.
      * <p>
      * Creates a new ReportingService instance with default values.
@@ -179,7 +186,8 @@ public class ReportingService {
     }
 
     /**
-     * Resolves a report's address (UC-005 BR-023). An absolute URL is used as written. A relative
+     * Resolves a report's address (UC-005 BR-023). An address that names a site service is not
+     * resolved here but by {@link SiteServices} (BR-206). An absolute URL is used as written. A relative
      * path is resolved under Survey's base address, keeping any path prefix the site runs Survey
      * under, so {@code /api/reports/respondent} on a Survey at {@code https://host/survey} becomes
      * {@code https://host/survey/api/reports/respondent}.
@@ -218,30 +226,47 @@ public class ReportingService {
 
     /**
      * Asks one report service for a respondent's report, with the language they answered in. The
-     * service token goes with the request only when the report's address is at a trusted origin
-     * (UC-018 BR-160), and a redirect is never followed. The call has no timeout of its own; the REST
+     * service token goes with the request only when the report's address names a site service this
+     * console maps (UC-005 BR-206) or is at a trusted origin (UC-018 BR-160), and a redirect is
+     * never followed. The call has no timeout of its own; the REST
      * client's defaults apply.
      *
      * @param rpt           the report definition naming the service's address
      * @param respondent_id the respondent whose report is wanted
      * @return the service's report; otherwise a report carrying a fixed error text (UC-005 BR-140) when
-     *         the token is missing (UC-018 BR-161), the service refuses or fails, or its answer cannot
-     *         be read. The cause is logged, never shown.
+     *         the token is missing (UC-018 BR-161), the address names a site service that is not
+     *         mapped, is mapped wrongly or is malformed (UC-005 BR-206), the service refuses or
+     *         fails, or its answer cannot be read. The cause is logged, never shown.
      */
     ReportResponse callReport(ReportDefinition rpt, int respondent_id) {
         boolean tokenSent = false;
         try {
             ReportRequest request = new ReportRequest(respondent_id, answeringLanguage(respondent_id));
-            // UC-018 BR-160: the address is the definition's, so the token goes with the request
-            // only when the resolved address's origin is one this site's configuration trusts.
-            URI address = resolveReportUri(surveyUrl, rpt.url);
-            tokenSent = serviceToken.authorizationFor(address).isPresent();
+            // UC-005 BR-206: a site service is called at the address this console maps it to,
+            // which is configuration, so the token goes with it as it does to Survey. Any other
+            // address is the definition's, and UC-018 BR-160 gives it the token only when its
+            // resolved origin is one this site's configuration trusts.
+            Optional<SiteServices.Reference> service = SiteServices.reference(rpt.url);
+            URI address;
+            java.util.function.Predicate<URI> mayCarryToken;
+            if (service.isPresent()) {
+                address = new URI(siteServices.resolve(service.get()));
+                Optional<ServiceToken.Origin> mapped = ServiceToken.Origin.of(address);
+                // UC-018 BR-161: throws when no token is configured, so the call is not made.
+                serviceToken.authorization();
+                tokenSent = true;
+                mayCarryToken = uri -> mapped.isPresent() && mapped.equals(ServiceToken.Origin.of(uri));
+            } else {
+                address = resolveReportUri(surveyUrl, rpt.url);
+                tokenSent = serviceToken.authorizationFor(address).isPresent();
+                mayCarryToken = serviceToken::isTrusted;
+            }
             RestClientBuilder builder = RestClientBuilder.newBuilder()
                     .baseUri(address)
                     // Never followed, least of all with the token on the request.
                     .followRedirects(false);
             if (tokenSent) {
-                builder.register(new ServiceTokenHeader(serviceToken));
+                builder.register(new ServiceTokenHeader(serviceToken, mayCarryToken));
             }
             ReportResponse reportResponse = builder.build(ReportService.class).callReport(request);
             if (reportResponse == null) {
@@ -250,6 +275,10 @@ public class ReportingService {
                 return errorResponse(rpt, Translations.get("reporting.error.unavailable"), false);
             }
             return reportResponse;
+        } catch (SiteServices.UnresolvedException e) {
+            // UC-005 BR-206: an unmapped, wrongly mapped or malformed site service is not called.
+            Log.warnf("Report '%s' was not requested: %s", rpt.name, e.getMessage());
+            return errorResponse(rpt, e.describe(), false);
         } catch (ServiceToken.NotConfiguredException e) {
             // UC-018 BR-161: a trusted service is not called without the token.
             Log.warnf("Report '%s' was not requested: %s (%s is not set)", rpt.name, ServiceToken.NOT_CONFIGURED,
@@ -284,20 +313,27 @@ public class ReportingService {
     /**
      * Puts the service token on a report request (UC-018 BR-160). The address is judged once more
      * here, on the request as it is about to leave, so the header is only ever written beside a
-     * trusted origin.
+     * trusted origin or the origin of the mapped site service (UC-005 BR-206) it was resolved to.
      */
     static final class ServiceTokenHeader implements jakarta.ws.rs.client.ClientRequestFilter {
 
         private final ServiceToken serviceToken;
+        private final java.util.function.Predicate<URI> mayCarryToken;
 
         ServiceTokenHeader(ServiceToken serviceToken) {
+            this(serviceToken, serviceToken::isTrusted);
+        }
+
+        ServiceTokenHeader(ServiceToken serviceToken, java.util.function.Predicate<URI> mayCarryToken) {
             this.serviceToken = serviceToken;
+            this.mayCarryToken = mayCarryToken;
         }
 
         @Override
         public void filter(jakarta.ws.rs.client.ClientRequestContext context) {
-            serviceToken.authorizationFor(context.getUri()).ifPresent(value ->
-                    context.getHeaders().putSingle(jakarta.ws.rs.core.HttpHeaders.AUTHORIZATION, value));
+            if (mayCarryToken.test(context.getUri())) {
+                context.getHeaders().putSingle(jakarta.ws.rs.core.HttpHeaders.AUTHORIZATION, serviceToken.authorization());
+            }
         }
     }
 

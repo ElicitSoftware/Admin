@@ -126,6 +126,7 @@ public class SurveyDefinitionImportService {
         private final List<String> errors;
         private final Map<String, Integer> counts;
         private final UUID surveyKey;
+        private final List<String> warnings;
 
         /**
          * Creates a new ImportResult.
@@ -149,6 +150,23 @@ public class SurveyDefinitionImportService {
          * @param surveyKey the installed survey's portable key, or null when the file never got far enough to have one
          */
         public ImportResult(boolean success, int recordsImported, List<String> errors, Map<String, Integer> counts, UUID surveyKey) {
+            this(success, recordsImported, errors, counts, surveyKey, List.of());
+        }
+
+        /**
+         * Creates a new ImportResult naming the survey it installed and what the administrator
+         * must still do about it.
+         *
+         * @param success whether the import succeeded
+         * @param recordsImported number of records imported
+         * @param errors list of error messages
+         * @param counts breakdown of records by table
+         * @param surveyKey the installed survey's portable key, or null when the file never got far enough to have one
+         * @param warnings the site services this console cannot resolve (UC-018 BR-207), one line each
+         */
+        public ImportResult(boolean success, int recordsImported, List<String> errors, Map<String, Integer> counts, UUID surveyKey,
+                List<String> warnings) {
+            this.warnings = warnings == null ? List.of() : List.copyOf(warnings);
             this.success = success;
             this.recordsImported = recordsImported;
             this.errors = errors;
@@ -186,7 +204,20 @@ public class SurveyDefinitionImportService {
          * @return breakdown of records by table
          */
         public Map<String, Integer> getCounts() { return counts; }
+
+        /**
+         * The site services the installed survey's addresses name that this console cannot
+         * resolve (UC-018 BR-207), one translated line each. They do not fail the import.
+         * @return the lines, empty when there are none
+         */
+        public List<String> getWarnings() { return warnings; }
     }
+
+    /**
+     * Resolves the site services a definition's addresses name, to warn of the ones this console
+     * cannot resolve (UC-018 BR-207).
+     */
+    SiteServices siteServices = new SiteServices();
 
     /**
      * Imports survey definition data from an Elicit Survey export file.
@@ -494,8 +525,14 @@ public class SurveyDefinitionImportService {
                     .filter(e -> !SKIPPED_RETIRED.equals(e.getKey()))
                     .mapToInt(Map.Entry::getValue).sum();
             logAttempt(surveyInsert[0], fileName, errors.isEmpty(), errors, counts, fileRevision[0]);
+            // UC-018 BR-207: a site service this console cannot resolve is named, never refused.
+            List<String> warnings = errors.isEmpty()
+                    ? siteServices.applyWarnings(SurveyDefinitionFileFields.reportAndActionAddresses(
+                            new String(content, StandardCharsets.UTF_8)))
+                    : List.of();
+            warnings.forEach(warning -> io.quarkus.logging.Log.warnf("Survey definition %s: %s", fileName, warning));
             return new ImportResult(errors.isEmpty(), total, errors, counts,
-                    surveyInsert[0] == null ? null : surveyInsert[0].surveyKey());
+                    surveyInsert[0] == null ? null : surveyInsert[0].surveyKey(), warnings);
 
         } catch (IOException e) {
             errors.add(Translations.get("definition.readFailed", e.getMessage()));

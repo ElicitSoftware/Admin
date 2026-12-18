@@ -394,7 +394,8 @@ final class SurveyDefinitionFileFields {
 
     /**
      * UC-018 BR-135: the names of the post-survey actions in a definition file that send the
-     * External ID to an address that is not https. A file that has any is refused as a whole,
+     * External ID to a full address that is not https; one that names a site service is left to
+     * Survey, which sees the mapped address. A file that has any is refused as a whole,
      * before anything is written, so this reads the whole file first.
      */
     static java.util.List<String> externalIdActionsWithoutHttps(String content) {
@@ -409,11 +410,35 @@ final class SurveyDefinitionFileFields {
                 continue;
             }
             String url = fields.length > 4 && fields[4] != null ? fields[4].trim() : "";
-            if (!url.regionMatches(true, 0, "https://", 0, 8)) {
+            // UC-018 BR-135: a site service's scheme is the site's mapping, which Survey checks
+            // before it calls (Survey UC-015 BR-002), so only a full address is held to it here.
+            if (!SiteServices.namesService(url) && !url.regionMatches(true, 0, "https://", 0, 8)) {
                 refused.add(fields.length > 2 ? fields[2] : "?");
             }
         }
         return refused;
+    }
+
+    /**
+     * UC-018 BR-207: the addresses of a definition file's reports and post-survey actions (the
+     * fifth field of each record), in file order, which an apply checks for site services this
+     * console cannot resolve. Blank addresses are left out.
+     */
+    static java.util.List<String> reportAndActionAddresses(String content) {
+        java.util.List<String> addresses = new java.util.ArrayList<>();
+        for (String raw : content.split("\\R")) {
+            String line = raw.trim();
+            String lower = line.toLowerCase();
+            if (!lower.startsWith("reports:") && !lower.startsWith("post_survey_actions:")) {
+                continue;
+            }
+            String[] fields = parseFields(line.substring(line.indexOf(':') + 1).trim());
+            String url = fields.length > 4 && fields[4] != null ? fields[4].trim() : "";
+            if (!url.isEmpty()) {
+                addresses.add(url);
+            }
+        }
+        return addresses;
     }
 
     /**

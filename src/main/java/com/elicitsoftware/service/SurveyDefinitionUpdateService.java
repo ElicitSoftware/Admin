@@ -137,6 +137,7 @@ public class SurveyDefinitionUpdateService {
         private final List<String> errors;
         private final Map<String, TableUpdateCounts> counts;
         private final UUID surveyKey;
+        private final List<String> warnings;
 
         /**
          * Creates a new UpdateResult.
@@ -158,6 +159,22 @@ public class SurveyDefinitionUpdateService {
          * @param surveyKey the updated survey's portable key
          */
         public UpdateResult(boolean success, List<String> errors, Map<String, TableUpdateCounts> counts, UUID surveyKey) {
+            this(success, errors, counts, surveyKey, List.of());
+        }
+
+        /**
+         * Creates a new UpdateResult naming the survey it updated and what the administrator must
+         * still do about it.
+         *
+         * @param success   whether the update succeeded
+         * @param errors    list of error messages
+         * @param counts    breakdown of created/versioned/unchanged records by table
+         * @param surveyKey the updated survey's portable key
+         * @param warnings  the site services this console cannot resolve (UC-018 BR-207), one line each
+         */
+        public UpdateResult(boolean success, List<String> errors, Map<String, TableUpdateCounts> counts, UUID surveyKey,
+                List<String> warnings) {
+            this.warnings = warnings == null ? List.of() : List.copyOf(warnings);
             this.surveyKey = surveyKey;
             this.success = success;
             this.errors = errors;
@@ -192,7 +209,21 @@ public class SurveyDefinitionUpdateService {
          * @return the survey key or null
          */
         public UUID getSurveyKey() { return surveyKey; }
+
+        /**
+         * The site services the updated survey's addresses name that this console cannot resolve
+         * (UC-018 BR-207), one translated line each. They do not fail the update.
+         *
+         * @return the lines, empty when there are none
+         */
+        public List<String> getWarnings() { return warnings; }
     }
+
+    /**
+     * Resolves the site services a definition's addresses name, to warn of the ones this console
+     * cannot resolve (UC-018 BR-207).
+     */
+    SiteServices siteServices = new SiteServices();
 
     /** Accumulates created/versioned/unchanged counts for one table while the file is parsed. */
     private static final class MutableCounts {
@@ -517,7 +548,14 @@ public class SurveyDefinitionUpdateService {
             Map<String, TableUpdateCounts> immutableCounts = new LinkedHashMap<>();
             counts.forEach((table, c) -> immutableCounts.put(table, c.toImmutable()));
             logAttempt(target, fileName, errors.isEmpty(), errors, immutableCounts, fileRevision);
-            return new UpdateResult(errors.isEmpty(), errors, immutableCounts, target.surveyKey);
+            // UC-018 BR-207: a site service this console cannot resolve is named, never refused.
+            // The file's list is the survey's whole list after the update (BR-113).
+            List<String> warnings = errors.isEmpty()
+                    ? siteServices.applyWarnings(SurveyDefinitionFileFields.reportAndActionAddresses(
+                            new String(content, StandardCharsets.UTF_8)))
+                    : List.of();
+            warnings.forEach(warning -> io.quarkus.logging.Log.warnf("Survey definition %s: %s", fileName, warning));
+            return new UpdateResult(errors.isEmpty(), errors, immutableCounts, target.surveyKey, warnings);
 
         } catch (IOException e) {
             errors.add(Translations.get("definition.readFailed", e.getMessage()));
