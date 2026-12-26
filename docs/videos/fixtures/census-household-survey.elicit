@@ -1,0 +1,187 @@
+# ELICIT_SURVEY_EXPORT_V1
+# survey_id: 1
+# survey_key: 53f10494-b5f0-42cf-835b-bf86305c6c0e
+# survey_name: Census Household Survey
+# surveys: 1
+# select_groups: 6
+# select_items: 29
+# steps: 6
+# sections: 12
+# steps_sections: 12
+# questions: 26
+# sections_questions: 26
+# relationships: 13
+# reports: 1
+# post_survey_actions: 0
+# dimensions: 2
+# ontology: 11
+# metadata: 11
+# report_items: 8
+# translations: 0
+# generated: 2026-12-26T10:59:37.553403465-05:00
+# survey_revision: 2026-12-26T10:59:37.553403465-05:00
+
+surveys: 1|53f10494-b5f0-42cf-835b-bf86305c6c0e|Census Household Survey|1|Census Household Survey|A demonstration survey about census household data. It uses every question type and every rule the Elicit engine supports, exactly once where practical.|0001-0001-0000-0001-0000-0000-0000||author|First release.|en||census-household-survey
+select_groups: 1|8b64b514-cb22-49bf-838a-ee35c9ef8052|Gender|Gender choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_groups: 2|85e610ab-6cd7-45da-bdb5-ac21f7d0cb94|MaritalStatus|MaritalStatus choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_groups: 3|07f95420-e9f0-44f0-a364-66b2d439f7f6|Race|Race choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_groups: 4|b9afb950-75ce-4a5b-a92e-be6b17a6b6cd|Languages|Languages choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_groups: 5|b4e0e42b-2672-4bfe-8f51-c7241e60db3a|Tenure|Tenure choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_groups: 6|97755188-0907-4246-996a-e3e0474e576e|Relationship|Relationship choices|Text|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 1|5d074b8f-f08b-490c-a522-cf4bad753d94|1|Male|1|MALE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 2|5f1b5ef5-4473-47c8-b73e-ccc1950165e4|1|Female|2|FEMALE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 3|c360a3e8-d76a-4984-ad44-5a241bcd6ba6|1|Another gender|3|OTHER|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 4|2d7891cd-d1be-41c0-a3f7-fbe9aecaa35d|1|Prefer not to say|4|NOANS|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 5|1281a55f-97e5-48f8-bd12-cc9e53d0e5d5|2|Single, never married|1|SINGLE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 6|3f36335b-7405-45cb-a0fd-9963358ff0c8|2|Married|2|MARRIED|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 7|197ea4ca-7403-4567-b9aa-70c8a36c433e|2|Separated|3|SEPARATED|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 8|22d0cf5e-f045-4e72-bcb5-c872f161ae00|2|Divorced|4|DIVORCED|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 9|d050f2d9-f0ce-446b-bef2-c701974b4a8f|2|Widowed|5|WIDOWED|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 10|2f41d957-4237-4cfe-ae4a-8e17975a7c68|3|White|1|WHITE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 11|14c93887-5af5-4704-b6e2-f9353c727c9c|3|Black or African American|2|BLACK|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 12|36c59948-7943-4544-b607-1e970686571a|3|American Indian or Alaska Native|3|AMIND|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 13|4152ed45-f0e0-4112-9eac-32c680deb95e|3|Asian|4|ASIAN|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 14|e10703ff-f5c9-4522-b6a4-9042b440c00e|3|Native Hawaiian or Other Pacific Islander|5|NHPI|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 15|0ec9b4ec-0d15-4ecc-8cf8-240c3a5f4af5|3|Some other race or origin|6|OTHER|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 16|96f21025-bdd4-4fd0-b0ca-aa871611f801|4|English|1|ENGLISH|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 17|1885d4db-d2bd-4184-aa98-efa8e5a8fc71|4|Spanish|2|SPANISH|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 18|8682685f-25cf-48e4-a9f2-ef7ef18f5088|4|Arabic|3|ARABIC|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 19|02e04e50-6c70-415c-9004-edc63c935964|4|Chinese|4|CHINESE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 20|346a1bcc-b156-49c4-8db8-f913d8a8dfeb|4|Another language|5|OTHER|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 21|f131b75f-2c6b-4944-a9a3-a4ba54a7d4df|5|Owned by you or someone in this household|1|OWN|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 22|917936d3-4724-4977-b1c8-f2cd55cd7fd5|5|Rented|2|RENT|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 23|655e3fbf-3421-4d4c-aed7-1f3acc0cbdc9|5|Occupied without payment of rent|3|NOPAY|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 24|9baef039-53ab-4ef1-89a3-bcc6e0fd0a2f|6|Spouse or partner|1|SPOUSE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 25|91d1bc2b-3ef8-4333-a7af-c2013916042f|6|Child|2|CHILD|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 26|a49e222d-da4d-4b56-a34f-5b54c86360e0|6|Parent|3|PARENT|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 27|6da42825-2fab-4a6d-a394-d79d4cc52b77|6|Brother or sister|4|SIBLING|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 28|da59022b-2a2e-411e-b424-07d46b3a618d|6|Roommate or housemate|5|ROOMMATE|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+select_items: 29|d68e2ebc-329d-4c12-a9b3-b4abbd9323f7|6|Other relative|6|OTHER|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 1|1e95d6db-242b-4c29-a128-d963e258f38c|1|Welcome|Census Welcome|Welcome step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 2|1e146b52-6f3e-40ea-8bd0-acd3eb91bd3a|2|About You|Census About You|About You step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 3|07bbbfaf-d710-4521-916b-8feec4b51b45|3|Your Home|Census Your Home|Your Home step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 4|d56d04a9-f38f-411e-bf62-7f2edba64116|4|Household Members|Census Household Members|Household Members step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 5|1f4e1d3f-63e5-4150-8224-18c535b76259|5|{<NAME>\|this person}|Household Member|{<NAME>\|this person} step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps: 6|87435281-e167-4a5b-8bcc-e7a5740eeed9|6|Finishing Up|Census Finishing Up|Finishing Up step|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 1|5f46882b-4239-4428-88b4-7822976f6232|1|Introduction|Census Introduction|Introduction section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 2|319ffaca-2d23-481d-9edf-3e7b52ec9db2|2|About you|Census About You|About you section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 3|dddd2d6c-984e-4d37-b956-f95c8fc74fe6|3|Race and language|Census Race and Language|Race and language section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 4|2b4e457f-4531-43a6-af55-b9da48091fb5|4|Housing|Census Housing|Housing section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 5|5cb40a73-4f23-43ea-8ee8-4e8832688d01|5|Rent details|Census Rent Details|Rent details section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 6|6adb6feb-a61e-4199-934e-326057b3b93c|6|Vehicles|Census Vehicles|Vehicles section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 7|be5aeaa2-33df-4596-8245-6f96f68ef12f|7|Vehicle|Vehicle|Vehicle section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 8|c7e11066-fa9c-451f-b51c-475519474d4c|8|Household members|Census Household Members|Household members section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 9|de35f087-40b0-4389-b6f6-a98463ed44aa|9|{<NAME>\|this person}|Household Member|{<NAME>\|this person} section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 10|c85becce-6240-402c-bc79-6d05f825e53b|10|Contact|Census Contact|Contact section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 11|0a967531-5944-4665-8845-5b9adcf69cc1|11|Anything else|Census Anything Else|Anything else section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections: 12|f93b4aae-51b3-49f6-8a5c-4fa991f47dc0|12|Speakers of {<LANG>\|this language}|Census Speakers|Speakers of {<LANG>\|this language} section|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 1|101641df-ecd7-4ed2-9603-b276644d81b9|1|1|1|1|0001-0001-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 2|b8a1a069-8fd3-4acf-9b40-d6d2f5ef2fd6|2|2|2|1|0001-0002-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 3|a35be717-c634-4ff6-8c3a-a034e32ef171|2|2|3|2|0001-0002-0000-0002-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 4|15b731b9-16b8-4539-9ba1-c1e2b4e90037|2|2|12|3|0001-0002-0000-0003-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 5|7e66c75f-a50c-4ce9-a7f9-6b51df5e7be9|3|3|4|1|0001-0003-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 6|b1ce754f-5ae8-40f3-b939-43875e1be51e|3|3|5|2|0001-0003-0000-0002-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 7|5126d060-3c21-49ce-b3b0-b9e7aa436676|3|3|6|3|0001-0003-0000-0003-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 8|2263a26c-9196-4e58-ab91-5fafdd0db1b0|3|3|7|4|0001-0003-0000-0004-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 9|0ab8b119-02da-42f3-b6a2-6b97e8c2bbf1|4|4|8|1|0001-0004-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 10|c8dc6234-c4a0-40b6-b8cf-cee0323db063|5|5|9|1|0001-0005-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 11|79db1fd7-7b94-4b76-9b90-70d787aaf810|6|6|10|1|0001-0006-0000-0001-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+steps_sections: 12|62a11488-6bca-40e2-8bbd-f7521470f5c9|6|6|11|2|0001-0006-0000-0002-0000-0000-0000|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 1|8641d7c4-1458-4763-ac1d-44af322d118c|4|<h1>Census Household Survey</h1><p>This short survey asks about the people living in your home, the home itself, and how to reach you. It is a demonstration survey: it exercises every question type and every rule the Elicit engine supports.</p><p>Your answers save as you go, so you can stop and come back at any time.</p>|Welcome||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 2|e8300761-df40-4d45-813c-1acb4db273e4|1|I have read the above and agree to take part in this survey.|Consent||true|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 3|14986a18-6112-4a77-b76d-09edb9e9bde4|8|What is your full name?|Name||true|1|100|Please enter your name.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 4|32f0efe5-5030-4cd2-8052-0694de329043|5|How old are you?|Age||true|0|120|Please enter an age between 0 and 120.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 5|7b74ee49-d28e-4135-ac66-fa256129ac15|7|What is your gender?|Gender||true|||Please select a value.|1||||vertical|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 6|5524f4d7-0026-49b1-bb22-4b1aabe23e71|3|What is your marital status?|Marital status||false||||2||Select one|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 7|08a5ccdb-cbdf-436a-8cba-7348942fa869|11|Which of the following describe you? Select all that apply.|Race||false||||3||||vertical|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 8|09ace8ff-b31e-4297-9d27-17cda6b3973f|8|Which other race or origin?|Other race||false||100|||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 9|99392936-a707-48f1-b7fb-7acbc3f200e5|10|Which languages are spoken in this home?|Languages||false||||4||Select all that apply|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 10|26ba6b8d-ff22-4315-8767-0c9007e2c0ba|7|Is this home owned or rented?|Tenure||true|||Please select a value.|5||||vertical|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 11|e15bacff-ca0c-48e3-9be7-911c2a5e3925|2|About when did you move into this home?|Move-in date||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 12|28847706-d84c-4f9f-b439-f7a1fe979653|1|Is any part of your housing cost subsidized?|Subsidized||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 13|2ef4c07f-dd25-451c-aed9-f62281d5ff4d|6|About how much is the monthly rent, in US dollars?|Monthly rent||false|0|20000|Please enter an amount between 0 and 20000.|||0.00|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 14|29268aaf-4831-41ae-b99b-290b8b9650cf|5|How many cars, vans or trucks are kept at this home?|Vehicle count||false|0|10|Please enter a number between 0 and 10.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 15|1e9a0410-2d0f-474a-90ff-02ad06913d1b|8|What is the make and model of this vehicle?|Vehicle||false||100||||For example, Ford F-150|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 16|8c4fe6d2-8bfa-4fb3-b0d8-87fb4cfde201|5|Not counting yourself, how many other people live in this home?|Household size||true|0|20|Please enter a number between 0 and 20.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 17|0c747ecc-6faf-4ceb-ba58-785e9aab9764|8|What is the name of person {Q#}?|Person name||false||100|||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 18|e68d37e6-3520-43eb-aa63-a3202325238d|5|How old is {<NAME>\|this person}?|Person age||false|0|120|Please enter an age between 0 and 120.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 19|bf7617b3-1c84-4275-be8a-2e225796cc5f|7|What is {<NAME>'s\|this person's} gender?|Person gender||false||||1||||vertical|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 20|6768f51d-f8cd-4c5f-9d56-cad9e2a432a1|3|What is {<NAME>'s\|this person's} relationship to {<PROBAND>\|you}?|Relationship||false||||6||Select one|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 21|a34a4840-7a48-485f-8ad8-983e01f198f3|13|What email address should we use to confirm your response?|Email||false|||Please enter a valid email address.|||you@example.com|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 22|eb1562bd-31a0-4de4-955a-aa385cc1d5db|15|What time do you usually leave home for work?|Departure time||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 23|afd924c4-8703-427a-acfe-43a076c5a56e|12|If we need to follow up, what date and time works best?|Follow-up||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 24|9a7ea832-5947-4348-bb0e-38e95112f34b|9|Is there anything else about your household you would like to tell us?|Comments||false||2000|||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 25|af4ca322-21bd-4b55-8228-7e355f5df401|16|<p>Thank you for completing the Census Household Survey.</p><p>Your answers have been saved. You may close this window.</p>|Thank you||false|||||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+questions: 26|147af98c-54b0-403c-9d3c-0356d7735b57|5|{<LANG>\|This language}: about how many people in this home speak it?|Speakers||false|0|20|Please enter a number between 0 and 20.||||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 1|3c959281-403d-4955-bcc4-9d60e3250821|1|1|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 2|865e8ac0-bbdc-40db-8e81-60ef70c3d031|2|1|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 3|61459efa-e92f-4ec8-bc40-4aa1d2882d24|3|2|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 4|36085deb-9a8f-486d-86c3-98848e063d1e|4|2|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 5|3d606f11-5caa-406f-a58e-8bd3fbbee2e5|5|2|3|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 6|d14e178c-0d8d-4a59-b062-9b32329108b0|6|2|4|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 7|941b3d69-c2ed-401a-a052-e032a2eb9089|7|3|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 8|01c7d84a-998f-4c3e-9dcb-54449e6d108d|8|3|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 9|f158858f-cb82-4631-977e-92b336277ccc|9|3|3|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 10|902bbe55-2a26-4d74-84ce-322cbd134284|10|4|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 11|186bf1d8-c19b-4025-9f01-43a755264cb0|11|4|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 12|a91eb51d-8d20-4fb3-8298-e43553f7522b|12|4|3|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 13|9b4d9d28-f133-4e88-95a6-70b6b51408e7|13|5|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 14|5609ccc8-a36f-4399-9f06-1a280a96ba96|14|6|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 15|6bf2dd18-59cb-4da2-a7e7-cb516d81518c|15|7|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 16|8a6586c2-4e2b-4c7a-b36e-315cd0bb9d72|16|8|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 17|89a9f184-ee44-4e75-a7ae-ca12f50d2eb6|17|8|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 18|7dd41186-872c-459b-9fdf-ffd688da9915|18|9|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 19|14ad9f72-1e9d-4a27-b643-9b822f611234|19|9|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 20|f6250f78-ec2c-423e-8b13-29c5ba0277af|20|9|3|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 21|4c736087-ff4e-4442-84e3-ed2ec7cbb67e|21|10|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 22|8a6c512f-0da7-40c6-b027-340909948d51|22|10|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 23|6b91dacd-9c13-4aaa-9118-fe95b9cc0e35|23|10|3|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 24|4ce90b54-f54f-4cfb-940f-a2a8a3ded8ac|24|11|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 25|956fd784-3926-426d-aa42-441ffe30e22d|25|11|2|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+sections_questions: 26|5d156658-1aad-4c44-a5f2-ec7eff618b29|26|12|1|0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 1|5e620478-3c73-4dfe-8f17-b50c45b10b05|1|2|2|||1|1|Show About You once consent is given|||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 2|0b9874e9-7de1-49aa-a6a7-8af9b22b85cd||7|||8|6|1|Ask which other race||OTHER|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 3|c8ce39fd-5e1e-4907-bba0-58d59b22f1eb|3|10|3|6||3|1|Show rent details when renting||RENT|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 4|28700cbb-48f9-4294-95db-5596f1e6c839||10|||12|4|1|Ask about subsidy unless owned||OWN|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 5|1ac477e3-7915-4b6d-91a8-8d0a697ba62c|3|14|3|8||2|2|Repeat the vehicle section||0|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 6|f64b9874-564f-4a69-a432-8c1a3ee26217||16|||17|2|2|Repeat the person name question||0|||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 7|6c44abc9-1c87-4c75-9941-2116390b1e89|4|17|5|||5|1|Show a step per household member|||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 8|0b1e8685-3125-4df8-aab9-b62cef68c66c|4|17|5|||5|3|Fill <NAME> for this member|NAME||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 9|e2261d9e-d574-489c-b3ac-6953f48ebbec|2|3|5|||5|3|Fill <PROBAND> with your name|PROBAND||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 10|35c0a832-e4fb-4ca3-9c23-d44d0cbb9922|1|2|3|||1|1|Show Your Home once consent is given|||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 11|8e85ad4d-4da4-4878-82f9-3dec98b26dbc|1|2|4|||1|1|Show Household Members once consent is given|||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 12|fef3b083-564b-4c60-9f6d-4fb17aecd539|1|2|6|||1|1|Show Finishing Up once consent is given|||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+relationships: 13|30c8207e-e0b7-4273-83db-0cac1f11b2c2|2|9|2|4||5|2|Repeat the speakers section per language|LANG||||0|1970-01-01T00:00:00Z|9999-12-31T23:59:59Z||
+reports: 1|7dbac0e4-2477-41db-af0d-b64f35167e3e|Summary of your answers|The answers you gave, as you finished the survey.|/api/reports/respondent-summary|1
+dimensions: 1|304fcf64-4fa2-40a4-8f3b-9a4f3ae7589d|age
+dimensions: 2|2bd48d80-a1c5-4d3b-a8ee-b95a6a059d05|gender
+ontology: 1|d49f8c60-cb9a-406e-b2cf-c0a665fb6c6c|census|Age|1
+ontology: 2|03578767-7cbf-4f14-85bd-a0c317ea06f8|census|Gender|2
+ontology: 3|f9357e02-73fd-4b28-bdc1-672dfcca07ff|census|Marital Status|
+ontology: 4|fcce4b20-7e60-46e1-bef4-751c8afe9f0d|census|Tenure|
+ontology: 5|f946cd4a-fca2-4b66-a087-7815311fd9a8|census|Subsidized|
+ontology: 6|9dbab736-940b-4444-b1f5-3b2621dd80b1|census|Vehicle Count|
+ontology: 7|8351639e-07c7-4bc3-ac2a-e5678f762e22|census|Household Size|
+ontology: 8|b3cc8c35-8271-4775-8827-5d6af021c584|census|Member Age|1
+ontology: 9|e13ec745-9167-4d1a-bcfe-21a8dc7e30b0|census|Member Gender|2
+ontology: 10|8dec469c-b41d-474f-acbb-67c34421624f|census|Member Relationship|
+ontology: 11|1e4ec130-e218-4b91-ad58-dbfd30209f87|census|Speakers|
+metadata: 1|4026dd29-36e6-452f-9e35-18c708123293||4||1|
+metadata: 2|7ee097b7-b47f-400f-8d57-cb69e744099a||5||2|
+metadata: 3|6fc93806-1334-407f-b961-6ebbb3c51b1e||6||3|
+metadata: 4|a9f16143-f889-457c-8eb9-f05ffa915752||10||4|
+metadata: 5|4ea60b1b-68b2-42ee-87d2-ddb27819fb46||12||5|
+metadata: 6|2ac96eef-43d4-4dca-b22a-edd07fe32624||14||6|
+metadata: 7|04c86adb-0680-4cfa-b048-f0c65f0e3a7c||16||7|
+metadata: 8|ecd1b739-8493-47d4-b8b7-36ef204ce203||18||8|
+metadata: 9|8252300a-08b1-429a-b620-4fdc64c0a22c||19||9|
+metadata: 10|acb46da3-b1be-48f7-b706-dbb8346b3cdc||20||10|
+metadata: 11|1194857a-6ed0-423e-82b5-5cf0589d0069||26||11|
+report_items: 7|994a8de7-00da-4951-8375-8ab341d34a0f|ADMINISTRATOR||2|||1
+report_items: 8|da44e79d-57b4-4951-be0e-c2fa2a9ebe84|ADMINISTRATOR|2||||2
+report_items: 1|d7be6716-b756-4de1-9d11-49716013d40c|RESPONDENT||3||Your name|1
+report_items: 2|dc98a836-3ed0-4813-8291-de64b73c5fa5|RESPONDENT||4|||2
+report_items: 3|d97a8b58-a67e-4fba-9a16-d6e96fd78c83|RESPONDENT|||5|Gender|3
+report_items: 4|af66ef74-8517-453d-89f9-ecd617296489|RESPONDENT|5||||4
+report_items: 5|03d23f4c-465b-42de-8067-c7b079328d58|RESPONDENT||9||Languages spoken|5
+report_items: 6|a3c7b377-1bc3-4678-b5a4-554b8b0e8e46|RESPONDENT|10||||6
