@@ -7,6 +7,7 @@ invited and followed to their reports. Each is under five minutes; they run abou
 | Path | What it is |
 | --- | --- |
 | `tutorial_scripts.md` | the scripts: for each video, what the screen does and what is said |
+| `youtube.md` | the title and description to paste into YouTube Studio for each video |
 | `tools/videos.mjs` | each video's pointer moves, clicks and keys, line by line of its script |
 | `tools/recorder.mjs`, `tools/record.mjs` | drive a real Chromium against a running console and photograph every frame |
 | `tools/respondent.mjs` | answers the survey as a respondent, off camera, so that there are people in progress and finished to show |
