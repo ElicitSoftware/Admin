@@ -143,7 +143,7 @@ class BrandUtilDetectionTest {
 
         BrandInfo brand = util.detectCurrentBrand();
 
-        assertEquals("elicit-default-brand", brand.getBrandKey());
+        assertEquals("elicitsurvey-default-brand", brand.getBrandKey());
         assertEquals("Elicit Software", brand.getDisplayName());
     }
 

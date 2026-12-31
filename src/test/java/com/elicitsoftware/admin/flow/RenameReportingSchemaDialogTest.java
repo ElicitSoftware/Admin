@@ -82,7 +82,7 @@ class RenameReportingSchemaDialogTest extends QuarkusBrowserlessTest {
 
         assertEquals("report_family_history_survey", nameField(dialog).getValue(), "step 3: the field starts at the current name");
         assertTrue(find(Paragraph.class, dialog).all().stream()
-                .anyMatch(p -> p.getText().contains("outside Elicit")), "BR-118: the warning is about the outside");
+                .anyMatch(p -> p.getText().contains("outside ElicitSurvey")), "BR-118: the warning is about the outside");
         assertFalse(outcome(dialog).isVisible());
     }
 

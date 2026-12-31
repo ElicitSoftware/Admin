@@ -1,4 +1,4 @@
-# Translation request: Elicit Admin
+# Translation request: ElicitSurvey Admin
 
 This document is generated from the application's English text file and is meant to be handed,
 as is, to a translator or to an AI translation agent. It contains everything needed to produce a
@@ -9,7 +9,7 @@ against.
 
 ## About the application
 
-Elicit Admin is the administration console of the Elicit survey platform. Survey administrators
+ElicitSurvey Admin is the administration console of the ElicitSurvey platform. Survey administrators
 and clinical or research staff use it to register subjects, generate and send survey invitation
 access codes, track each subject's progress, download reports, manage departments, message
 templates and user accounts, and install survey definitions. The texts below are the console's
@@ -25,7 +25,7 @@ concise, gender-neutral language and the formal register where the language dist
 
 | Term | Meaning | Rule |
 |------|---------|------|
-| Elicit | Product name | Never translate or transliterate |
+| ElicitSurvey | Product name | Never translate or transliterate; always one word, never "Elicit" alone |
 | access code | The credential a subject types to open their survey | Translate consistently; never call it a "token" or "password" |
 | subject / respondent | The person invited to take a survey (subject before, respondent once they answer) | Keep the distinction |
 | department | Organizational unit that owns subjects and templates | Translate consistently |
@@ -81,7 +81,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `common.language` | Language | Header · language selector accessible name | 20 |  |
 | `common.logoAlt` | {0} logo | Header · logo image alternative text | 40 | params: {0} = organization name |
 | `common.appTitle` | {0} {1} | Header · application title | 40 | params: {0} = organization name, {1} = application type; identical in most languages (reorder only) |
-| `common.appTitle.default` | Elicit {0} | Header · application title when no brand is mounted | 40 | params: {0} = application type; identical in most languages, Elicit stays |
+| `common.appTitle.default` | ElicitSurvey {0} | Header · application title when no brand is mounted | 40 | params: {0} = application type; identical in most languages, ElicitSurvey stays one word |
 | `common.appType.admin` | Admin | Header · the word appended to the organization name | 20 |  |
 | `common.save` | Save | Any form · button | 15 |  |
 | `common.cancel` | Cancel | Any form · button | 15 |  |
@@ -171,7 +171,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `registerView.apiDoc.bulk.h` | 2. Bulk subject registration | Register subjects page (API instructions) · heading | 40 |  |
 | `registerView.apiDoc.requestBodyArray` | Request body example (array of subjects): | Register subjects page (API instructions) · heading | 60 |  |
 | `registerView.apiDoc.csvUpload.h` | 3. CSV file upload (REST API) | Register subjects page (API instructions) · heading | 40 |  |
-| `registerView.apiDoc.auth.importerRole` | Requires a Bearer token with the elicit_importer role and no other Elicit role, for a client entered on the Import Clients page | Register subjects page (API instructions) · paragraph; role name and "Bearer" stay as written; Import Clients is the menu item mainLayout.nav.importClients | 160 |  |
+| `registerView.apiDoc.auth.importerRole` | Requires a Bearer token with the elicit_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page | Register subjects page (API instructions) · paragraph; role name and "Bearer" stay as written; Import Clients is the menu item mainLayout.nav.importClients | 160 |  |
 | `registerView.apiDoc.requestBody` | Request body: | Register subjects page (API instructions) · heading | 20 |  |
 | `registerView.apiDoc.requestBodyFile` | Form field 'file' containing a CSV file with subject data | Register subjects page (API instructions) · paragraph; 'file' is the field name | 80 |  |
 | `registerView.apiDoc.csvFormat` | CSV file format: | Register subjects page (API instructions) · heading | 30 |  |
@@ -194,7 +194,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `searchView.noUser.loggedIn` | You have successfully signed in with the identity provider. | Subject search (no matching user) · paragraph | 100 |  |
 | `searchView.noUser.before` | Unfortunately, there is no user named | Subject search (no matching user) · text before the user name | 60 |  |
 | `searchView.noUser.after` | in the application, or the user is inactive. | Subject search (no matching user) · text after the user name | 60 |  |
-| `searchView.noUser.help` | Please ask an Elicit administrator for help. | Subject search (no matching user) · paragraph | 60 |  |
+| `searchView.noUser.help` | Please ask an ElicitSurvey administrator for help. | Subject search (no matching user) · paragraph | 60 |  |
 | `searchView.filter.departments` | Department(s) | Subject search · department filter label | 20 |  |
 | `searchView.filter.allDepartments` | All departments | Subject search · department filter option selecting every department | 30 |  |
 | `searchView.filter.autoRegistered` | Auto-registered | Subject search · department filter option, and the department column, for respondents Survey auto-registered from an access code (they have no department) | 30 |  |
@@ -276,7 +276,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `editUserView.error.usernameExists` | A user with this username already exists. | Edit user · field error and notification | 80 |  |
 | `editUserView.error.usernameIsImportClient` | An import client has this name. A name is a user or an import client, never both. | Edit user · field error and notification | 120 |  |
 | `surveyDefinitionExportView.title` | Export survey definition | Export survey definition · heading | 40 |  |
-| `surveyDefinitionExportView.intro` | Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another Elicit deployment through Apply Survey Definition or opened in the Author tool. | Export survey definition · paragraph; "Apply Survey Definition" names a console screen, "Author" is a product name | 400 |  |
+| `surveyDefinitionExportView.intro` | Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool. | Export survey definition · paragraph; "Apply Survey Definition" names a console screen, "Author" is a product name | 400 |  |
 | `surveyDefinitionExportView.revisionNote` | Every download is a fresh revision of the definition as it stands right now. To roll one revision out to several sites, download once and distribute that file rather than exporting again at each site. | Export survey definition · paragraph | 300 |  |
 | `surveyDefinitionExportView.empty` | No survey is installed in this deployment, so there is nothing to export. | Export survey definition · paragraph shown when no survey is installed | 120 |  |
 | `surveyDefinitionExportView.grid.name` | Name | Export survey definition · grid column header | 20 |  |
@@ -321,7 +321,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `mainLayout.header.manual` | Manual | Header · link opening the administrator's manual PDF in a new tab | 15 | identical |
 | `mainLayout.header.manualTitle` | Open the administrator's manual (PDF) in a new tab | Header · tooltip of the manual link; PDF stays | 60 |  |
 | `mainLayout.nav.logout` | Logout | Navigation drawer · menu item | 20 |  |
-| `debugView.pageTitle` | Debug - Elicit Admin | Debug page (diagnostics, admins only) · browser tab title | 40 |  |
+| `debugView.pageTitle` | Debug - ElicitSurvey Admin | Debug page (diagnostics, admins only) · browser tab title | 40 |  |
 | `debugView.title` | Debug Information | Debug page (diagnostics) · heading | 40 |  |
 | `debugView.user` | User: {0} | Debug page (diagnostics) · label in a monospace block | 40 | params: {0} = user name |
 | `debugView.isAnonymous` | Is Anonymous: {0} | Debug page (diagnostics) · label | 40 | params: {0} = true/false |
@@ -482,7 +482,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemOverviewView.setting.ownerPassword` | password of the owner database user that runs migrations | System overview · purpose of a required setting | 60 |  |
 | `systemOverviewView.setting.oidcSecret` | client secret registered with the identity provider | System overview · purpose of a required setting | 60 |  |
 | `systemOverviewView.setting.mailerFrom` | sender address of every invitation and reminder | System overview · purpose of a required setting | 60 |  |
-| `systemOverviewView.setting.serviceToken` | service token the Elicit services authenticate their calls to each other with | System overview · purpose of a required setting | 90 |  |
+| `systemOverviewView.setting.serviceToken` | service token the ElicitSurvey services authenticate their calls to each other with | System overview · purpose of a required setting | 90 |  |
 | `systemOverviewView.outstanding` | Setup still outstanding | System overview · section heading | 30 |  |
 | `systemOverviewView.nothingOutstanding` | Nothing outstanding. | System overview · text when no setup work remains | 30 |  |
 | `systemOverviewView.warning.noSurvey` | No survey is installed. Apply a survey definition before registering subjects. | System overview · outstanding setup item | 120 |  |
@@ -492,7 +492,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemOverviewView.warning.noMessageTemplate` | No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen. | System overview · outstanding setup item | 140 |  |
 | `systemOverviewView.warning.legacySetting` | The setting {0} is configured but no longer read; use {1} instead. | System overview · outstanding setup item | 120 | params: {0} = old property name, {1} = new property name |
 | `systemOverviewView.warning.revealTokensIgnored` | The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked. | System overview · outstanding setup item; keep the property name as written | 140 |  |
-| `systemOverviewView.warning.devServiceToken` | The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every Elicit service. | System overview · outstanding setup item; the command and the variable name stay | 220 |  |
+| `systemOverviewView.warning.devServiceToken` | The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every ElicitSurvey service. | System overview · outstanding setup item; the command and the variable name stay | 220 |  |
 | `systemOverviewView.remedy.users` | Open Users | System overview · link after a setup item | 25 |  |
 | `systemOverviewView.remedy.applySurveyDefinition` | Apply a survey definition | System overview · link after a setup item | 30 |  |
 | `systemOverviewView.remedy.departments` | Open Departments | System overview · link after a setup item | 25 |  |
@@ -567,7 +567,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemBrandingView.asset.unreadable` | {0} exists but cannot be read | System branding · asset location when the file cannot be read | 80 | params: {0} = file path |
 | `systemBrandingView.logoPreview` | Logo preview | System branding · section heading | 30 |  |
 | `systemBrandingView.warnings` | Logo warnings | System branding · section heading | 30 |  |
-| `systemBrandingView.warning.iconMissing` | The brand supplies its own favicon but names no header icon (logos.icon in brand-config.json), so the header shows the Elicit mark beside the favicon of the site. Put the mark of the brand under images/ and name it as logos.icon. | System branding and overview · warning; keep logos.icon, brand-config.json and images/ untranslated | 260 |  |
+| `systemBrandingView.warning.iconMissing` | The brand supplies its own favicon but names no header icon (logos.icon in brand-config.json), so the header shows the ElicitSurvey mark beside the favicon of the site. Put the mark of the brand under images/ and name it as logos.icon. | System branding and overview · warning; keep logos.icon, brand-config.json and images/ untranslated | 260 |  |
 | `systemBrandingView.warning.namedFileMissing` | brand-config.json names {0}, which the mounted brand does not hold. The file of the default brand is shown instead. | System branding and overview · warning; {0} is a path such as images/icon.svg; keep brand-config.json untranslated | 160 |  |
 | `systemBrandingView.logoAlt` | Brand logo | System branding · logo image alternative text | 30 |  |
 | `systemEmailView.pageTitle` | System Email | System email · browser tab title | 40 |  |
@@ -667,13 +667,13 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `reportingRebuild.interrupted` | interrupted while waiting for {0} | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt | 200 | params: {0} = the Survey application address |
 | `reportingRename.title` | Rename the reporting schema of {0} | Rename reporting schema dialog · dialog title | 70 | params: {0} = survey name |
 | `reportingRename.current` | Current name: {0} | Rename reporting schema dialog · line naming the schema as it is now | 60 | params: {0} = the current schema name (a database identifier, untranslated) |
-| `reportingRename.warning` | Queries, saved reports and BI connections outside Elicit that name the current schema stop working after the rename. Nothing inside Elicit is affected: every module reads the name from the survey. | Rename reporting schema dialog · warning shown before the administrator confirms | 300 |  |
+| `reportingRename.warning` | Queries, saved reports and BI connections outside ElicitSurvey that name the current schema stop working after the rename. Nothing inside ElicitSurvey is affected: every module reads the name from the survey. | Rename reporting schema dialog · warning shown before the administrator confirms | 300 |  |
 | `reportingRename.nameLabel` | New schema name | Rename reporting schema dialog · text field label | 30 |  |
 | `reportingRename.btnCancel` | Cancel | Rename reporting schema dialog · footer button | 15 |  |
 | `reportingRename.btnRename` | Rename | Rename reporting schema dialog · footer button confirming the rename | 15 |  |
 | `reportingRename.nameRequired` | A schema name is required. | Rename reporting schema dialog · field error when the name is empty | 60 |  |
 | `reportingRename.namePattern` | Use 1 to 63 lower-case letters, digits and underscores, not starting with a digit. | Rename reporting schema dialog · field error when the name is not a lower-case identifier of at most 63 characters | 120 |  |
-| `reportingRename.nameReserved` | The name {0} is reserved. | Rename reporting schema dialog · field error when the name is one PostgreSQL or Elicit reserves | 60 | params: {0} = the typed name |
+| `reportingRename.nameReserved` | The name {0} is reserved. | Rename reporting schema dialog · field error when the name is one PostgreSQL or ElicitSurvey reserves | 60 | params: {0} = the typed name |
 | `reportingRename.renamed` | The reporting schema of {0} is now {1}. | Rename reporting schema dialog · success notification | 100 | params: {0} = survey name, {1} = the new schema name |
 | `reportingRename.refusedInvalid` | Survey refused the name: {0} | Rename reporting schema dialog · Survey refused the name (HTTP 400) | 200 | params: {0} = Survey's reason, in English |
 | `reportingRename.refusedTaken` | The name is already in use: {0} | Rename reporting schema dialog · Survey refused the name because another survey or schema has it (HTTP 409) | 200 | params: {0} = Survey's reason, in English |
@@ -726,8 +726,8 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `searchView.status.inProgress` | In Progress | Search page · Status column | 30 |  |
 | `searchView.status.finished` | Finished | Search page · Status column | 30 |  |
 | `reportingRebuild.disabled` | Reporting ETL is disabled (elicit.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
-| `serviceToken.notConfigured` | service token not configured (ELICIT_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another Elicit service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
-| `serviceToken.refused` | the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another Elicit service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
+| `serviceToken.notConfigured` | service token not configured (ELICIT_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
+| `serviceToken.refused` | the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
 | `siteServices.unmapped` | Site service ''{0}'' is not mapped: set {1} ({2}) | Report error block, Connections result · why a report was not requested or an address not checked; the setting and variable names stay | 160 | params: {0} = service name, {1} = setting name, {2} = environment variable |
 | `siteServices.badMapping` | Site service ''{0}'' is mapped wrongly: {1} ({2}) must be an absolute http or https address with a host and no user information, query or fragment | Report error block, Connections result, Apply Survey Definition result · why a site service's configured address cannot be used; the setting and variable names, http and https stay | 240 | params: {0} = service name, {1} = setting name, {2} = environment variable |
 | `siteServices.malformed` | The address names a site service in a form that is not understood: write {0} followed by nothing or a path beginning with / | Report error block, Connections result · why an address that names a site service is refused | 180 | params: {0} = the form {service:<name>}, which stays |
@@ -826,7 +826,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 common.language=Language
 common.logoAlt={0} logo
 common.appTitle={0} {1}
-common.appTitle.default=Elicit {0}
+common.appTitle.default=ElicitSurvey {0}
 common.appType.admin=Admin
 common.save=Save
 common.cancel=Cancel
@@ -916,7 +916,7 @@ registerView.apiDoc.requestBodyExample=Request body example:
 registerView.apiDoc.bulk.h=2. Bulk subject registration
 registerView.apiDoc.requestBodyArray=Request body example (array of subjects):
 registerView.apiDoc.csvUpload.h=3. CSV file upload (REST API)
-registerView.apiDoc.auth.importerRole=Requires a Bearer token with the elicit_importer role and no other Elicit role, for a client entered on the Import Clients page
+registerView.apiDoc.auth.importerRole=Requires a Bearer token with the elicit_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page
 registerView.apiDoc.requestBody=Request body:
 registerView.apiDoc.requestBodyFile=Form field 'file' containing a CSV file with subject data
 registerView.apiDoc.csvFormat=CSV file format:
@@ -947,7 +947,7 @@ searchView.heading=Subject search
 searchView.noUser.loggedIn=You have successfully signed in with the identity provider.
 searchView.noUser.before=Unfortunately, there is no user named
 searchView.noUser.after=in the application, or the user is inactive.
-searchView.noUser.help=Please ask an Elicit administrator for help.
+searchView.noUser.help=Please ask an ElicitSurvey administrator for help.
 searchView.filter.departments=Department(s)
 searchView.filter.allDepartments=All departments
 searchView.filter.autoRegistered=Auto-registered
@@ -1029,7 +1029,7 @@ editUserView.error.fixValidation=Please fix the validation errors before saving
 editUserView.error.usernameExists=A user with this username already exists.
 editUserView.error.usernameIsImportClient=An import client has this name. A name is a user or an import client, never both.
 surveyDefinitionExportView.title=Export survey definition
-surveyDefinitionExportView.intro=Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another Elicit deployment through Apply Survey Definition or opened in the Author tool.
+surveyDefinitionExportView.intro=Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool.
 surveyDefinitionExportView.revisionNote=Every download is a fresh revision of the definition as it stands right now. To roll one revision out to several sites, download once and distribute that file rather than exporting again at each site.
 surveyDefinitionExportView.empty=No survey is installed in this deployment, so there is nothing to export.
 surveyDefinitionExportView.grid.name=Name
@@ -1074,7 +1074,7 @@ mainLayout.nav.manual=Manual (PDF)
 mainLayout.header.manual=Manual
 mainLayout.header.manualTitle=Open the administrator's manual (PDF) in a new tab
 mainLayout.nav.logout=Logout
-debugView.pageTitle=Debug - Elicit Admin
+debugView.pageTitle=Debug - ElicitSurvey Admin
 debugView.title=Debug Information
 debugView.user=User: {0}
 debugView.isAnonymous=Is Anonymous: {0}
@@ -1235,7 +1235,7 @@ systemOverviewView.setting.datasourcePassword=password of the application databa
 systemOverviewView.setting.ownerPassword=password of the owner database user that runs migrations
 systemOverviewView.setting.oidcSecret=client secret registered with the identity provider
 systemOverviewView.setting.mailerFrom=sender address of every invitation and reminder
-systemOverviewView.setting.serviceToken=service token the Elicit services authenticate their calls to each other with
+systemOverviewView.setting.serviceToken=service token the ElicitSurvey services authenticate their calls to each other with
 systemOverviewView.outstanding=Setup still outstanding
 systemOverviewView.nothingOutstanding=Nothing outstanding.
 systemOverviewView.warning.noSurvey=No survey is installed. Apply a survey definition before registering subjects.
@@ -1245,7 +1245,7 @@ systemOverviewView.warning.noDepartment=No department exists. Create one on the 
 systemOverviewView.warning.noMessageTemplate=No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen.
 systemOverviewView.warning.legacySetting=The setting {0} is configured but no longer read; use {1} instead.
 systemOverviewView.warning.revealTokensIgnored=The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked.
-systemOverviewView.warning.devServiceToken=The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every Elicit service.
+systemOverviewView.warning.devServiceToken=The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every ElicitSurvey service.
 systemOverviewView.remedy.users=Open Users
 systemOverviewView.remedy.applySurveyDefinition=Apply a survey definition
 systemOverviewView.remedy.departments=Open Departments
@@ -1320,7 +1320,7 @@ systemBrandingView.asset.notFound=not found in any location
 systemBrandingView.asset.unreadable={0} exists but cannot be read
 systemBrandingView.logoPreview=Logo preview
 systemBrandingView.warnings=Logo warnings
-systemBrandingView.warning.iconMissing=The brand supplies its own favicon but names no header icon (logos.icon in brand-config.json), so the header shows the Elicit mark beside the favicon of the site. Put the mark of the brand under images/ and name it as logos.icon.
+systemBrandingView.warning.iconMissing=The brand supplies its own favicon but names no header icon (logos.icon in brand-config.json), so the header shows the ElicitSurvey mark beside the favicon of the site. Put the mark of the brand under images/ and name it as logos.icon.
 systemBrandingView.warning.namedFileMissing=brand-config.json names {0}, which the mounted brand does not hold. The file of the default brand is shown instead.
 systemBrandingView.logoAlt=Brand logo
 systemEmailView.pageTitle=System Email
@@ -1420,7 +1420,7 @@ reportingRebuild.noAnswer=no answer from {0} within {1} s
 reportingRebuild.interrupted=interrupted while waiting for {0}
 reportingRename.title=Rename the reporting schema of {0}
 reportingRename.current=Current name: {0}
-reportingRename.warning=Queries, saved reports and BI connections outside Elicit that name the current schema stop working after the rename. Nothing inside Elicit is affected: every module reads the name from the survey.
+reportingRename.warning=Queries, saved reports and BI connections outside ElicitSurvey that name the current schema stop working after the rename. Nothing inside ElicitSurvey is affected: every module reads the name from the survey.
 reportingRename.nameLabel=New schema name
 reportingRename.btnCancel=Cancel
 reportingRename.btnRename=Rename

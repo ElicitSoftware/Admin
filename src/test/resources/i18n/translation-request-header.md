@@ -1,4 +1,4 @@
-# Translation request: Elicit Admin
+# Translation request: ElicitSurvey Admin
 
 This document is generated from the application's English text file and is meant to be handed,
 as is, to a translator or to an AI translation agent. It contains everything needed to produce a
@@ -9,7 +9,7 @@ against.
 
 ## About the application
 
-Elicit Admin is the administration console of the Elicit survey platform. Survey administrators
+ElicitSurvey Admin is the administration console of the ElicitSurvey platform. Survey administrators
 and clinical or research staff use it to register subjects, generate and send survey invitation
 access codes, track each subject's progress, download reports, manage departments, message
 templates and user accounts, and install survey definitions. The texts below are the console's
@@ -25,7 +25,7 @@ concise, gender-neutral language and the formal register where the language dist
 
 | Term | Meaning | Rule |
 |------|---------|------|
-| Elicit | Product name | Never translate or transliterate |
+| ElicitSurvey | Product name | Never translate or transliterate; always one word, never "Elicit" alone |
 | access code | The credential a subject types to open their survey | Translate consistently; never call it a "token" or "password" |
 | subject / respondent | The person invited to take a survey (subject before, respondent once they answer) | Keep the distinction |
 | department | Organizational unit that owns subjects and templates | Translate consistently |

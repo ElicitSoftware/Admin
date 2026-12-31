@@ -297,7 +297,7 @@ public class BrandUtil {
         // Ultimate fallback to hardcoded default
         return new BrandInfo(
             "default-brand",
-            "Elicit",
+            "ElicitSurvey",
             "brand/images/HorizontalLogo.png",
             "default-brand"
         );
@@ -595,7 +595,7 @@ public class BrandUtil {
         String brandName = brandInfo.getDisplayName();
 
         if ("default-brand".equals(brandInfo.getBrandKey())) {
-            return "Elicit " + appType;
+            return "Survey".equals(appType) ? "ElicitSurvey" : "ElicitSurvey " + appType;
         }
 
         // For external brands, use their display name
