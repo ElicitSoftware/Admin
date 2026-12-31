@@ -21,7 +21,7 @@
   <a href="https://innovationpartnerships.umich.edu/" target="_blank">
     <img src="images/stacked.png" alt="Logo" width="15%" >
   </a>
-<h3 align="center">Elicit Admin</h3>
+<h3 align="center">ElicitSurvey Admin</h3>
   <p>Copyright © 2025-2026 Elicit Software LLC</p>
 </div>
 <!-- TABLE OF CONTENTS -->
@@ -51,7 +51,7 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
   <p align="left">
-    The Admin tool was designed and developed by <a href="https://www.michiganmedicine.org/" target="_blank">Michigan Medicine</a> for the administration of the <a href="https://github.com/elicitsoftware/Elicit" target="_blank">Elicit Software System</a>. It will allow you to upload subjects, monitor their progress, send reminder emails, and view the results. 
+    The Admin tool was designed and developed by <a href="https://www.michiganmedicine.org/" target="_blank">Michigan Medicine</a> for the administration of the <a href="https://github.com/ElicitSoftware/ElicitSurvey" target="_blank">ElicitSurvey platform</a>. It will allow you to upload subjects, monitor their progress, send reminder emails, and view the results. 
     </p>
 
   <p>
@@ -150,7 +150,7 @@ Here's a blank template to get started. To avoid retyping too much info, do a se
 
 <!-- GETTING STARTED -->
 ## Getting Started
-Admin runs in <a href="https://github.com/ElicitSoftware/" target="_blank">Elicit Software</a>, a modular survey system for building and running complex surveys.
+Admin runs in <a href="https://github.com/ElicitSoftware/" target="_blank">ElicitSurvey</a>, a modular survey system for building and running complex surveys.
 This project was built with <a href="http://docker.com" target="_blank">Docker</a> and can be run locally using <a href="https://docs.docker.com/compose/" target="_blank">Docker Compose</a>. After installing Docker, download the `docker-compose.yml` file and follow the instructions provided in that file.
 
 <!-- USAGE EXAMPLES -->
@@ -249,7 +249,7 @@ For email configuration including examples for GMail, AWS SES, Mailjet & SendMai
 
 After a survey definition is installed or updated (`/api/secured/survey/apply`, `/import`, `/update`, or the Apply Survey Definition page), Admin asks the Survey application to rebuild its reporting star schema by calling `POST {ELICIT_SURVEY_URL}/api/etl/build` (default `http://survey:8080`, the compose service name; `http://localhost:8080` in dev). The outcome is appended to the result ("Reporting schema rebuilt." / "Reporting schema not rebuilt: ...") and never fails the apply; set `ELICIT_SURVEY_ETL_BUILD_ENABLED=false` to skip the call. The Survey application also appears on System > Connections.
 
-Calls to Survey's `/api` paths, and report requests to a trusted origin, carry the deployment's service token as `Authorization: Bearer`. Set `ELICIT_SERVICE_TOKEN` (at least 32 characters; `openssl rand -hex 32`) to the same value on every Elicit service. Without it Admin starts but reports not ready (`service-token` check on `/q/health/ready`) and does not make those calls. A report address from a survey definition receives the token only when its origin is `ELICIT_SURVEY_URL`'s or is listed in `ELICIT_SERVICE_TRUSTED_ORIGINS` (comma-separated `scheme://host[:port]`, empty by default). Dev mode uses the development value the compose stack supplies.
+Calls to Survey's `/api` paths, and report requests to a trusted origin, carry the deployment's service token as `Authorization: Bearer`. Set `ELICIT_SERVICE_TOKEN` (at least 32 characters; `openssl rand -hex 32`) to the same value on every ElicitSurvey service. Without it Admin starts but reports not ready (`service-token` check on `/q/health/ready`) and does not make those calls. A report address from a survey definition receives the token only when its origin is `ELICIT_SURVEY_URL`'s or is listed in `ELICIT_SERVICE_TRUSTED_ORIGINS` (comma-separated `scheme://host[:port]`, empty by default). Dev mode uses the development value the compose stack supplies.
 
 A subject is registered, opened for editing or changed only in a department the signed-in account's console user record is assigned to (NFR-021). A machine client of the registration API is not a user: it is entered on the Import Clients page (UC-032) under its principal name (for a Keycloak service account, `service-account-<client id>`) with the departments it registers into, and a principal with neither record registers in none. The registration API is for import clients only: its three endpoints accept the `elicit_importer` role and no other, no user holds that role by implication or by assignment, and a token that carries it without an active import client record, or beside `elicit_user` or `elicit_admin`, is answered 403 (UC-010 BR-034, BR-170). People register subjects on the Register page, whose CSV upload runs under their own role and departments. For a subject that already exists the API answers with the outcome, the external ID and the department only; the access code is returned for a subject the call created (UC-010 BR-164). The rule is applied on the server for the registration form, the CSV upload and the registration API (`/api/secured/add/subject`, `/add/subjects`, `/add/csv`): a single request for another department is answered 403, and a batch or CSV record for one is reported as not permitted while the other records proceed (UC-010 BR-137). The edit screen is addressed by the subject's record id, `/register/<id>`; no console address carries an access code (NFR-022).
 
@@ -299,7 +299,7 @@ Distributed under the PolyForm Noncommercial License 1.0.0. See [`LICENSE.MD`](L
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## News and Journal Articles
-Elicit Software supported the MiGHT Study. You can read more about the study [here](https://info.mightstudy.org/news/index.html).
+ElicitSurvey supported the MiGHT Study. You can read more about the study [here](https://info.mightstudy.org/news/index.html).
 
 <!-- CONTACT -->
 ## Contact
