@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SystemConnectionsViewUnitTest extends PlainSmallViewTestSupport {
 
     private static final Target OIDC = new Target("Identity provider", "quarkus.oidc.auth-server-url",
-            "http://kc/realms/elicit", Kind.OIDC_DISCOVERY);
+            "http://kc/realms/esurvey", Kind.OIDC_DISCOVERY);
     private static final Target REPORT = new Target("Report service", "Pedigree", "http://pedigree:8080", Kind.HTTP);
 
     private List<Target> targets = List.of(OIDC, REPORT);
@@ -95,7 +95,7 @@ class SystemConnectionsViewUnitTest extends PlainSmallViewTestSupport {
                 t("systemConnectionsView.grid.time"), ""), headers(grid));
         assertEquals(List.of("Identity provider", "Report service"), column(grid, 0));
         assertEquals(List.of("quarkus.oidc.auth-server-url", "Pedigree"), column(grid, 1));
-        assertEquals(List.of("http://kc/realms/elicit", "http://pedigree:8080"), column(grid, 2));
+        assertEquals(List.of("http://kc/realms/esurvey", "http://pedigree:8080"), column(grid, 2));
         assertEquals(List.of("", ""), componentColumn(grid, 3).stream().map(c -> ((Span) c).getText()).toList());
         assertEquals(List.of("", ""), column(grid, 4));
         assertEquals(List.of("", ""), column(grid, 5));

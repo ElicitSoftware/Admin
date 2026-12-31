@@ -23,6 +23,6 @@ class PackagedResourcesTest {
 
     @Test
     void given_theApplicationResources_when_aRealmDefinitionIsLookedFor_then_thereIsNone() {
-        assertNull(getClass().getResource("/elicit-realm.json"));
+        assertNull(getClass().getResource("/esurvey-realm.json"));
     }
 }
