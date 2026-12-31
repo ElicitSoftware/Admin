@@ -4,8 +4,8 @@
 #
 # The manual is typeset by a TeX Live container, so no TeX installation is needed on the
 # machine doing the build. It is typeset with the umbrella's brand package,
-# docs/manual/elicit-brand.sty, read in place from the Elicit checkout Admin sits in
-# (Elicit/Admin), so every Elicit manual shares one design (umbrella C-003). The version and build date are stamped into the document
+# docs/manual/elicit-brand.sty, read in place from the ElicitSurvey checkout Admin sits in
+# (ElicitSurvey/Admin), so every ElicitSurvey manual shares one design (umbrella C-003). The version and build date are stamped into the document
 # (UC-029 BR-003); when they are not supplied both read "unknown" (UC-029 A3).
 #
 # Usage: docs/manual/build-manual.sh [version] [build-date]
@@ -37,8 +37,8 @@ fi
 # message says why rather than leaving LaTeX to report a missing file.
 if [[ ! -f "${UMBRELLA_MANUAL_DIR}/elicit-brand.sty" ]]; then
   echo "[manual] ${UMBRELLA_MANUAL_DIR}/elicit-brand.sty is missing." >&2
-  echo "[manual] Admin must sit inside an Elicit umbrella checkout (Elicit/Admin), which carries" >&2
-  echo "[manual] the brand package every Elicit manual is typeset with." >&2
+  echo "[manual] Admin must sit inside an ElicitSurvey umbrella checkout (ElicitSurvey/Admin), which carries" >&2
+  echo "[manual] the brand package every ElicitSurvey manual is typeset with." >&2
   exit 1
 fi
 UMBRELLA_MANUAL_DIR="$(cd "${UMBRELLA_MANUAL_DIR}" && pwd)"
