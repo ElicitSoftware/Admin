@@ -87,16 +87,16 @@ class ConnectionChecksProbeTest {
     void given_aRealmServingDiscovery_when_check_then_upWithTheDocumentAddress() throws IOException {
         String base = serve(200, "{\"issuer\":\"http://idp/realms/elicit\"}");
 
-        CheckResult result = checks.check(target(base + "/realms/elicit", Kind.OIDC_DISCOVERY));
-        CheckResult slash = checks.check(target(base + "/realms/elicit/", Kind.OIDC_DISCOVERY));
+        CheckResult result = checks.check(target(base + "/realms/esurvey", Kind.OIDC_DISCOVERY));
+        CheckResult slash = checks.check(target(base + "/realms/esurvey/", Kind.OIDC_DISCOVERY));
 
-        String uri = base + "/realms/elicit/.well-known/openid-configuration";
+        String uri = base + "/realms/esurvey/.well-known/openid-configuration";
         assertEquals(CheckResult.Status.UP, result.status());
         assertEquals("quarkus.oidc.auth-server-url", result.name());
         assertEquals("discovery document served at " + uri, result.detail());
         assertEquals(result.detail(), slash.detail(), "a trailing slash is not doubled");
-        assertEquals(List.of("GET /realms/elicit/.well-known/openid-configuration",
-                "GET /realms/elicit/.well-known/openid-configuration"), requested);
+        assertEquals(List.of("GET /realms/esurvey/.well-known/openid-configuration",
+                "GET /realms/esurvey/.well-known/openid-configuration"), requested);
         assertPlausible(result);
     }
 
@@ -109,10 +109,10 @@ class ConnectionChecksProbeTest {
     void given_aServerAnsweringWithoutAnIssuer_when_checkDiscovery_then_downNamingTheRealm() throws IOException {
         String base = serve(200, "{\"realm\":\"elicit\"}");
 
-        CheckResult result = checks.check(target(base + "/realms/elicit", Kind.OIDC_DISCOVERY));
+        CheckResult result = checks.check(target(base + "/realms/esurvey", Kind.OIDC_DISCOVERY));
 
         assertEquals(CheckResult.Status.DOWN, result.status());
-        assertEquals("HTTP 200 from " + base + "/realms/elicit/.well-known/openid-configuration is not an OIDC"
+        assertEquals("HTTP 200 from " + base + "/realms/esurvey/.well-known/openid-configuration is not an OIDC"
                 + " discovery document; check the realm address", result.detail());
     }
 

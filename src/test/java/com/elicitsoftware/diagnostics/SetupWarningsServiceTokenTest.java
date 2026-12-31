@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SetupWarningsServiceTokenTest {
 
     private static final String WARNING = "The service token is the development value. Generate one for this site"
-            + " (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every Elicit service.";
+            + " (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every ElicitSurvey service.";
 
     @Inject
     DefaultAccountCheck defaultAccounts;

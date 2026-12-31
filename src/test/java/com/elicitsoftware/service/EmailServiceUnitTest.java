@@ -111,8 +111,8 @@ class EmailServiceUnitTest {
         Mail mail = sent.get(0);
         assertEquals(List.of("jane.doe@example.org"), mail.getTo());
         assertEquals("elicit@example.org", mail.getFrom());
-        assertEquals("Elicit Admin test email", mail.getSubject());
-        assertEquals("This is a test message from Elicit Admin, sent by alice to confirm that the mail relay at "
+        assertEquals("ElicitSurvey Admin test email", mail.getSubject());
+        assertEquals("This is a test message from ElicitSurvey Admin, sent by alice to confirm that the mail relay at "
                 + "smtp.example.org:2525 accepts mail from elicit@example.org. No action is needed.", mail.getText());
         assertNull(mail.getHtml());
     }

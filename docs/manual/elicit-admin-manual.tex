@@ -1,4 +1,4 @@
-%% The Elicit Admin manual — UC-029, "Consult the Administrator's Manual".
+%% The ElicitSurvey Admin manual — UC-029, "Consult the Administrator's Manual".
 %%
 %% Build it with docs/manual/build-manual.sh, which renders it through a TeX Live container
 %% and stamps it with the application version and build date (UC-029 BR-003). See README.md.
@@ -10,16 +10,16 @@
 \documentclass[11pt, a4paper]{article}
 
 \usepackage[a4paper, margin = 25mm, bottom = 28mm]{geometry}
-%% The footer's product name; the brand package is the umbrella's, shared by every Elicit manual.
-\newcommand{\elicitProduct}{Elicit Admin}
+%% The footer's product name; the brand package is the umbrella's, shared by every ElicitSurvey manual.
+\newcommand{\elicitProduct}{ElicitSurvey Admin}
 \usepackage{elicit-brand}
 \usepackage{hyperref}
 \elicitAccent{elicitVerdigrisLight}
 
 \hypersetup{
-  pdftitle = {Elicit Admin — Running the Console},
+  pdftitle = {ElicitSurvey Admin — Running the Console},
   pdfauthor = {Elicit Software LLC},
-  pdfsubject = {Step-by-step instructions for running the Elicit admin console},
+  pdfsubject = {Step-by-step instructions for running the ElicitSurvey admin console},
   colorlinks = true,
   linkcolor = elicitInkDark,
   urlcolor = elicitInkDark,
@@ -38,7 +38,7 @@
 \begin{document}
 
 %% ------------------------------------------------------------------ title page
-\elicitTitlePage{Running the Console}{The Elicit Admin manual}%
+\elicitTitlePage{Running the Console}{The ElicitSurvey Admin manual}%
   {Departments \textperiodcentered\ users \textperiodcentered\ subjects and access codes \textperiodcentered\ message templates \textperiodcentered\ survey definitions \textperiodcentered\ participation \textperiodcentered\ the System pages}%
   {This manual was produced by the same build as the application it ships inside, and describes that version.\\[0.5em] \textcopyright\ 2025--2026 Elicit Software LLC \textperiodcentered\ PolyForm Noncommercial License 1.0.0}
 
@@ -58,13 +58,13 @@ Read this part first, whatever your role.}
 \section{What the console manages}
 \label{sec:overview}
 
-This manual is for the two people who use the Elicit admin console: the \term{administrator},
+This manual is for the two people who use the ElicitSurvey admin console: the \term{administrator},
 who sets the console up and keeps it running, and the \term{user}, who works in it day to day.
 Both read the same manual. Where a procedure is open only to the administrator it is marked in
 the margin, so that a user knows what to ask for rather than looking for a screen that is not
 there.
 
-It describes the console of an installed system. Installing Elicit — the database, the identity
+It describes the console of an installed system. Installing ElicitSurvey — the database, the identity
 provider, and the Survey and Admin services — and provisioning it with a brand, or with the
 translations of the languages it offers, is the subject of the \emph{installation manual}. Building a
 survey is the subject of the \emph{author's manual}. This manual points at both rather than
@@ -130,7 +130,7 @@ collects a password, so this page — not the console — is where a forgotten p
 \subsection{When your account has no department}
 
 A console account that is not assigned to a department has nothing to show. Rather than open an
-empty console, Elicit holds it behind a notice.
+empty console, ElicitSurvey holds it behind a notice.
 
 \screenshot{03-department-required}{The notice an account with no department is held
 behind. What it offers depends on your role.}
@@ -195,7 +195,7 @@ pencil in the \ui{Edit} column opens an existing one.}
   \item Open \ui{Admin} $>$ \ui{Departments} and choose \ui{New Department}.
   \item Fill in \ui{Department name} — what the department is called throughout the console.
   \item Optionally fill in \ui{Department code}, a short abbreviation such as \val{CARD} or
-        \val{HR}. The code is what identifies this department to another Elicit deployment, so
+        \val{HR}. The code is what identifies this department to another ElicitSurvey deployment, so
         moving a respondent between deployments (Chapter~\ref{sec:move}) depends on it.
   \item Fill in \ui{Default message ID}: the ID of the message template sent to this
         department's subjects when they are registered. Templates are written in
@@ -329,7 +329,7 @@ client's tokens carry; \ui{Departments} decides where it may register subjects.}
 The subjects it registered are kept.
 
 \begin{elicitnote}[What the record does and does not do]
-The client holds \val{elicit_importer} in the identity provider, and no other Elicit role;
+The client holds \val{elicit_importer} in the identity provider, and no other ElicitSurvey role;
 this page says only into which departments it registers. The registration API refuses a client
 that has the role and no active record here, a client whose token also carries
 \val{elicit_admin} or \val{elicit_user}, and every caller without the role, users
@@ -658,7 +658,7 @@ administrator; then, for everyone, reading the console in your own language.}
 \section{Moving a respondent between deployments}\adminonly
 \label{sec:move}
 
-A respondent can be moved from one Elicit deployment to another — a site sending its finished
+A respondent can be moved from one ElicitSurvey deployment to another — a site sending its finished
 respondents to the study's master site, say. The respondent is exported to a file at one end and
 imported from it at the other. Both deployments must have the same survey installed.
 
@@ -747,7 +747,7 @@ Two other endings need someone's attention:
   \item[\ui{Site services to map}] The survey is installed, but some of its reports or
         post-survey actions name a site service this console has not been told the address of.
         Each line names the service and the setting that gives its address. Pass the lines on to
-        whoever runs the deployment: the service must be configured on every part of Elicit that
+        whoever runs the deployment: the service must be configured on every part of ElicitSurvey that
         calls it. Nothing needs applying again once it is.
 \end{description}
 
@@ -788,8 +788,8 @@ name, the caution about what is outside the console, and the new name. \ui{Renam
 disabled until the name is acceptable.}
 
 \begin{elicitcaution}
-Queries, saved reports and BI connections \emph{outside} Elicit that name the current schema
-stop working after the rename; whoever maintains them needs the new name. Inside Elicit nothing
+Queries, saved reports and BI connections \emph{outside} ElicitSurvey that name the current schema
+stop working after the rename; whoever maintains them needs the new name. Inside ElicitSurvey nothing
 is affected. A name another survey already uses is refused, and so is a name the database
 reserves.
 \end{elicitcaution}

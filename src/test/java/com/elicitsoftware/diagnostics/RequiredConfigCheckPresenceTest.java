@@ -45,7 +45,7 @@ class RequiredConfigCheckPresenceTest {
                 new RequiredSetting("quarkus.mailer.from", "quarkus.mailer.from",
                         "sender address of every invitation and reminder", false),
                 new RequiredSetting("elicit.service.token", "ELICIT_SERVICE_TOKEN",
-                        "service token the Elicit services authenticate their calls to each other with", false)),
+                        "service token the ElicitSurvey services authenticate their calls to each other with", false)),
                 settings);
     }
 

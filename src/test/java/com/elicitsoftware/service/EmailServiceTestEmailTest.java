@@ -55,7 +55,7 @@ class EmailServiceTestEmailTest {
         List<Mail> sent = mailbox.getMailsSentTo("ops@example.org");
         assertEquals(1, sent.size());
         assertEquals("test@example.org", sent.get(0).getFrom());
-        assertEquals("Elicit Admin test email", sent.get(0).getSubject());
+        assertEquals("ElicitSurvey Admin test email", sent.get(0).getSubject());
         assertTrue(sent.get(0).getText().contains("system.admin"), "the body names who asked (BR-095)");
     }
 }

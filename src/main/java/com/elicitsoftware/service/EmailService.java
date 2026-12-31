@@ -267,14 +267,14 @@ public class EmailService {
         if (fromEmail == null || fromEmail.isBlank()) {
             return CheckResult.unknown(name, Translations.get("systemEmailView.result.noSender"));
         }
-        String body = "This is a test message from Elicit Admin, sent by " + requestedBy
+        String body = "This is a test message from ElicitSurvey Admin, sent by " + requestedBy
                 + " to confirm that the mail relay at " + mailerHost + ":" + mailerPort + " accepts mail from "
                 + fromEmail + ". No action is needed.";
         long start = System.currentTimeMillis();
         try {
             Log.infof("sendTestEmail: %s requested a test email to %s via %s:%d", requestedBy,
                     LogMasking.maskEmail(to), mailerHost, mailerPort);
-            mailer.send(Mail.withText(to, "Elicit Admin test email", body).setFrom(fromEmail))
+            mailer.send(Mail.withText(to, "ElicitSurvey Admin test email", body).setFrom(fromEmail))
                     .await().atMost(Duration.ofSeconds(mailSendTimeoutSeconds));
             return CheckResult.up(name, Translations.get("systemEmailView.result.accepted", mailerHost, String.valueOf(mailerPort)),
                     System.currentTimeMillis() - start);

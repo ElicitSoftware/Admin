@@ -16,7 +16,7 @@ for the plan it follows, and FR-036 / NFR-017 / C-017 in
 ## Its design
 
 The look is not defined here. The cover, part dividers, chapters, call-outs, tables and
-screenshot frames all come from the umbrella's `docs/manual/elicit-brand.sty`, which every Elicit
+screenshot frames all come from the umbrella's `docs/manual/elicit-brand.sty`, which every ElicitSurvey
 manual shares; `build-manual.sh` finds it through `TEXINPUTS`. A screenshot that a procedure
 points into carries numbered step markers, read from `images/<name>.markers.tex` when the capture
 script has written one. The umbrella's `docs/manual/specimen.tex` shows every element.
@@ -37,12 +37,12 @@ script has written one. The umbrella's `docs/manual/specimen.tex` shows every el
 
 ### The brand package is the umbrella's
 
-The manual is typeset with `docs/manual/elicit-brand.sty` from the Elicit
-umbrella, read in place from the checkout Admin sits in (`Elicit/Admin`), as
-Author's manuals are: every Elicit manual shares that one design (umbrella
+The manual is typeset with `docs/manual/elicit-brand.sty` from the ElicitSurvey
+umbrella, read in place from the checkout Admin sits in (`ElicitSurvey/Admin`), as
+Author's manuals are: every ElicitSurvey manual shares that one design (umbrella
 C-003), and there is no copy here to keep in step. The footer's product name
 comes from `\elicitProduct`, which `elicit-admin-manual.tex` sets to
-`Elicit Admin` before loading the package.
+`ElicitSurvey Admin` before loading the package.
 
 `build-manual.sh` stops with a message naming the file when it is missing;
 `UMBRELLA_MANUAL_DIR` points it somewhere else. The release workflow
@@ -90,7 +90,7 @@ The figures are committed. Regenerate them only when the screens they show
 change. All 32 come from one run against a **greenfield** stack:
 
 ```bash
-cd …/Elicit && ./resetDatabase.sh V3 && docker compose up -d
+cd …/ElicitSurvey && ./resetDatabase.sh V3 && docker compose up -d
 npm --prefix Admin/docs/manual/capture install      # playwright
 npm --prefix Admin/docs/manual/capture run capture
 ```

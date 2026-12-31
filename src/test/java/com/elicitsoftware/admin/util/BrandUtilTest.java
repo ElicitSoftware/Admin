@@ -41,12 +41,12 @@ class BrandUtilTest {
         return new BrandInfo("acme", displayName, logoPath, CSS);
     }
 
-    /** UC-001: the embedded/default brand renders as "Elicit &lt;appType&gt;". */
+    /** UC-001: the embedded/default brand renders as "ElicitSurvey &lt;appType&gt;", and Survey as plain "ElicitSurvey". */
     @Test
     void defaultBrandTitleUsesElicitPrefix() {
         BrandUtil util = new BrandUtil();
-        assertEquals("Elicit Admin", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Admin"));
-        assertEquals("Elicit Survey", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Survey"));
+        assertEquals("ElicitSurvey Admin", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Admin"));
+        assertEquals("ElicitSurvey", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Survey"));
     }
 
     /** UC-001: an external brand renders as "&lt;displayName&gt; &lt;appType&gt;". */
