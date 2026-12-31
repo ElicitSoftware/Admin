@@ -120,9 +120,9 @@ class BrandUtilDetectionTest {
     void given_anUnreadableConfig_when_detect_then_theEmbeddedDefault() throws IOException {
         BrandInfo brand = detect("{ not json");
 
-        assertEquals("Elicit Software", brand.getDisplayName());
+        assertEquals("ElicitSoftware", brand.getDisplayName());
         assertEquals("brand/images/HorizontalLogo.png", brand.getLogoPath());
-        assertEquals("Elicit Software", brand.getDisplayName(Locale.forLanguageTag("es-419")),
+        assertEquals("ElicitSoftware", brand.getDisplayName(Locale.forLanguageTag("es-419")),
                 "the embedded brand's localized organization");
     }
 
@@ -132,7 +132,7 @@ class BrandUtilDetectionTest {
 
         BrandInfo brand = util.detectCurrentBrand();
 
-        assertEquals("Elicit Software", brand.getDisplayName());
+        assertEquals("ElicitSoftware", brand.getDisplayName());
         assertEquals("brand/images/HorizontalLogo.png", brand.getLogoPath());
         assertSame(brand, util.detectCurrentBrand(), "the fallback is cached too");
     }
@@ -144,7 +144,7 @@ class BrandUtilDetectionTest {
         BrandInfo brand = util.detectCurrentBrand();
 
         assertEquals("elicitsurvey-default-brand", brand.getBrandKey());
-        assertEquals("Elicit Software", brand.getDisplayName());
+        assertEquals("ElicitSoftware", brand.getDisplayName());
     }
 
     private void image(String file) throws IOException {
