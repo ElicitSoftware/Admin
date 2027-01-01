@@ -423,7 +423,7 @@ for running and monitoring them:
   templates support a `<TOKEN>` placeholder substituted with the respondent's real token when
   an email is sent.
 - **User & role management** — `elicit_user`/`elicit_admin`/`elicit_importer`, sourced from
-  OIDC by default, with an optional database fallback (`elicit.authorization.mode=DATABASE`)
+  OIDC by default, with an optional database fallback (`survey.authorization.mode=DATABASE`)
   managed via `survey.user_roles`.
 - **Reporting** — generates PDF reports (family-history/cancer-risk style reports) from a
   configurable, admin-defined external report-service URL per survey (`ReportDefinition`).

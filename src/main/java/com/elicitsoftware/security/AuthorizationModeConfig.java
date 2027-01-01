@@ -15,7 +15,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
- * Exposes the {@code elicit.authorization.mode} toggle ({@code SURVEY_AUTHORIZATION} env var).
+ * Exposes the {@code survey.authorization.mode} toggle ({@code SURVEY_AUTHORIZATION} env var).
  *
  * <p>This controls two things: whether {@link RoleSecurityIdentityAugmentor} consults the
  * {@code survey.user_roles} database fallback at all, and whether the Edit User admin UI
@@ -33,7 +33,7 @@ public class AuthorizationModeConfig {
         DATABASE
     }
 
-    @ConfigProperty(name = "elicit.authorization.mode", defaultValue = "OIDC")
+    @ConfigProperty(name = "survey.authorization.mode", defaultValue = "OIDC")
     AuthorizationMode mode;
 
     /** Creates the config bean; {@code mode} is populated by CDI config injection. */
@@ -43,7 +43,7 @@ public class AuthorizationModeConfig {
     /**
      * Returns the configured authorization mode.
      *
-     * @return {@code elicit.authorization.mode}, {@link AuthorizationMode#OIDC} by default
+     * @return {@code survey.authorization.mode}, {@link AuthorizationMode#OIDC} by default
      */
     public AuthorizationMode getMode() {
         return mode;

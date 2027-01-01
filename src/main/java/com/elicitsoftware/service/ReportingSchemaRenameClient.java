@@ -41,7 +41,7 @@ import java.util.regex.Pattern;
  * validates the name, renames the schema and records the new name in one transaction, so a
  * failure leaves the old name everywhere.
  * <p>
- * Same base address ({@code elicit.survey.url}) and bounds as {@link ReportingSchemaRebuildClient},
+ * Same base address ({@code survey.url}) and bounds as {@link ReportingSchemaRebuildClient},
  * and like it the request carries the service token and is not sent without one (UC-018 BR-159,
  * BR-161).
  */
@@ -77,7 +77,7 @@ public class ReportingSchemaRenameClient {
     public record Outcome(Status status, String message, String schema) {
     }
 
-    @ConfigProperty(name = "elicit.survey.url", defaultValue = "http://survey:8080")
+    @ConfigProperty(name = "survey.url", defaultValue = "http://survey:8080")
     String surveyUrl;
 
     /** The service token every request to Survey's {@code /api} paths carries (UC-018 BR-159). */

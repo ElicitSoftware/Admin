@@ -168,7 +168,7 @@ An application user account, matched to an authenticated identity by username, a
 
 ### USER_ROLE
 
-A role granted to a user. Serves as the database fallback when the identity provider supplies no application role (UC-001), and, when `elicit.authorization.mode=DATABASE`, is directly managed by an administrator through the Edit User admin UI (UC-016).
+A role granted to a user. Serves as the database fallback when the identity provider supplies no application role (UC-001), and, when `survey.authorization.mode=DATABASE`, is directly managed by an administrator through the Edit User admin UI (UC-016).
 
 | Attribute | Description                     | Data Type | Length/Precision | Validation Rules                    |
 |-----------|---------------------------------|-----------|------------------|-------------------------------------|

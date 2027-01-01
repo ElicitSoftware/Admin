@@ -70,10 +70,10 @@ A username that an import client (UC-032) holds is refused here, as a user's nam
 
 ### BR-183: The introduction says where roles come from
 
-The users view opens with one sentence on roles, chosen by `elicit.authorization.mode`, which decides whether the database is ever consulted (UC-016). In `OIDC` mode, roles are assigned in the identity provider. In `DATABASE` mode, a user's role is assigned on the Edit User screen unless the identity provider supplies an ElicitSurvey role, which then takes precedence (UC-001). Both name every ElicitSurvey role: `elicit_admin`, `elicit_user` and `elicit_importer`. The introduction never sends an administrator to configure a role where this site does not read it. Departments are always assigned here.
+The users view opens with one sentence on roles, chosen by `survey.authorization.mode`, which decides whether the database is ever consulted (UC-016). In `OIDC` mode, roles are assigned in the identity provider. In `DATABASE` mode, a user's role is assigned on the Edit User screen unless the identity provider supplies an ElicitSurvey role, which then takes precedence (UC-001). Both name every ElicitSurvey role: `elicit_admin`, `elicit_user` and `elicit_importer`. The introduction never sends an administrator to configure a role where this site does not read it. Departments are always assigned here.
 
 ---
 
 ## Reference
 
-Derived from `UsersView`, `EditUserView`, `User`, and the `survey.user_departments` / `survey.user_surveys` join tables. Deleting users is not supported; the active flag is the intended way to disable an account. Role assignment, as distinct from department assignment, is covered separately by UC-016 and is available only when `elicit.authorization.mode=DATABASE`.
+Derived from `UsersView`, `EditUserView`, `User`, and the `survey.user_departments` / `survey.user_surveys` join tables. Deleting users is not supported; the active flag is the intended way to disable an account. Role assignment, as distinct from department assignment, is covered separately by UC-016 and is available only when `survey.authorization.mode=DATABASE`.

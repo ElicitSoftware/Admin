@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Browserless UI tests for {@link EditUserView}'s Database Role Assignment section (UC-016),
- * run under {@link DatabaseAuthorizationTestProfile} ({@code elicit.authorization.mode=DATABASE}).
+ * run under {@link DatabaseAuthorizationTestProfile} ({@code survey.authorization.mode=DATABASE}).
  * Complements UC-008 (Manage Users) and UC-001 (role resolution and cumulative expansion are
  * unaffected by this mode's UI).
  */
@@ -102,7 +102,7 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
     @Test
     void roleDropdownVisibleAndOffersTheRolesAUserCanHold() {
         ComboBox<String> roleBox = roleBox();
-        assertTrue(roleBox.isVisible(), "Role dropdown must be visible when elicit.authorization.mode=DATABASE");
+        assertTrue(roleBox.isVisible(), "Role dropdown must be visible when survey.authorization.mode=DATABASE");
         assertEquals(java.util.Set.of("elicit_admin", "elicit_user"),
                 roleBox.getListDataView().getItems().collect(java.util.stream.Collectors.toSet()));
     }

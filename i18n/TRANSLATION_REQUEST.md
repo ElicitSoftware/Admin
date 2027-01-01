@@ -449,8 +449,8 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `system.badge.present` | Present | System screens · status badge for a setting that is set | 12 |  |
 | `system.badge.absent` | Absent | System screens · status badge for a setting that is missing | 12 |  |
 | `system.milliseconds` | {0} ms | System screens · duration in milliseconds | 12 | params: {0} = number; identical where "ms" is the usual abbreviation |
-| `defaultAccountNotice.instruction.one` | The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that one seeded default account still exists | 400 | params: {0} = the quoted account name; keep Admin > Users and elicit.authorization.mode=DATABASE as they are |
-| `defaultAccountNotice.instruction.many` | The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that several seeded default accounts still exist | 400 | params: {0} = the quoted account names joined with common.listAnd; keep Admin > Users and elicit.authorization.mode=DATABASE as they are |
+| `defaultAccountNotice.instruction.one` | The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that one seeded default account still exists | 400 | params: {0} = the quoted account name; keep Admin > Users and survey.authorization.mode=DATABASE as they are |
+| `defaultAccountNotice.instruction.many` | The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that several seeded default accounts still exist | 400 | params: {0} = the quoted account names joined with common.listAnd; keep Admin > Users and survey.authorization.mode=DATABASE as they are |
 | `defaultAccountNotice.openUsers` | Open Users | Console-wide banner · link to the Users screen | 20 |  |
 | `systemOverviewView.pageTitle` | System Overview | System overview · browser tab title | 40 |  |
 | `systemOverviewView.title` | System Overview | System overview · page heading | 40 |  |
@@ -717,7 +717,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemEmailView.result.accepted` | accepted by {0}:{1} | System email page · the mail relay accepted a test email | 120 | params: {0} = relay host, {1} = relay port |
 | `systemEmailView.result.noAnswer` | no answer from {0}:{1} within {2} s | System email page · the mail relay did not answer a test email | 160 | params: {0} = relay host, {1} = relay port, {2} = seconds waited |
 | `systemConnectionsView.group.surveyApplication` | Survey application | System connections page · Dependency column | 40 |  |
-| `systemConnectionsView.source.surveyUrl` | elicit.survey.url (reporting schema rebuild) | System connections page · Source column; the setting name stays | 100 |  |
+| `systemConnectionsView.source.surveyUrl` | survey.url (reporting schema rebuild) | System connections page · Source column; the setting name stays | 100 |  |
 | `systemDatabaseView.module.survey` | Survey | System database page · Module column; the name of the Survey application | 30 | identical |
 | `systemDatabaseView.module.admin` | Admin | System database page · Module column; the name of the Admin application | 30 | identical |
 | `systemDatabaseView.module.fhhs` | Family History | System database page · Module column; the Family History report module | 40 |  |
@@ -1202,8 +1202,8 @@ system.badge.notChecked=Not checked
 system.badge.present=Present
 system.badge.absent=Absent
 system.milliseconds={0} ms
-defaultAccountNotice.instruction.one=The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
-defaultAccountNotice.instruction.many=The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
+defaultAccountNotice.instruction.one=The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
+defaultAccountNotice.instruction.many=The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
 defaultAccountNotice.openUsers=Open Users
 systemOverviewView.pageTitle=System Overview
 systemOverviewView.title=System Overview
@@ -1470,7 +1470,7 @@ systemEmailView.result.noSender=no sender address is configured (quarkus.mailer.
 systemEmailView.result.accepted=accepted by {0}:{1}
 systemEmailView.result.noAnswer=no answer from {0}:{1} within {2} s
 systemConnectionsView.group.surveyApplication=Survey application
-systemConnectionsView.source.surveyUrl=elicit.survey.url (reporting schema rebuild)
+systemConnectionsView.source.surveyUrl=survey.url (reporting schema rebuild)
 systemDatabaseView.module.survey=Survey
 systemDatabaseView.module.admin=Admin
 systemDatabaseView.module.fhhs=Family History

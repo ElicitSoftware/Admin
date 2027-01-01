@@ -25,7 +25,7 @@ import java.util.Objects;
  * A single role grant in {@code survey.user_roles}: composite key of (userId, roleName).
  *
  * <p>Used by the admin UI ({@code UserRoleService}) to manage direct database role grants
- * when {@code elicit.authorization.mode=DATABASE}. Not used by
+ * when {@code survey.authorization.mode=DATABASE}. Not used by
  * {@code com.elicitsoftware.security.UserRoleDatabaseLookup}, which reads this table via a
  * native query for security-augmentation performance reasons.</p>
  */

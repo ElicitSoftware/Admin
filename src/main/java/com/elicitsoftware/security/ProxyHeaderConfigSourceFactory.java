@@ -34,7 +34,7 @@ public class ProxyHeaderConfigSourceFactory implements ConfigSourceFactory {
 
     @Override
     public Iterable<ConfigSource> getConfigSources(ConfigSourceContext context) {
-        if (!named(context.getValue("elicit.auth.header")) && !named(context.getValue(ProxyHeader.VARIABLE))) {
+        if (!named(context.getValue("survey.auth.header")) && !named(context.getValue(ProxyHeader.VARIABLE))) {
             return List.of();
         }
         return List.of(new PropertiesConfigSource(Map.of("quarkus.oidc.tenant-enabled", "false"),

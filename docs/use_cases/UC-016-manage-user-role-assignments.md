@@ -12,7 +12,7 @@
 ## Preconditions
 
 - The administrator is authenticated and holds the `elicit_admin` role (UC-001).
-- `elicit.authorization.mode=DATABASE`.
+- `survey.authorization.mode=DATABASE`.
 
 ## Main Success Scenario
 
@@ -26,7 +26,7 @@
 
 ### A1: OIDC mode
 
-**Trigger:** `elicit.authorization.mode=OIDC` (step 2).
+**Trigger:** `survey.authorization.mode=OIDC` (step 2).
 **Flow:**
 
 1. The Database Role Assignment section is not shown.

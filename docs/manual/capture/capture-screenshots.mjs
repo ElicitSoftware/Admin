@@ -668,7 +668,7 @@ async function ensureUsers() {
       await pause(300);
     }
     await multiCombo('Departments', DEPARTMENT.name);
-    // The Database role assignment section only exists when elicit.authorization.mode=DATABASE;
+    // The Database role assignment section only exists when survey.authorization.mode=DATABASE;
     // under the compose stack's default (OIDC) roles come from the identity provider instead.
     if (await host('Role').isVisible().catch(() => false)) {
       await combo('Role', account.role);

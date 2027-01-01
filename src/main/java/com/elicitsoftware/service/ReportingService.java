@@ -123,7 +123,7 @@ public class ReportingService {
      * against (UC-005 BR-023): a built-in report lives in Survey, and its row is authored without
      * knowing the site.
      */
-    @ConfigProperty(name = "elicit.survey.url")
+    @ConfigProperty(name = "survey.url")
     String surveyUrl;
 
     /**

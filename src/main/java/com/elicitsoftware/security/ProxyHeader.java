@@ -43,7 +43,7 @@ public class ProxyHeader {
      */
     public static final String SIGNED_OUT_COOKIE = "elicit-signed-out";
 
-    @ConfigProperty(name = "elicit.auth.header")
+    @ConfigProperty(name = "survey.auth.header")
     Optional<String> configured;
 
     @ConfigProperty(name = "elicit.auth.logout-url")
@@ -101,7 +101,7 @@ public class ProxyHeader {
                         + "range): any machine there can name a user. Set SURVEY_TRUSTED_PROXIES to the proxy.", VARIABLE);
             }
             if (!authorizationMode.isDatabaseMode()) {
-                Log.warnf("%s is set but elicit.authorization.mode is OIDC: the header carries no role, so nobody "
+                Log.warnf("%s is set but survey.authorization.mode is OIDC: the header carries no role, so nobody "
                         + "signed in through it receives one. Set SURVEY_AUTHORIZATION=DATABASE.", VARIABLE);
             }
         });

@@ -45,7 +45,7 @@ The diagnostics view reports whether the effective roles were supplied by the OI
 
 ### BR-193: The authorization mode is visible
 
-The diagnostics view names the authorization mode the console runs in, `OIDC` or `DATABASE` (`elicit.authorization.mode`). The role source alone cannot tell the two apart: a user whose roles the identity provider sent reads `oidc` in both modes, because a provider role takes precedence over the database fallback (UC-001).
+The diagnostics view names the authorization mode the console runs in, `OIDC` or `DATABASE` (`survey.authorization.mode`). The role source alone cannot tell the two apart: a user whose roles the identity provider sent reads `oidc` in both modes, because a provider role takes precedence over the database fallback (UC-001).
 
 ### BR-142: Raw tokens are shown in development mode only
 

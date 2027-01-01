@@ -22,7 +22,7 @@ import java.util.Optional;
 /**
  * Application-scoped service owning persistence for direct {@code survey.user_roles}
  * grants managed through the admin UI (available only when
- * {@code elicit.authorization.mode=DATABASE}).
+ * {@code survey.authorization.mode=DATABASE}).
  *
  * <p>A user holds at most one raw grant at a time -- {@link #setRole} deletes any existing
  * grant before inserting the selected one, rather than accumulating multiple rows, since the

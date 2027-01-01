@@ -132,11 +132,11 @@ public class ServiceToken {
      *
      * @param configured     {@code survey.service.token}, if set
      * @param trustedOrigins {@code elicit.service.trusted-origins}, if set
-     * @param surveyUrl      {@code elicit.survey.url}, whose origin is always trusted
+     * @param surveyUrl      {@code survey.url}, whose origin is always trusted
      */
     public ServiceToken(@ConfigProperty(name = "survey.service.token") Optional<String> configured,
                         @ConfigProperty(name = "elicit.service.trusted-origins") Optional<String> trustedOrigins,
-                        @ConfigProperty(name = "elicit.survey.url", defaultValue = "http://survey:8080") String surveyUrl) {
+                        @ConfigProperty(name = "survey.url", defaultValue = "http://survey:8080") String surveyUrl) {
         this.token = configured.map(String::trim).filter(v -> !v.isEmpty()).orElse(null);
         this.trustedOriginsSetting = trustedOrigins.orElse("");
         this.surveyUrl = surveyUrl;
@@ -193,7 +193,7 @@ public class ServiceToken {
 
     /**
      * The {@code Authorization} header value for a call to an address this site's own
-     * configuration names: Survey's {@code /api} paths under {@code elicit.survey.url} (UC-018
+     * configuration names: Survey's {@code /api} paths under {@code survey.url} (UC-018
      * BR-159), or a site service resolved through {@code survey.services.<name>.url} (UC-005
      * BR-206). Never for an address that came from a survey definition; that is
      * {@link #authorizationFor(URI)}.
@@ -236,7 +236,7 @@ public class ServiceToken {
     }
 
     /**
-     * The trusted origins: the origin of {@code elicit.survey.url} and each entry of
+     * The trusted origins: the origin of {@code survey.url} and each entry of
      * {@code elicit.service.trusted-origins}.
      */
     Set<Origin> trustedOrigins() {

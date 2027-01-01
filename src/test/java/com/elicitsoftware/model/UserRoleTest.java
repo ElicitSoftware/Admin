@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Traceability: UC-016 (Manage User Role Assignments) — direct database role grants in
  * {@code survey.user_roles}, managed by the admin UI when
- * {@code elicit.authorization.mode=DATABASE}.</p>
+ * {@code survey.authorization.mode=DATABASE}.</p>
  */
 class UserRoleTest {
 

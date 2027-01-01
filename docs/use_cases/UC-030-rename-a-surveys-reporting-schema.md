@@ -13,7 +13,7 @@
 
 - The administrator is signed in to the console and holds the `elicit_admin` role (UC-001).
 - At least one survey is installed (UC-014 or UC-018).
-- The Survey application is reachable at `elicit.survey.url` (UC-025 lists it).
+- The Survey application is reachable at `survey.url` (UC-025 lists it).
 
 ## Main Success Scenario
 

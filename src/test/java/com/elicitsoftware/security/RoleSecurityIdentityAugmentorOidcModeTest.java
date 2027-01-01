@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * Confirms {@link RoleSecurityIdentityAugmentor}'s database fallback is skipped in the
- * default {@code elicit.authorization.mode=OIDC} (no {@link com.elicitsoftware.test.DatabaseAuthorizationTestProfile}
+ * default {@code survey.authorization.mode=OIDC} (no {@link com.elicitsoftware.test.DatabaseAuthorizationTestProfile}
  * applied, so this class boots against the default profile).
  *
  * <p>Traceability: UC-001 BR-005. The seeded {@code admin} user (V0.0.3) has an

@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * A stand-in for the Survey application's {@code POST /api/etl/build} (Survey UC-008), on the
- * fixed port {@code %test.elicit.survey.url} names, so the tests for the reporting schema
+ * fixed port {@code %test.survey.url} names, so the tests for the reporting schema
  * rebuild call (UC-014/UC-017/UC-018) can script Survey's answer without a Survey container.
  * <p>
  * A plain JDK {@link HttpServer}: the project has no WireMock dependency and the contract is
@@ -33,7 +33,7 @@ import java.util.concurrent.TimeUnit;
  */
 public final class SurveyEtlStub {
 
-    /** Must match {@code %test.elicit.survey.url} in src/test/resources/application.properties. */
+    /** Must match {@code %test.survey.url} in src/test/resources/application.properties. */
     public static final int PORT = 18090;
 
     private final HttpServer server;

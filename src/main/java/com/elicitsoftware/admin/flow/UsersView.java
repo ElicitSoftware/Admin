@@ -57,10 +57,10 @@ import java.util.List;
  * It includes informational text explaining the relationship between OIDC authentication
  * and department assignments managed through this interface.</p>
  *
- * <p><strong>Important Note:</strong> By default ({@code elicit.authorization.mode=OIDC}),
+ * <p><strong>Important Note:</strong> By default ({@code survey.authorization.mode=OIDC}),
  * this view manages department assignments only -- role management (Admin/User/Importer)
  * must be configured in the OpenID Connect (OIDC) authentication system separately. When
- * {@code elicit.authorization.mode=DATABASE}, roles are instead assigned directly through
+ * {@code survey.authorization.mode=DATABASE}, roles are instead assigned directly through
  * the Edit User screen (see {@link EditUserView}, UC-016).</p>
  *
  * @author Elicit Software

@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Confirms {@link RoleSecurityIdentityAugmentor}'s database fallback runs, and expands the
  * raw grant to its full cumulative set (UC-001 BR-006), when
- * {@code elicit.authorization.mode=DATABASE}.
+ * {@code survey.authorization.mode=DATABASE}.
  *
  * <p>Traceability: UC-001 A3/BR-005/BR-006. The seeded {@code admin}/{@code user} users
  * (V0.0.3) have raw grants in {@code survey.user_roles} (V0.0.11); with no OIDC-supplied role

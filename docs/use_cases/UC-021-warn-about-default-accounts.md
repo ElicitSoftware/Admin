@@ -77,7 +77,7 @@ Every screen stays usable while the warning is shown (BR-077). The seeded accoun
 
 ### BR-088: The instruction covers both stores
 
-Under `elicit.authorization.mode=DATABASE`, roles are looked up by the username the identity provider presents, so the instruction tells the operator to rename the account in the identity provider as well as in the console. Under OIDC mode the console record is renamed alone.
+Under `survey.authorization.mode=DATABASE`, roles are looked up by the username the identity provider presents, so the instruction tells the operator to rename the account in the identity provider as well as in the console. Under OIDC mode the console record is renamed alone.
 
 ---
 
