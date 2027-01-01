@@ -36,15 +36,15 @@ class RequiredConfigCheckPresenceTest {
         List<RequiredSetting> settings = IsolatedConfig.with(Map.of(), check::requiredSettings);
 
         assertEquals(List.of(
-                new RequiredSetting("quarkus.datasource.password", "ELICIT_DB_PASSWORD",
+                new RequiredSetting("quarkus.datasource.password", "SURVEY_DB_PASSWORD",
                         "password of the application database user", false),
-                new RequiredSetting("quarkus.datasource.owner.password", "ELICIT_OWNER_DB_PASSWORD",
+                new RequiredSetting("quarkus.datasource.owner.password", "SURVEY_OWNER_DB_PASSWORD",
                         "password of the owner database user that runs migrations", false),
                 new RequiredSetting("quarkus.oidc.credentials.secret", "OIDC_CLIENT_SECRET",
                         "client secret registered with the identity provider", false),
                 new RequiredSetting("quarkus.mailer.from", "quarkus.mailer.from",
                         "sender address of every invitation and reminder", false),
-                new RequiredSetting("elicit.service.token", "ELICIT_SERVICE_TOKEN",
+                new RequiredSetting("elicit.service.token", "SURVEY_SERVICE_TOKEN",
                         "service token the ElicitSurvey services authenticate their calls to each other with", false)),
                 settings);
     }

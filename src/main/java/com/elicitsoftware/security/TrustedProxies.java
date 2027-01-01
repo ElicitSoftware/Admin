@@ -22,7 +22,7 @@ import java.util.Optional;
 
 /**
  * The addresses a proxy's header is believed from (UC-033 BR-195): the entries of
- * {@code quarkus.http.proxy.trusted-proxies} ({@code ELICIT_TRUSTED_PROXIES}), the same list the
+ * {@code quarkus.http.proxy.trusted-proxies} ({@code SURVEY_TRUSTED_PROXIES}), the same list the
  * forwarding headers are trusted from (NFR-026). An entry is an address, a CIDR range or a host
  * name, which is resolved when a request is checked, so a proxy known by its compose service name
  * can be listed.

@@ -135,7 +135,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         view.requiredConfig = new RequiredConfigCheck() {
             @Override
             public List<RequiredSetting> requiredSettings() {
-                return List.of(new RequiredSetting("quarkus.datasource.password", "ELICIT_DB_PASSWORD", "db", true),
+                return List.of(new RequiredSetting("quarkus.datasource.password", "SURVEY_DB_PASSWORD", "db", true),
                         new RequiredSetting("quarkus.mailer.from", "quarkus.mailer.from", "mail", false));
             }
         };
@@ -241,7 +241,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(List.of(t("systemOverviewView.grid.setting"), t("systemOverviewView.grid.suppliedBy"),
                 t("systemOverviewView.grid.purpose"), t("system.grid.state")), headers(config));
         assertEquals(List.of("quarkus.datasource.password", "quarkus.mailer.from"), column(config, 0));
-        assertEquals(List.of("ELICIT_DB_PASSWORD", "quarkus.mailer.from"), column(config, 1));
+        assertEquals(List.of("SURVEY_DB_PASSWORD", "quarkus.mailer.from"), column(config, 1));
         assertEquals(List.of("db", "mail"), column(config, 2));
         assertEquals(List.of(t("system.badge.present") + "|success", t("system.badge.absent") + "|error"),
                 componentColumn(config, 3).stream().map(PlainSmallViewTestSupport::badge).toList());

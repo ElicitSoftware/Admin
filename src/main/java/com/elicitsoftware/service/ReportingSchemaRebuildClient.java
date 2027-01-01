@@ -49,7 +49,7 @@ import java.util.UUID;
  * The request carries the deployment's service token (BR-159) and is not sent without one
  * (BR-161); a redirect is never followed.
  * <p>
- * Configuration: {@code elicit.survey.url} (env {@code ELICIT_SURVEY_URL}, default
+ * Configuration: {@code elicit.survey.url} (env {@code SURVEY_URL}, default
  * {@code http://survey:8080}, the compose service name) and
  * {@code elicit.survey.etl-build.enabled} (default {@code true}) to skip the call entirely.
  */

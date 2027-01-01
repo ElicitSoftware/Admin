@@ -15,7 +15,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
- * Exposes the {@code elicit.authorization.mode} toggle ({@code ELICIT_AUTHORIZATION} env var).
+ * Exposes the {@code elicit.authorization.mode} toggle ({@code SURVEY_AUTHORIZATION} env var).
  *
  * <p>This controls two things: whether {@link RoleSecurityIdentityAugmentor} consults the
  * {@code survey.user_roles} database fallback at all, and whether the Edit User admin UI

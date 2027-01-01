@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Turns the identity provider off while {@code ELICIT_AUTH_HEADER} names a header (UC-033 BR-196),
+ * Turns the identity provider off while {@code SURVEY_AUTH_HEADER} names a header (UC-033 BR-196),
  * so that one setting is all a site changes. It supplies {@code quarkus.oidc.tenant-enabled=false}
  * above {@code application.properties} and below environment variables, so a deployment can still
  * override it. Registered in {@code META-INF/services/io.smallrye.config.ConfigSourceFactory}.

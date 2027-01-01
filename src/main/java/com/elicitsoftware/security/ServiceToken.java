@@ -45,10 +45,10 @@ import java.util.Set;
 public class ServiceToken {
 
     /** The environment variable the packaged configuration reads the token from. */
-    public static final String VARIABLE = "ELICIT_SERVICE_TOKEN";
+    public static final String VARIABLE = "SURVEY_SERVICE_TOKEN";
 
     /** The environment variable the packaged configuration reads the trusted origins from. */
-    public static final String TRUSTED_ORIGINS_VARIABLE = "ELICIT_SERVICE_TRUSTED_ORIGINS";
+    public static final String TRUSTED_ORIGINS_VARIABLE = "SURVEY_SERVICE_TRUSTED_ORIGINS";
 
     /** The shortest token accepted. */
     public static final int MINIMUM_LENGTH = 32;
@@ -194,7 +194,7 @@ public class ServiceToken {
     /**
      * The {@code Authorization} header value for a call to an address this site's own
      * configuration names: Survey's {@code /api} paths under {@code elicit.survey.url} (UC-018
-     * BR-159), or a site service resolved through {@code elicit.services.<name>.url} (UC-005
+     * BR-159), or a site service resolved through {@code survey.services.<name>.url} (UC-005
      * BR-206). Never for an address that came from a survey definition; that is
      * {@link #authorizationFor(URI)}.
      *

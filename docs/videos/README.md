@@ -43,7 +43,7 @@ into `survey` and `admin` (the two commented mounts and `i18n.file.system.path` 
 `docker-compose.yml`), which video 15 needs:
 
 ```bash
-export RELEASE_TAG=latest ELICIT_AUTHORIZATION=DATABASE
+export RELEASE_TAG=latest SURVEY_AUTHORIZATION=DATABASE
 docker compose -p elicit-videos down -v                 # a new installation
 docker compose -p elicit-videos up -d db keycloak survey admin mailpit pedigree
 ```

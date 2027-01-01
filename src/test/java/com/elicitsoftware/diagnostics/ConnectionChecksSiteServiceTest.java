@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class ConnectionChecksSiteServiceTest {
 
     private static final SiteServices FHHS_MAPPED = new SiteServices(setting -> Optional.ofNullable(
-            Map.of("elicit.services.fhhs.url", "http://elicit-fhhs:8080/").get(setting)));
+            Map.of("survey.services.fhhs.url", "http://elicit-fhhs:8080/").get(setting)));
 
     @Test
     void br208_aMappedServiceIsShownAtItsResolvedAddress() {
@@ -58,7 +58,7 @@ class ConnectionChecksSiteServiceTest {
         CheckResult result = checks.check(new Target("Report service", "Proband (FHHS)", "{service:other}/proband/report", Kind.HTTP));
 
         assertEquals(CheckResult.Status.UNKNOWN, result.status());
-        assertEquals("Site service 'other' is not mapped: set elicit.services.other.url (ELICIT_SERVICES_OTHER_URL)",
+        assertEquals("Site service 'other' is not mapped: set survey.services.other.url (SURVEY_SERVICES_OTHER_URL)",
                 result.detail());
     }
 

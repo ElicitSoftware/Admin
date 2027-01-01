@@ -72,11 +72,11 @@
 
 ### A7: No service token is configured
 
-**Trigger:** `ELICIT_SERVICE_TOKEN` is not set at this console (step 7).
+**Trigger:** `SURVEY_SERVICE_TOKEN` is not set at this console (step 7).
 **Flow:**
 
 1. The system sends Survey nothing (BR-161).
-2. The system reports the apply as successful, with "Reporting schema not rebuilt: service token not configured (ELICIT_SERVICE_TOKEN is not set)" as the last line of the result, and logs the same at WARN.
+2. The system reports the apply as successful, with "Reporting schema not rebuilt: service token not configured (SURVEY_SERVICE_TOKEN is not set)" as the last line of the result, and logs the same at WARN.
 3. The operator sets the variable and restarts the console; the administrator re-applies the same file, as in A5.
 
 ### A8: Survey refuses the service token
@@ -84,7 +84,7 @@
 **Trigger:** Survey answers HTTP 401 (step 7): its token differs from this console's.
 **Flow:**
 
-1. The system reports the apply as successful, with "Reporting schema not rebuilt:" and a line saying that Survey refused the service token and that `ELICIT_SERVICE_TOKEN` must have the same value on both, and logs it at WARN.
+1. The system reports the apply as successful, with "Reporting schema not rebuilt:" and a line saying that Survey refused the service token and that `SURVEY_SERVICE_TOKEN` must have the same value on both, and logs it at WARN.
 2. The operator gives both services the same value; the administrator re-applies the same file.
 
 ### A9: An address names a site service this console has not mapped
@@ -92,7 +92,7 @@
 **Trigger:** A report or post-survey action address of the applied survey names a site service that this console has not mapped, has mapped to an address it cannot call, or names in a form that is not understood (step 6).
 **Flow:**
 
-1. The system reports the apply as successful and adds, under a heading of its own, one line per such service naming it and the setting that maps it, `elicit.services.<name>.url` (`ELICIT_SERVICES_<NAME>_URL`), and saying that every module that calls the address maps it (BR-207). A malformed reference gets a line saying the address is not understood.
+1. The system reports the apply as successful and adds, under a heading of its own, one line per such service naming it and the setting that maps it, `survey.services.<name>.url` (`SURVEY_SERVICES_<NAME>_URL`), and saying that every module that calls the address maps it (BR-207). A malformed reference gets a line saying the address is not understood.
 2. The operator maps the service on this console and on Survey; nothing needs reapplying, because the mapping is read at every call.
 3. Use case continues at step 7.
 
@@ -132,11 +132,11 @@ The definition is committed before Survey is asked, and a reporting schema that 
 
 ### BR-159: Calls to Survey carry the service token
 
-Survey answers its `/api` paths only to a caller that presents the deployment's service token. Every request this console sends there -- the rebuild of this use case and the rename of UC-030 -- carries it as `Authorization: Bearer <token>`, read from `elicit.service.token` (environment `ELICIT_SERVICE_TOKEN`). The token is never placed in an address, and neither request follows a redirect. It appears in no log line, no result line, no trace and on no screen (NFR-024); the System pages say only whether it is set.
+Survey answers its `/api` paths only to a caller that presents the deployment's service token. Every request this console sends there -- the rebuild of this use case and the rename of UC-030 -- carries it as `Authorization: Bearer <token>`, read from `elicit.service.token` (environment `SURVEY_SERVICE_TOKEN`). The token is never placed in an address, and neither request follows a redirect. It appears in no log line, no result line, no trace and on no screen (NFR-024); the System pages say only whether it is set.
 
 ### BR-160: The service token goes only to addresses the configuration names
 
-A report address arrives in a survey definition, so the token is not sent to an address because a definition names it. A report address that names a site service (UC-005 BR-206) is resolved to the address this console's configuration maps that service to, so the request carries the token, as a request to `elicit.survey.url` does, without the service's origin being listed as trusted; an unmapped or wrongly mapped service is not called at all. For every other report address, before the report is requested (UC-005) the final address, after it has been resolved (UC-005 BR-023), is reduced to its origin: scheme and host in lower case, and the port, 80 or 443 when none is written. The token is attached only when that origin equals a trusted one. The trusted origins are the origin of `elicit.survey.url` and each entry of `elicit.service.trusted-origins` (environment `ELICIT_SERVICE_TRUSTED_ORIGINS`, comma-separated, empty by default). The comparison is equality on the parsed parts: no wildcard, no prefix or suffix match, no name lookup. An address with user information, without a host, or with a scheme other than `http` or `https` never receives the token. An address whose origin is not trusted is called as before, without an `Authorization` header. Each entry is checked when the console starts: one that is not `http` or `https`, has no host, or carries user information, a path, a query or a fragment stops the start with a message naming the variable and the entry's position.
+A report address arrives in a survey definition, so the token is not sent to an address because a definition names it. A report address that names a site service (UC-005 BR-206) is resolved to the address this console's configuration maps that service to, so the request carries the token, as a request to `elicit.survey.url` does, without the service's origin being listed as trusted; an unmapped or wrongly mapped service is not called at all. For every other report address, before the report is requested (UC-005) the final address, after it has been resolved (UC-005 BR-023), is reduced to its origin: scheme and host in lower case, and the port, 80 or 443 when none is written. The token is attached only when that origin equals a trusted one. The trusted origins are the origin of `elicit.survey.url` and each entry of `elicit.service.trusted-origins` (environment `SURVEY_SERVICE_TRUSTED_ORIGINS`, comma-separated, empty by default). The comparison is equality on the parsed parts: no wildcard, no prefix or suffix match, no name lookup. An address with user information, without a host, or with a scheme other than `http` or `https` never receives the token. An address whose origin is not trusted is called as before, without an `Authorization` header. Each entry is checked when the console starts: one that is not `http` or `https`, has no host, or carries user information, a path, a query or a fragment stops the start with a message naming the variable and the entry's position.
 
 ### BR-161: Without a service token the call is not made
 
@@ -144,7 +144,7 @@ When no token is configured the console sends no request that would have carried
 
 ### BR-162: The service token is checked at start
 
-A token that is set but shorter than 32 characters stops the start, with a message that names `ELICIT_SERVICE_TOKEN` and the length required and gives neither the value nor its length. A token that is not set, or blank, does not stop the start: the console logs one WARN naming the variable and reports not ready on `/q/health/ready` through a check named `service-token`, with the reason "ELICIT_SERVICE_TOKEN is not set". A token equal to the development value the compose stack supplies (`elicit-dev-service-token-not-for-a-real-site`) is logged at WARN at start and listed as outstanding setup work (UC-020 BR-163).
+A token that is set but shorter than 32 characters stops the start, with a message that names `SURVEY_SERVICE_TOKEN` and the length required and gives neither the value nor its length. A token that is not set, or blank, does not stop the start: the console logs one WARN naming the variable and reports not ready on `/q/health/ready` through a check named `service-token`, with the reason "SURVEY_SERVICE_TOKEN is not set". A token equal to the development value the compose stack supplies (`elicit-dev-service-token-not-for-a-real-site`) is logged at WARN at start and listed as outstanding setup work (UC-020 BR-163).
 
 ### BR-134: A post-survey action carries its method and whether it sends the External ID
 
@@ -156,7 +156,7 @@ The subject's External ID usually identifies a person in another system, so an a
 
 ### BR-207: An unmapped site service is reported at apply, never refused
 
-The same definition file applies unchanged at every site, and where a site service runs is the site's configuration (UC-005 BR-206, umbrella UC-020 BR-010). So an apply — this use case, UC-014 or UC-017 — succeeds when an address of the applied survey's reports or post-survey actions names a service this console has not mapped, has mapped wrongly, or names in a form that is not understood, and the result names each such service once, with `elicit.services.<name>.url` and `ELICIT_SERVICES_<NAME>_URL`, and says that every module that calls the address maps it: Admin and Survey for a report, Survey for a post-survey action. The console checks post-survey actions too, though it never calls one, because the apply is where an operator first learns what the survey calls; its own mapping is the one it can read, so a service mapped on Survey alone is still named. Nothing is written to the survey log for it. A re-apply carries only the name, so it never changes the address a site's calls go to, and mapping the service later needs no re-apply.
+The same definition file applies unchanged at every site, and where a site service runs is the site's configuration (UC-005 BR-206, umbrella UC-020 BR-010). So an apply — this use case, UC-014 or UC-017 — succeeds when an address of the applied survey's reports or post-survey actions names a service this console has not mapped, has mapped wrongly, or names in a form that is not understood, and the result names each such service once, with `survey.services.<name>.url` and `SURVEY_SERVICES_<NAME>_URL`, and says that every module that calls the address maps it: Admin and Survey for a report, Survey for a post-survey action. The console checks post-survey actions too, though it never calls one, because the apply is where an operator first learns what the survey calls; its own mapping is the one it can read, so a service mapped on Survey alone is still named. Nothing is written to the survey log for it. A re-apply carries only the name, so it never changes the address a site's calls go to, and mapping the service later needs no re-apply.
 
 ---
 

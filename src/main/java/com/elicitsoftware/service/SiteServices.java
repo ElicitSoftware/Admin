@@ -30,8 +30,8 @@ import java.util.regex.Pattern;
 /**
  * Resolves a definition address that names a site service (UC-005 BR-206; umbrella UC-020
  * BR-010): {@code {service:fhhs}/proband/report} is called at the address this console maps
- * {@code fhhs} to, {@code elicit.services.fhhs.url} (environment variable
- * {@code ELICIT_SERVICES_FHHS_URL}), followed by the rest of the address.
+ * {@code fhhs} to, {@code survey.services.fhhs.url} (environment variable
+ * {@code SURVEY_SERVICES_FHHS_URL}), followed by the rest of the address.
  * <p>
  * The mapping is read at every resolution, through MicroProfile Config by default, so a service
  * mapped after an apply is found without one. An address that does not begin with
@@ -61,7 +61,7 @@ public final class SiteServices {
 
     /**
      * Reads each mapping through {@code lookup}, which is given the setting's name
-     * ({@code elicit.services.<name>.url}) and answers its value, if any. For tests.
+     * ({@code survey.services.<name>.url}) and answers its value, if any. For tests.
      *
      * @param lookup the setting's value by name
      */
@@ -77,12 +77,12 @@ public final class SiteServices {
      */
     public record Reference(String name, String rest) {
 
-        /** @return {@code elicit.services.<name>.url} */
+        /** @return {@code survey.services.<name>.url} */
         public String setting() {
             return SiteServices.setting(name);
         }
 
-        /** @return {@code ELICIT_SERVICES_<NAME>_URL} */
+        /** @return {@code SURVEY_SERVICES_<NAME>_URL} */
         public String variable() {
             return SiteServices.variable(name);
         }
@@ -252,10 +252,10 @@ public final class SiteServices {
      * The setting that maps a site service.
      *
      * @param name the service's name
-     * @return {@code elicit.services.<name>.url}
+     * @return {@code survey.services.<name>.url}
      */
     public static String setting(String name) {
-        return "elicit.services." + name + ".url";
+        return "survey.services." + name + ".url";
     }
 
     /**
@@ -264,10 +264,10 @@ public final class SiteServices {
      * environment.
      *
      * @param name the service's name
-     * @return {@code ELICIT_SERVICES_<NAME>_URL}
+     * @return {@code SURVEY_SERVICES_<NAME>_URL}
      */
     public static String variable(String name) {
-        return "ELICIT_SERVICES_" + name.toUpperCase(Locale.ROOT).replace('-', '_') + "_URL";
+        return "SURVEY_SERVICES_" + name.toUpperCase(Locale.ROOT).replace('-', '_') + "_URL";
     }
 
     /** The mapped value, trimmed; empty when it is not set or blank. */

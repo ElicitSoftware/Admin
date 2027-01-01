@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SurveyDefinitionSiteServiceWarningTest {
 
     private static final String UNMAPPED = "Site service 'fhhs-unmapped' is not mapped on this console: set"
-            + " elicit.services.fhhs-unmapped.url (ELICIT_SERVICES_FHHS_UNMAPPED_URL) on every module that calls it,"
+            + " survey.services.fhhs-unmapped.url (SURVEY_SERVICES_FHHS_UNMAPPED_URL) on every module that calls it,"
             + " Admin and Survey for a report and Survey for a post-survey action";
 
     @Inject

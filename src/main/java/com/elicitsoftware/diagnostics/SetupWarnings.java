@@ -108,7 +108,7 @@ public class SetupWarnings {
         // UC-033 BR-198: with the shipped trust list, any machine in the private ranges can name a user.
         if (proxyHeader != null && proxyHeader.isTrustTooBroad()) {
             warnings.add(new Warning(Translations.get("systemOverviewView.warning.proxyHeaderBroadTrust",
-                    ProxyHeader.VARIABLE, "ELICIT_TRUSTED_PROXIES"), Remedy.NONE));
+                    ProxyHeader.VARIABLE, "SURVEY_TRUSTED_PROXIES"), Remedy.NONE));
         }
         // UC-020 BR-163: the token the compose stack supplies is public knowledge.
         if (serviceToken.isDevelopmentValue()) {

@@ -147,7 +147,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
     /** UC-018 A9, BR-207: unmapped site services are named under their own heading; the apply stands. */
     @Test
     void given_unmappedSiteServices_when_applied_then_theyAreListedUnderTheirHeadingAndTheTitleIsUnchanged() {
-        String line = "Site service 'fhhs' is not mapped on this console: set elicit.services.fhhs.url (ELICIT_SERVICES_FHHS_URL)";
+        String line = "Site service 'fhhs' is not mapped on this console: set survey.services.fhhs.url (SURVEY_SERVICES_FHHS_URL)";
         answer = new ApplyResult(Action.UPDATE, KEY, true, "Updated",
                 new SurveyDefinitionUpdateService.UpdateResult(true, List.of(), null, KEY, List.of(line)));
 
