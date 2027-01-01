@@ -49,7 +49,7 @@ class BrandUtilTest {
         assertEquals("ElicitSurvey", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Survey"));
     }
 
-    /** The packaged ElicitSurvey brand names ElicitSoftware, the company; the header names the product. */
+    /** Umbrella UC-014: the packaged ElicitSurvey brand names ElicitSoftware, the company; the header names the product. */
     @Test
     void packagedBrandTitleNamesTheProductNotTheOrganization() {
         BrandUtil.BrandInfo packaged = new BrandUtil.BrandInfo(BrandUtil.BrandInfo.PACKAGED_BRAND_KEY,
