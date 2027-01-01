@@ -231,7 +231,8 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         assertTrue(logoContainer.hasClassName("logo-container"));
         Image logo = assertInstanceOf(Image.class, logoContainer.getChildren().findFirst().orElseThrow());
         assertEquals("/icons/default-brand.png", logo.getSrc());
-        assertEquals(t("common.logoAlt", "Elicit"), logo.getAlt().orElseThrow());
+        assertEquals(t("common.logoAlt", "ElicitSurvey"), logo.getAlt().orElseThrow(),
+                "the default brand's logo is the product's, whatever its display name");
         assertTrue(logo.hasClassName("logo"));
 
         Anchor title = assertInstanceOf(Anchor.class, parts.get(2));
