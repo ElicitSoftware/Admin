@@ -1,12 +1,12 @@
-# Elicit Admin — Vision
+# ElicitSurvey Admin — Vision
 
 > **Draft.** This is the AIUP seed document. Edit freely — `/requirements`,
 > `/entity-model`, and the rest of the AIUP workflow read from here.
 
 ## Mission
 
-Elicit Admin is the administrative module of the
-[Elicit Software](https://github.com/ElicitSoftware/) platform. It lets staff
+ElicitSurvey Admin is the administrative module of the
+[ElicitSurvey](https://github.com/ElicitSoftware/ElicitSurvey) platform. It lets staff
 administer surveys end-to-end: upload subjects, generate invitations carrying each subject's access code,
 monitor respondent progress, send reminder emails, and view results. It is the
 operational counterpart to the respondent-facing Survey module and the
@@ -73,5 +73,5 @@ Authoring tool.
 ## Reference Deployment
 
 The [Family Health History Survey (FHHS)](https://github.com/ElicitSoftware/FHHS)
-is the canonical reference deployment of the Elicit platform and the best place
+is the canonical reference deployment of the ElicitSurvey platform and the best place
 to see the Admin module in action end-to-end.
