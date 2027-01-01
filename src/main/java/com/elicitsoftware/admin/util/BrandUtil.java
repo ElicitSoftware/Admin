@@ -114,6 +114,18 @@ public class BrandUtil {
     public static class BrandInfo {
         public static final String DEFAULT_BRAND_KEY = "default-brand";
 
+        /**
+         * The key of the ElicitSurvey brand the application packages (and the umbrella's
+         * {@code elicit-brand/} a site may mount as it is): the default brand under its own name.
+         */
+        public static final String PACKAGED_BRAND_KEY = "elicitsurvey-default-brand";
+
+        /**
+         * The product's name, which the default brand's header shows. The brand's organization,
+         * ElicitSoftware, is the company behind the product and is not the application's name.
+         */
+        public static final String PRODUCT_NAME = "ElicitSurvey";
+
         private final String brandKey;
         private final String displayName;
         private final String logoPath;
@@ -182,9 +194,11 @@ public class BrandUtil {
         /**
          * True for the embedded default brand.
          *
-         * @return whether the brand key is {@link #DEFAULT_BRAND_KEY}
+         * @return whether the brand key is {@link #DEFAULT_BRAND_KEY} or {@link #PACKAGED_BRAND_KEY}
          */
-        public boolean isDefaultBrand() { return DEFAULT_BRAND_KEY.equals(brandKey); }
+        public boolean isDefaultBrand() {
+            return DEFAULT_BRAND_KEY.equals(brandKey) || PACKAGED_BRAND_KEY.equals(brandKey);
+        }
 
         /**
          * The display name for a locale: the brand's variant for the exact language tag, then
@@ -594,7 +608,7 @@ public class BrandUtil {
         // Use the brand's display name if available, otherwise fall back to default
         String brandName = brandInfo.getDisplayName();
 
-        if ("default-brand".equals(brandInfo.getBrandKey())) {
+        if (brandInfo.isDefaultBrand()) {
             return "Survey".equals(appType) ? "ElicitSurvey" : "ElicitSurvey " + appType;
         }
 

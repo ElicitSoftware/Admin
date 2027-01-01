@@ -49,6 +49,15 @@ class BrandUtilTest {
         assertEquals("ElicitSurvey", util.getApplicationTitle(embeddedBrand("brand/images/logo.png"), "Survey"));
     }
 
+    /** Umbrella UC-014: the packaged ElicitSurvey brand names ElicitSoftware, the company; the header names the product. */
+    @Test
+    void packagedBrandTitleNamesTheProductNotTheOrganization() {
+        BrandUtil.BrandInfo packaged = new BrandUtil.BrandInfo(BrandUtil.BrandInfo.PACKAGED_BRAND_KEY,
+                "ElicitSoftware", "brand/images/logo.png", BrandUtil.BrandInfo.PACKAGED_BRAND_KEY);
+        assertTrue(packaged.isDefaultBrand());
+        assertEquals("ElicitSurvey Admin", new BrandUtil().getApplicationTitle(packaged, "Admin"));
+    }
+
     /** UC-001: an external brand renders as "&lt;displayName&gt; &lt;appType&gt;". */
     @Test
     void externalBrandTitleUsesDisplayName() {

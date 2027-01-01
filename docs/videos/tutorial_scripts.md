@@ -1,4 +1,4 @@
-# Elicit Admin video tutorials: narration scripts
+# ElicitSurvey Admin video tutorials: narration scripts
 
 Fifteen screencasts with voice-over, one playlist: a new console set up, a survey installed, people
 registered, invited and followed to their reports. Draft of 2026-12-26, written from the
@@ -42,7 +42,7 @@ Subjects with every subject listed. Recorded last.
 
 | On screen | Narration |
 |---|---|
-| Search Subjects. Pointer on the console's name. | This is the Elicit admin console. It's where a site registers the people it surveys, invites them, and follows their progress. |
+| Search Subjects. Pointer on the console's name. | This is the ElicitSurvey admin console. It's where a site registers the people it surveys, invites them, and follows their progress. |
 | Pointer down Search Subjects, Register Subjects, Participation. | The navigation on the left is the whole console. Search Subjects, Register Subjects and Participation are the day's work, open to every account. |
 | Click Admin. Pointer down its screens. | Admin holds the administrator's screens: departments, message templates, users, and the survey definitions. |
 | Click System. Pointer down its screens. | System holds read-only screens that report on the site itself. |
@@ -62,7 +62,7 @@ the identity provider's sign-in page.
 | Type `admin` and the password. Click Sign In. | The console never asks for a password itself. It hands you to your site's identity provider, and you sign in there. |
 | The notice No department assigned. | On a new installation, the first administrator meets this notice. The account has no department, so the console has nothing to show. |
 | Click Add a department. The empty Departments list. Click New Department. | A department is the group a subject belongs to. Choose Add a department, then New Department. |
-| Type `Riverside Clinic` and the code `RIV`. | Give it a name, and optionally a short code. The code is how another Elicit site recognizes this department. |
+| Type `Riverside Clinic` and the code `RIV`. | Give it a name, and optionally a short code. The code is how another ElicitSurvey site recognizes this department. |
 | Pointer on Default message ID, which reads 1. | Default message ID names the message template sent to this department's subjects. It starts at one. We haven't written a template yet, and the first one will get that ID. |
 | Type `surveys@riverside.example.org` in From email. | From email is the sender of every invitation. Use an address your mail relay is allowed to send for. |
 | Pointer on Surveys. Click Create department. | Surveys lists the surveys this department runs. None is installed yet. Choose Create department. |
@@ -222,7 +222,7 @@ Marcus Bell found.
 
 | On screen | Narration |
 |---|---|
-| Pointer on the row of Marcus Bell, Finished. | A respondent can be moved from one Elicit site to another: a clinic sending its finished respondents to a study's main site, say. Both sites must have the same survey installed. |
+| Pointer on the row of Marcus Bell, Finished. | A respondent can be moved from one ElicitSurvey site to another: a clinic sending its finished respondents to a study's main site, say. Both sites must have the same survey installed. |
 | Under Action, choose Export. Click Submit. | At the sending site, find the respondent, choose Export in their Action column, then Submit. |
 | Pointer on the respondent's access code. | The browser downloads a dot elicit file holding that one respondent: their answers, their subject record, their department's code, and their access code. |
 | Click Admin, then Import Respondent. Pointer on Upload. | At the receiving site, open Admin, Import Respondent, choose Upload, and select the file. |
@@ -242,7 +242,7 @@ Marcus Bell found.
 | Pointer on "Every download is a fresh revision". | Each download is a fresh revision. To roll one revision out to several sites, download once and distribute that file. |
 | Pointer on the schema's name. Click Rename. | Every survey has a reporting schema in the database, where its answers are laid out for analysts. To change its name, choose Rename. |
 | Type `report_census`. | Type the new name: lower-case letters, digits, and underscores. |
-| Pointer on the caution. | Nothing inside Elicit is affected. But queries and reporting tools outside Elicit that use the old name will need the new one. |
+| Pointer on the caution. | Nothing inside ElicitSurvey is affected. But queries and reporting tools outside ElicitSurvey that use the old name will need the new one. |
 | Click Rename. Pointer on the new name in the list. | Rename, and the list shows it. Next: the System screens. |
 
 ---
