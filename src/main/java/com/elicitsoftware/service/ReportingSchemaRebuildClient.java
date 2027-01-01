@@ -51,7 +51,7 @@ import java.util.UUID;
  * <p>
  * Configuration: {@code survey.url} (env {@code SURVEY_URL}, default
  * {@code http://survey:8080}, the compose service name) and
- * {@code elicit.survey.etl-build.enabled} (default {@code true}) to skip the call entirely.
+ * {@code survey.etl-build.enabled} (default {@code true}) to skip the call entirely.
  */
 @ApplicationScoped
 public class ReportingSchemaRebuildClient {
@@ -75,7 +75,7 @@ public class ReportingSchemaRebuildClient {
         REBUILT,
         /** Survey answered anything else or could not be reached, or no service token is set. */
         FAILED,
-        /** {@code elicit.survey.etl-build.enabled=false}: no call was made. */
+        /** {@code survey.etl-build.enabled=false}: no call was made. */
         SKIPPED
     }
 
@@ -106,7 +106,7 @@ public class ReportingSchemaRebuildClient {
     @ConfigProperty(name = "survey.url", defaultValue = "http://survey:8080")
     String surveyUrl;
 
-    @ConfigProperty(name = "elicit.survey.etl-build.enabled", defaultValue = "true")
+    @ConfigProperty(name = "survey.etl-build.enabled", defaultValue = "true")
     boolean enabled;
 
     /** The service token every request to Survey's {@code /api} paths carries (UC-018 BR-159). */
@@ -162,7 +162,7 @@ public class ReportingSchemaRebuildClient {
      */
     public Outcome rebuild(UUID surveyKey) {
         if (!enabled) {
-            Log.debug("Reporting schema rebuild skipped: elicit.survey.etl-build.enabled=false");
+            Log.debug("Reporting schema rebuild skipped: survey.etl-build.enabled=false");
             return new Outcome(Status.SKIPPED, "");
         }
         String endpoint = endpoint(surveyKey);

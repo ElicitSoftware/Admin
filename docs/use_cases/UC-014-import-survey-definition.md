@@ -110,7 +110,7 @@ A create-import is rejected if a survey with the file's stable key already exist
 
 ### BR-107 / BR-108 (UC-018): The reporting schema is rebuilt after a successful import; a failed rebuild does not undo it
 
-After the import has committed, the Survey application is asked once to rebuild its reporting schema; the outcome is reported and never fails the import. The rules are stated in UC-018, which shares this step, and the call is switched off with `elicit.survey.etl-build.enabled=false`.
+After the import has committed, the Survey application is asked once to rebuild its reporting schema; the outcome is reported and never fails the import. The rules are stated in UC-018, which shares this step, and the call is switched off with `survey.etl-build.enabled=false`.
 
 ### Post-survey action fields (Elicit#95)
 

@@ -69,7 +69,7 @@ public class EmailService {
      * a firewall silently dropping packets, a stalled TLS handshake) fails
      * loudly instead of blocking the calling thread forever.
      */
-    @ConfigProperty(name = "elicit.mailer.send-timeout-seconds", defaultValue = "30")
+    @ConfigProperty(name = "survey.mailer.send-timeout-seconds", defaultValue = "30")
     long mailSendTimeoutSeconds;
 
     /**

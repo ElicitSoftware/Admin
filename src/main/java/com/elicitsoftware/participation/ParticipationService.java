@@ -156,7 +156,7 @@ public class ParticipationService {
     Clock clock = Clock.systemUTC();
 
     /** BR-131: days without activity after which a respondent in progress is stalled. */
-    @ConfigProperty(name = "elicit.participation.stalled-days", defaultValue = "14")
+    @ConfigProperty(name = "survey.participation.stalled-days", defaultValue = "14")
     int stalledDays;
 
     /**

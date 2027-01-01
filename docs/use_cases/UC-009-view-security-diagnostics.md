@@ -49,7 +49,7 @@ The diagnostics view names the authorization mode the console runs in, `OIDC` or
 
 ### BR-142: Raw tokens are shown in development mode only
 
-The identity and access tokens are shown masked to their last four characters. The setting `elicit.debug.reveal-tokens` shows them in full only when the application runs in development mode; in a deployed image the tokens stay masked whatever the setting says, and the System overview lists the ignored setting among its outstanding items (UC-020).
+The identity and access tokens are shown masked to their last four characters. The setting `survey.debug.reveal-tokens` shows them in full only when the application runs in development mode; in a deployed image the tokens stay masked whatever the setting says, and the System overview lists the ignored setting among its outstanding items (UC-020).
 
 ---
 

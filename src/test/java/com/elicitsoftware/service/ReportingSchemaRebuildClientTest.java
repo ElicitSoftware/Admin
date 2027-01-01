@@ -96,12 +96,12 @@ class ReportingSchemaRebuildClientTest {
     /** UC-018 A5: a Survey with its ETL turned off answers 409; that is reported, not hidden. */
     @Test
     void surveyAnswers409_failedWithDisabledReason() {
-        survey.respond(409, "{\"status\":\"disabled\",\"message\":\"Reporting ETL is disabled (elicit.etl.enabled=false)\"}");
+        survey.respond(409, "{\"status\":\"disabled\",\"message\":\"Reporting ETL is disabled (survey.etl.enabled=false)\"}");
 
         ReportingSchemaRebuildClient.Outcome outcome = client.rebuild(KEY);
 
         assertEquals(ReportingSchemaRebuildClient.Status.FAILED, outcome.status());
-        assertEquals("Reporting schema not rebuilt: Reporting ETL is disabled (elicit.etl.enabled=false)",
+        assertEquals("Reporting schema not rebuilt: Reporting ETL is disabled (survey.etl.enabled=false)",
                 outcome.summaryLine());
     }
 
@@ -136,7 +136,7 @@ class ReportingSchemaRebuildClientTest {
         }
     }
 
-    /** UC-018 BR-107: elicit.survey.etl-build.enabled=false makes no call at all. */
+    /** UC-018 BR-107: survey.etl-build.enabled=false makes no call at all. */
     @Test
     void disabledMakesNoCall() {
         ReportingSchemaRebuildClient off = new ReportingSchemaRebuildClient();

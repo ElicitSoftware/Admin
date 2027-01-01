@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
  * {@code DebugView} previously rendered the raw OIDC ID token and access token (full JWTs)
  * for any {@code elicit_admin} or {@code elicit_user}, in every environment. It is now
  * restricted to {@code elicit_admin} only, and token values are masked to their last 4
- * characters unless {@code elicit.debug.reveal-tokens} is explicitly enabled (e.g. in
+ * characters unless {@code survey.debug.reveal-tokens} is explicitly enabled (e.g. in
  * {@code %dev}). These are plain unit tests of the masking helper and the security
  * annotation - no Vaadin/CDI boot required.</p>
  */

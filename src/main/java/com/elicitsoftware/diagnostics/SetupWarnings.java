@@ -123,7 +123,7 @@ public class SetupWarnings {
             warnings.add(new Warning(brandWarning, Remedy.BRANDING));
         }
         boolean revealTokens = ConfigProvider.getConfig()
-                .getOptionalValue("elicit.debug.reveal-tokens", Boolean.class).orElse(false);
+                .getOptionalValue("survey.debug.reveal-tokens", Boolean.class).orElse(false);
         if (revealTokensIgnored(revealTokens, LaunchMode.current())) {
             warnings.add(new Warning(Translations.get("systemOverviewView.warning.revealTokensIgnored"), Remedy.NONE));
         }

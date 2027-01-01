@@ -38,7 +38,7 @@ import org.eclipse.microprofile.jwt.JsonWebToken;
  * This view provides detailed information about the current user's authentication
  * status, roles, and tokens for debugging purposes. Restricted to {@code elicit_admin}
  * since it can reveal token material; raw tokens are masked unless
- * {@code elicit.debug.reveal-tokens} is enabled and the application runs in development mode.
+ * {@code survey.debug.reveal-tokens} is enabled and the application runs in development mode.
  * </p>
  *
  * @author Elicit Software
@@ -93,7 +93,7 @@ public class DebugView extends VerticalLayout implements HasDynamicTitle {
      * Whether raw token values were asked for. Defaults to {@code false}; honored only in
      * development mode (UC-009 BR-142), so a deployed image masks tokens whatever this says.
      */
-    @ConfigProperty(name = "elicit.debug.reveal-tokens", defaultValue = "false")
+    @ConfigProperty(name = "survey.debug.reveal-tokens", defaultValue = "false")
     boolean revealTokens;
 
     /**

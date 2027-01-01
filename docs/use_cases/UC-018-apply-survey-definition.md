@@ -57,7 +57,7 @@
 
 ### A5: Reporting schema rebuild fails
 
-**Trigger:** In step 7 the Survey application cannot be reached, does not answer within 60 seconds, answers that its reporting ETL is disabled (`elicit.etl.enabled=false`, HTTP 409), or reports that the build failed (HTTP 500 -- the known case being two surveys that share a step or section dimension name, which breaks Survey's site-wide `dim_step_un`/`dim_section_un` constraints).
+**Trigger:** In step 7 the Survey application cannot be reached, does not answer within 60 seconds, answers that its reporting ETL is disabled (`survey.etl.enabled=false`, HTTP 409), or reports that the build failed (HTTP 500 -- the known case being two surveys that share a step or section dimension name, which breaks Survey's site-wide `dim_step_un`/`dim_section_un` constraints).
 **Flow:**
 
 1. The system reports the apply as successful, with "Reporting schema not rebuilt:" and Survey's own reason as the last line of the result, and logs the reason at WARN.
@@ -65,7 +65,7 @@
 
 ### A6: Reporting schema rebuild is switched off
 
-**Trigger:** `elicit.survey.etl-build.enabled=false` (step 7).
+**Trigger:** `survey.etl-build.enabled=false` (step 7).
 **Flow:**
 
 1. The system asks Survey nothing and adds no reporting line to the result.
@@ -124,7 +124,7 @@ A file with no stable survey key cannot be matched against what is installed. Th
 
 ### BR-107: The reporting schema is rebuilt after every successful apply
 
-Survey builds each survey's reporting star schema from the survey definitions present when it starts and nothing else rebuilds it, so a survey applied afterwards has no schema until Survey restarts. After a successful install or update -- through this use case, or through UC-014 or UC-017 directly -- the system asks Survey to rebuild that one survey, by its key, once, after the apply's transaction has committed so Survey sees the new rows. Every survey has a reporting schema of its own (Survey UC-008 BR-006), so the request names the survey and leaves the others alone; the first build of a survey also assigns its schema name, which UC-030 shows and can change. The call goes to `survey.url` (default `http://survey:8080`) and can be switched off with `elicit.survey.etl-build.enabled=false` for a deployment that restarts Survey after every apply or runs it without reporting.
+Survey builds each survey's reporting star schema from the survey definitions present when it starts and nothing else rebuilds it, so a survey applied afterwards has no schema until Survey restarts. After a successful install or update -- through this use case, or through UC-014 or UC-017 directly -- the system asks Survey to rebuild that one survey, by its key, once, after the apply's transaction has committed so Survey sees the new rows. Every survey has a reporting schema of its own (Survey UC-008 BR-006), so the request names the survey and leaves the others alone; the first build of a survey also assigns its schema name, which UC-030 shows and can change. The call goes to `survey.url` (default `http://survey:8080`) and can be switched off with `survey.etl-build.enabled=false` for a deployment that restarts Survey after every apply or runs it without reporting.
 
 ### BR-108: A failed rebuild does not undo the apply
 
@@ -136,7 +136,7 @@ Survey answers its `/api` paths only to a caller that presents the deployment's 
 
 ### BR-160: The service token goes only to addresses the configuration names
 
-A report address arrives in a survey definition, so the token is not sent to an address because a definition names it. A report address that names a site service (UC-005 BR-206) is resolved to the address this console's configuration maps that service to, so the request carries the token, as a request to `survey.url` does, without the service's origin being listed as trusted; an unmapped or wrongly mapped service is not called at all. For every other report address, before the report is requested (UC-005) the final address, after it has been resolved (UC-005 BR-023), is reduced to its origin: scheme and host in lower case, and the port, 80 or 443 when none is written. The token is attached only when that origin equals a trusted one. The trusted origins are the origin of `survey.url` and each entry of `elicit.service.trusted-origins` (environment `SURVEY_SERVICE_TRUSTED_ORIGINS`, comma-separated, empty by default). The comparison is equality on the parsed parts: no wildcard, no prefix or suffix match, no name lookup. An address with user information, without a host, or with a scheme other than `http` or `https` never receives the token. An address whose origin is not trusted is called as before, without an `Authorization` header. Each entry is checked when the console starts: one that is not `http` or `https`, has no host, or carries user information, a path, a query or a fragment stops the start with a message naming the variable and the entry's position.
+A report address arrives in a survey definition, so the token is not sent to an address because a definition names it. A report address that names a site service (UC-005 BR-206) is resolved to the address this console's configuration maps that service to, so the request carries the token, as a request to `survey.url` does, without the service's origin being listed as trusted; an unmapped or wrongly mapped service is not called at all. For every other report address, before the report is requested (UC-005) the final address, after it has been resolved (UC-005 BR-023), is reduced to its origin: scheme and host in lower case, and the port, 80 or 443 when none is written. The token is attached only when that origin equals a trusted one. The trusted origins are the origin of `survey.url` and each entry of `survey.service.trusted-origins` (environment `SURVEY_SERVICE_TRUSTED_ORIGINS`, comma-separated, empty by default). The comparison is equality on the parsed parts: no wildcard, no prefix or suffix match, no name lookup. An address with user information, without a host, or with a scheme other than `http` or `https` never receives the token. An address whose origin is not trusted is called as before, without an `Authorization` header. Each entry is checked when the console starts: one that is not `http` or `https`, has no host, or carries user information, a path, a query or a fragment stops the start with a message naming the variable and the entry's position.
 
 ### BR-161: Without a service token the call is not made
 

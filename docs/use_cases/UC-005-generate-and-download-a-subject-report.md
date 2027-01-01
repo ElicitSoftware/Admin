@@ -83,7 +83,7 @@ The report request carries, besides the respondent's id, the BCP-47 tag of the l
 
 ### BR-023: A relative report address is resolved under Survey
 
-A report definition's URL is used as written when it is absolute. When it names a site service, it is resolved as BR-206 states. When it is a path, it is resolved under this site's Survey address (`survey.url`), keeping any path prefix Survey runs under, because a report built into Survey is authored without knowing the site, while a site-specific service such as the Family History Survey's keeps its absolute URL. The resolved address decides whether the request carries the service token: a path resolves under `survey.url`, whose origin is always trusted, and an absolute URL receives the token only when its origin is listed in `elicit.service.trusted-origins` (UC-018 BR-160).
+A report definition's URL is used as written when it is absolute. When it names a site service, it is resolved as BR-206 states. When it is a path, it is resolved under this site's Survey address (`survey.url`), keeping any path prefix Survey runs under, because a report built into Survey is authored without knowing the site, while a site-specific service such as the Family History Survey's keeps its absolute URL. The resolved address decides whether the request carries the service token: a path resolves under `survey.url`, whose origin is always trusted, and an absolute URL receives the token only when its origin is listed in `survey.service.trusted-origins` (UC-018 BR-160).
 
 ### BR-206: A report address may name a site service, mapped once at this site
 

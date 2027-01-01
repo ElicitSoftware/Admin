@@ -491,7 +491,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemOverviewView.warning.noDepartment` | No department exists. Create one on the Departments screen before registering subjects. | System overview · outstanding setup item | 120 |  |
 | `systemOverviewView.warning.noMessageTemplate` | No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen. | System overview · outstanding setup item | 140 |  |
 | `systemOverviewView.warning.legacySetting` | The setting {0} is configured but no longer read; use {1} instead. | System overview · outstanding setup item | 120 | params: {0} = old property name, {1} = new property name |
-| `systemOverviewView.warning.revealTokensIgnored` | The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked. | System overview · outstanding setup item; keep the property name as written | 140 |  |
+| `systemOverviewView.warning.revealTokensIgnored` | The setting survey.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked. | System overview · outstanding setup item; keep the property name as written | 140 |  |
 | `systemOverviewView.warning.devServiceToken` | The service token is the development value. Generate one for this site (openssl rand -hex 32) and set SURVEY_SERVICE_TOKEN to it on every ElicitSurvey service. | System overview · outstanding setup item; the command and the variable name stay | 220 |  |
 | `systemOverviewView.remedy.users` | Open Users | System overview · link after a setup item | 25 |  |
 | `systemOverviewView.remedy.applySurveyDefinition` | Apply a survey definition | System overview · link after a setup item | 30 |  |
@@ -725,7 +725,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `searchView.status.notStarted` | Not Started | Search page · Status column | 30 |  |
 | `searchView.status.inProgress` | In Progress | Search page · Status column | 30 |  |
 | `searchView.status.finished` | Finished | Search page · Status column | 30 |  |
-| `reportingRebuild.disabled` | Reporting ETL is disabled (elicit.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
+| `reportingRebuild.disabled` | Reporting ETL is disabled (survey.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
 | `serviceToken.notConfigured` | service token not configured (SURVEY_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
 | `serviceToken.refused` | the service refused the service token; SURVEY_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
 | `siteServices.unmapped` | Site service ''{0}'' is not mapped: set {1} ({2}) | Report error block, Connections result · why a report was not requested or an address not checked; the setting and variable names stay | 160 | params: {0} = service name, {1} = setting name, {2} = environment variable |
@@ -1244,7 +1244,7 @@ systemOverviewView.warning.noAccessCodeTemplate=No message template contains the
 systemOverviewView.warning.noDepartment=No department exists. Create one on the Departments screen before registering subjects.
 systemOverviewView.warning.noMessageTemplate=No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen.
 systemOverviewView.warning.legacySetting=The setting {0} is configured but no longer read; use {1} instead.
-systemOverviewView.warning.revealTokensIgnored=The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked.
+systemOverviewView.warning.revealTokensIgnored=The setting survey.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked.
 systemOverviewView.warning.devServiceToken=The service token is the development value. Generate one for this site (openssl rand -hex 32) and set SURVEY_SERVICE_TOKEN to it on every ElicitSurvey service.
 systemOverviewView.remedy.users=Open Users
 systemOverviewView.remedy.applySurveyDefinition=Apply a survey definition
@@ -1478,7 +1478,7 @@ system.build.unknown=unknown
 searchView.status.notStarted=Not Started
 searchView.status.inProgress=In Progress
 searchView.status.finished=Finished
-reportingRebuild.disabled=Reporting ETL is disabled (elicit.etl.enabled=false)
+reportingRebuild.disabled=Reporting ETL is disabled (survey.etl.enabled=false)
 serviceToken.notConfigured=service token not configured (SURVEY_SERVICE_TOKEN is not set)
 serviceToken.refused=the service refused the service token; SURVEY_SERVICE_TOKEN must have the same value on both services
 siteServices.unmapped=Site service ''{0}'' is not mapped: set {1} ({2})

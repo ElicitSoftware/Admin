@@ -107,7 +107,7 @@ public class ParticipationView extends VerticalLayout implements HasDynamicTitle
     SecurityIdentity identity;
 
     /** BR-122: the smallest count shown as itself. */
-    @ConfigProperty(name = "elicit.participation.small-cell", defaultValue = "5")
+    @ConfigProperty(name = "survey.participation.small-cell", defaultValue = "5")
     int smallCell;
 
     User user;

@@ -42,7 +42,7 @@ public class ProxyHeaderTestProfile implements QuarkusTestProfile {
             return Map.of(
                     "survey.auth.header", HEADER,
                     "survey.authorization.mode", "DATABASE",
-                    "elicit.auth.logout-url", LOGOUT_URL);
+                    "survey.auth.logout-url", LOGOUT_URL);
         }
     }
 

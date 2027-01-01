@@ -131,11 +131,11 @@ public class ServiceToken {
      * A token that is blank after trimming counts as not configured.
      *
      * @param configured     {@code survey.service.token}, if set
-     * @param trustedOrigins {@code elicit.service.trusted-origins}, if set
+     * @param trustedOrigins {@code survey.service.trusted-origins}, if set
      * @param surveyUrl      {@code survey.url}, whose origin is always trusted
      */
     public ServiceToken(@ConfigProperty(name = "survey.service.token") Optional<String> configured,
-                        @ConfigProperty(name = "elicit.service.trusted-origins") Optional<String> trustedOrigins,
+                        @ConfigProperty(name = "survey.service.trusted-origins") Optional<String> trustedOrigins,
                         @ConfigProperty(name = "survey.url", defaultValue = "http://survey:8080") String surveyUrl) {
         this.token = configured.map(String::trim).filter(v -> !v.isEmpty()).orElse(null);
         this.trustedOriginsSetting = trustedOrigins.orElse("");
@@ -237,7 +237,7 @@ public class ServiceToken {
 
     /**
      * The trusted origins: the origin of {@code survey.url} and each entry of
-     * {@code elicit.service.trusted-origins}.
+     * {@code survey.service.trusted-origins}.
      */
     Set<Origin> trustedOrigins() {
         Set<Origin> origins = trusted;

@@ -46,7 +46,7 @@ public class ProxyHeader {
     @ConfigProperty(name = "survey.auth.header")
     Optional<String> configured;
 
-    @ConfigProperty(name = "elicit.auth.logout-url")
+    @ConfigProperty(name = "survey.auth.logout-url")
     Optional<String> logoutUrl;
 
     @Inject

@@ -174,7 +174,7 @@ The file is the whole list of the survey's report services, report marks and pos
 
 ### BR-107 / BR-108 (UC-018): The reporting schema is rebuilt after a successful update; a failed rebuild does not undo it
 
-After the update has committed, the Survey application is asked once to rebuild its reporting schema; the outcome is reported and never fails the update. The rules are stated in UC-018, which shares this step, and the call is switched off with `elicit.survey.etl-build.enabled=false`.
+After the update has committed, the Survey application is asked once to rebuild its reporting schema; the outcome is reported and never fails the update. The rules are stated in UC-018, which shares this step, and the call is switched off with `survey.etl-build.enabled=false`.
 
 ### Post-survey action fields (Elicit#95)
 
