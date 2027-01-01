@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- The user is signed in to the console with the `elicit_user` or `elicit_admin` role (UC-001) and belongs to at least one department (UC-028).
+- The user is signed in to the console with the `survey_user` or `survey_admin` role (UC-001) and belongs to at least one department (UC-028).
 - At least one survey is installed (UC-014 or UC-018; UC-019 otherwise).
 
 ## Main Success Scenario
@@ -83,7 +83,7 @@ The states are those of the `survey.status` view the Search grid shows: **Not st
 
 ### BR-122: Small counts are suppressed
 
-The threshold *k* is the setting `elicit.participation.small-cell` (default 5; 1 or less turns suppression off). Every count that is greater than zero and less than *k* is shown as "< k" — in the participation table, the department and week tables, every card and both exports. A zero is shown, because it singles out nobody. A rate or share whose numerator or denominator is suppressed is withheld, and so is a number or date summary (minimum, quartiles, maximum, earliest, latest) computed from fewer than *k* answers. Suppression is per cell: a cell is not also hidden because a total and the other cells would let it be worked out, so a narrow department or week can still be inferred from its neighbours and the total; complementary suppression is left to a later version.
+The threshold *k* is the setting `survey.participation.small-cell` (default 5; 1 or less turns suppression off). Every count that is greater than zero and less than *k* is shown as "< k" — in the participation table, the department and week tables, every card and both exports. A zero is shown, because it singles out nobody. A rate or share whose numerator or denominator is suppressed is withheld, and so is a number or date summary (minimum, quartiles, maximum, earliest, latest) computed from fewer than *k* answers. Suppression is per cell: a cell is not also hidden because a total and the other cells would let it be worked out, so a narrow department or week can still be inferred from its neighbours and the total; complementary suppression is left to a later version.
 
 ### BR-123: What a mark covers
 
@@ -128,7 +128,7 @@ A respondent **in progress** (BR-121) stopped at the step holding the answer row
 
 ### BR-131: Stalled respondents
 
-A respondent in progress is **stalled** when their last activity — `respondents.last_activity_dt` (Survey UC-012 BR-004), else `first_access_dt` — is older than `elicit.participation.stalled-days` days (default 14) at the moment the page is computed. Stalled respondents are counted overall, per department and per drop-off step, and suppressed like every count (BR-122). They are counted, never named: reminding them is done from Search (UC-002, UC-004).
+A respondent in progress is **stalled** when their last activity — `respondents.last_activity_dt` (Survey UC-012 BR-004), else `first_access_dt` — is older than `survey.participation.stalled-days` days (default 14) at the moment the page is computed. Stalled respondents are counted overall, per department and per drop-off step, and suppressed like every count (BR-122). They are counted, never named: reminding them is done from Search (UC-002, UC-004).
 
 ### BR-132: Time per step and for the whole survey
 

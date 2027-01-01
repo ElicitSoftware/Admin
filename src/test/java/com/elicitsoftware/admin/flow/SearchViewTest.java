@@ -60,7 +60,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
     private SearchView view;
 
     @BeforeEach
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void setUp() {
         // SearchView reads the current user from the Vaadin session (populated at login by
         // UiSessionLogin). Seed a transient user with one department so the view initializes.
@@ -87,7 +87,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
 
     /** UC-002: the subject grid is rendered with the full set of columns. */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void gridRendersWithColumns() {
         // 9 data columns + Edit + Action component columns.
         assertTrue(grid().getColumns().size() >= 9,
@@ -99,7 +99,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
      * constants, so the grid sort keys stay in lock-step with the query sort mapping.
      */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void sortableColumnsUseEntityPropertyConstants() {
         Set<String> allowed = Set.of(
                 Status.PROP_ACCESS_CODE, Status.PROP_DEPARTMENT_NAME, Status.PROP_FIRST_NAME,
@@ -122,7 +122,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
 
     /** UC-002 (#12): the access code column specifically maps to the PROP_ACCESS_CODE constant. */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void accessCodeColumnMapsToAccessCodeProperty() {
         long accessCodeMappings = grid().getColumns().stream()
                 .filter(Grid.Column::isSortable)
@@ -133,9 +133,9 @@ class SearchViewTest extends QuarkusBrowserlessTest {
         assertEquals(1, accessCodeMappings, "exactly one column should sort by the access code property");
     }
 
-    /** UC-011 (Export Respondent Data): elicit_admin is offered "Export" alongside the other actions. */
+    /** UC-011 (Export Respondent Data): survey_admin is offered "Export" alongside the other actions. */
     @Test
-    @TestSecurity(user = "search.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "search.admin", roles = {"survey_admin"})
     void exportActionOfferedToAdminOnly() {
         Status finished = new Status();
         finished.setStatus("Finished");
@@ -145,7 +145,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
 
     /** UC-011: a non-admin never sees the Export action, regardless of survey status. */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void exportActionHiddenFromNonAdmin() {
         Status finished = new Status();
         finished.setStatus("Finished");
@@ -156,7 +156,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
 
     /** UC-002: "Print Reports" is only offered once the survey is Finished. */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void printReportsOnlyOfferedWhenFinished() {
         Status inProgress = new Status();
         inProgress.setStatus("In Progress");
@@ -166,7 +166,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
 
     /** UC-011: the export URL is keyed by the respondent id that RespondentExportResource expects. */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void exportUrlUsesRespondentId() {
         Status status = new Status();
         status.setRespondentId(42L);
@@ -181,7 +181,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
      * administrator to look up read exactly like the sentence around it.
      */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void noUserNoticeEmphasizesThePrincipal() {
         // No "user" in the session is what the view treats as "no Elicit account for this login".
         VaadinSession.getCurrent().setAttribute("user", null);
@@ -199,7 +199,7 @@ class SearchViewTest extends QuarkusBrowserlessTest {
      * that also has one -- so the height must stay undefined too.
      */
     @Test
-    @TestSecurity(user = "search.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "search.tester", roles = {"survey_user"})
     void gridShowsAllRowsOfThePageWithoutAnInnerScrollbar() {
         Grid<Status> grid = grid();
         assertTrue(grid.isAllRowsVisible(),

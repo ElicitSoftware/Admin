@@ -70,7 +70,7 @@ import java.util.Set;
  * @author Elicit Software
  */
 @Route(value = "edit-user/:id?", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class EditUserView extends VerticalLayout implements BeforeEnterObserver {
 
     /** Service that owns the transactional persistence of users. */
@@ -161,7 +161,7 @@ public class EditUserView extends VerticalLayout implements BeforeEnterObserver 
         List<Department> allDepartments = Department.findAll().list();
         departmentsBox.setItems(allDepartments);
 
-        // UC-016 BR-054: the roles a user can hold. elicit_importer is an import client's (UC-032).
+        // UC-016 BR-054: the roles a user can hold. survey_importer is an import client's (UC-032).
         roleBox.setItems(new ArrayList<>(ElicitRoles.USER_ROLES));
         roleBox.setClearButtonVisible(true);
         roleBox.setWidthFull();

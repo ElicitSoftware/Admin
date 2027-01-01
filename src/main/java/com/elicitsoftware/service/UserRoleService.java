@@ -22,7 +22,7 @@ import java.util.Optional;
 /**
  * Application-scoped service owning persistence for direct {@code survey.user_roles}
  * grants managed through the admin UI (available only when
- * {@code elicit.authorization.mode=DATABASE}).
+ * {@code survey.authorization.mode=DATABASE}).
  *
  * <p>A user holds at most one raw grant at a time -- {@link #setRole} deletes any existing
  * grant before inserting the selected one, rather than accumulating multiple rows, since the
@@ -56,7 +56,7 @@ public class UserRoleService {
      */
     @Transactional
     public void setRole(long userId, String roleName) {
-        // UC-016 BR-054: elicit_importer is recognized, but it is an import client's, not a user's.
+        // UC-016 BR-054: survey_importer is recognized, but it is an import client's, not a user's.
         if (!ElicitRoles.USER_ROLES.contains(roleName)) {
             throw new IllegalArgumentException("Not a role a user can hold: " + roleName);
         }

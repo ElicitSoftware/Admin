@@ -75,7 +75,7 @@ import java.util.stream.Collectors;
  * two downloads cannot disagree.
  */
 @Route(value = "participation", layout = MainLayout.class)
-@RolesAllowed({"elicit_user", "elicit_admin"})
+@RolesAllowed({"survey_user", "survey_admin"})
 public class ParticipationView extends VerticalLayout implements HasDynamicTitle {
 
     /** Element ids, for tests and page objects. */
@@ -107,7 +107,7 @@ public class ParticipationView extends VerticalLayout implements HasDynamicTitle
     SecurityIdentity identity;
 
     /** BR-122: the smallest count shown as itself. */
-    @ConfigProperty(name = "elicit.participation.small-cell", defaultValue = "5")
+    @ConfigProperty(name = "survey.participation.small-cell", defaultValue = "5")
     int smallCell;
 
     User user;

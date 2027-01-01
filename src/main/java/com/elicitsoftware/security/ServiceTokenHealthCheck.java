@@ -20,7 +20,7 @@ import org.eclipse.microprofile.health.Readiness;
 
 /**
  * The console is not ready without a service token (UC-018 BR-162): the readiness probe carries
- * a check named {@code service-token}, down with the reason while {@code ELICIT_SERVICE_TOKEN}
+ * a check named {@code service-token}, down with the reason while {@code SURVEY_SERVICE_TOKEN}
  * is unset. It reports presence only (NFR-011).
  */
 @Readiness

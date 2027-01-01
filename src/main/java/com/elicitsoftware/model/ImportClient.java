@@ -33,7 +33,7 @@ import java.util.Set;
  *
  * <p>An import client is not a {@link User}. It has no first or last name, holds no row in
  * {@code survey.user_roles}, and its record gives no access to the console (BR-168); the role
- * {@code elicit_importer} comes from the identity provider.</p>
+ * {@code survey_importer} comes from the identity provider.</p>
  */
 @Entity
 @Table(name = "import_clients", schema = "survey")

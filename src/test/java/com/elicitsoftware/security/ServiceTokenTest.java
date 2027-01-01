@@ -178,7 +178,7 @@ class ServiceTokenTest {
         for (String entry : malformed) {
             ServiceToken token = token(TOKEN, "http://ok:1, " + entry, "http://survey:8080");
             IllegalStateException failure = assertThrows(IllegalStateException.class, token::validate, entry);
-            assertTrue(failure.getMessage().startsWith("ELICIT_SERVICE_TRUSTED_ORIGINS: entry 2 is not an origin"),
+            assertTrue(failure.getMessage().startsWith("SURVEY_SERVICE_TRUSTED_ORIGINS: entry 2 is not an origin"),
                     failure.getMessage());
             assertFalse(failure.getMessage().contains("secretpw"), "the entry is not repeated");
             assertFalse(failure.getMessage().contains(TOKEN));
@@ -210,7 +210,7 @@ class ServiceTokenTest {
         assertEquals(31, shortToken.length());
         IllegalStateException failure = assertThrows(IllegalStateException.class,
                 () -> token(shortToken, null, "http://survey:8080").validate());
-        assertEquals("ELICIT_SERVICE_TOKEN is too short: a service token must be at least 32 characters."
+        assertEquals("SURVEY_SERVICE_TOKEN is too short: a service token must be at least 32 characters."
                 + " Generate one with: openssl rand -hex 32", failure.getMessage());
         assertFalse(failure.getMessage().contains(shortToken));
         assertFalse(failure.getMessage().contains("31"));
@@ -229,7 +229,7 @@ class ServiceTokenTest {
     void given_noToken_when_started_then_itStartsWithOneWarningNamingTheVariable() {
         List<String> log = captureLog(() -> assertDoesNotThrow(() -> token(" ", null, "http://survey:8080").validate()));
         assertEquals(1, log.size(), log.toString());
-        assertTrue(log.get(0).startsWith("ELICIT_SERVICE_TOKEN is not set."), log.get(0));
+        assertTrue(log.get(0).startsWith("SURVEY_SERVICE_TOKEN is not set."), log.get(0));
     }
 
     @Test
@@ -238,7 +238,7 @@ class ServiceTokenTest {
         assertTrue(token.isDevelopmentValue());
         List<String> log = captureLog(() -> assertDoesNotThrow(token::validate));
         assertEquals(1, log.size(), log.toString());
-        assertTrue(log.get(0).startsWith("ELICIT_SERVICE_TOKEN is the well-known development value."), log.get(0));
+        assertTrue(log.get(0).startsWith("SURVEY_SERVICE_TOKEN is the well-known development value."), log.get(0));
         assertFalse(log.get(0).contains(ServiceToken.DEVELOPMENT_VALUE));
         assertFalse(configured().isDevelopmentValue());
         assertFalse(token(null, null, "http://survey:8080").isDevelopmentValue());

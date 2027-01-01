@@ -34,7 +34,7 @@ import java.util.Set;
  * 
  * <p><strong>Authorization Model:</strong></p>
  * <ul>
- *   <li><strong>OIDC Roles:</strong> "elicit_admin", "elicit_user", and "elicit_importer" roles are
+ *   <li><strong>OIDC Roles:</strong> "survey_admin", "survey_user", and "survey_importer" roles are
  *       sourced from the OIDC provider first; if the OIDC identity carries none of these roles,
  *       roles are looked up from the {@code survey.user_roles} table as a fallback (see
  *       {@link com.elicitsoftware.security.RoleSecurityIdentityAugmentor})</li>

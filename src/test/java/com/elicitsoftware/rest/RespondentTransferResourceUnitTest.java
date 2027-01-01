@@ -180,7 +180,7 @@ class RespondentTransferResourceUnitTest {
         assertEquals(12, asked[0], "id wins over respondent_id");
         assertEquals(200, response.getStatus());
         assertArrayEquals("# ELICIT_EXPORT_V2\né\n".getBytes(StandardCharsets.UTF_8), (byte[]) response.getEntity());
-        assertEquals("attachment; filename=\"respondent_12_export.elicit\"", response.getHeaderString("Content-Disposition"));
+        assertEquals("attachment; filename=\"respondent_12_export.esurvey\"", response.getHeaderString("Content-Disposition"));
         assertEquals("application/octet-stream", response.getMediaType().toString());
 
         resource.exportRespondent(null, 99);

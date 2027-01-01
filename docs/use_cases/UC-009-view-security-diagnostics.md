@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The user is authenticated and holds the `elicit_user` or `elicit_admin` role (UC-001).
+- The user is authenticated and holds the `survey_user` or `survey_admin` role (UC-001).
 
 ## Main Success Scenario
 
@@ -45,11 +45,11 @@ The diagnostics view reports whether the effective roles were supplied by the OI
 
 ### BR-193: The authorization mode is visible
 
-The diagnostics view names the authorization mode the console runs in, `OIDC` or `DATABASE` (`elicit.authorization.mode`). The role source alone cannot tell the two apart: a user whose roles the identity provider sent reads `oidc` in both modes, because a provider role takes precedence over the database fallback (UC-001).
+The diagnostics view names the authorization mode the console runs in, `OIDC` or `DATABASE` (`survey.authorization.mode`). The role source alone cannot tell the two apart: a user whose roles the identity provider sent reads `oidc` in both modes, because a provider role takes precedence over the database fallback (UC-001).
 
 ### BR-142: Raw tokens are shown in development mode only
 
-The identity and access tokens are shown masked to their last four characters. The setting `elicit.debug.reveal-tokens` shows them in full only when the application runs in development mode; in a deployed image the tokens stay masked whatever the setting says, and the System overview lists the ignored setting among its outstanding items (UC-020).
+The identity and access tokens are shown masked to their last four characters. The setting `survey.debug.reveal-tokens` shows them in full only when the application runs in development mode; in a deployed image the tokens stay masked whatever the setting says, and the System overview lists the ignored setting among its outstanding items (UC-020).
 
 ---
 

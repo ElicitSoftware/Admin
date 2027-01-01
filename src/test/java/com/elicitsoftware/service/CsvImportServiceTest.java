@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>{@code importSubjects} delegates each row to the real, CDI-intercepted
  * {@link AccessCodeService#registerSubject}, which carries no role of its own: the API's
- * {@code elicit_importer} check is made at the endpoint (UC-010 BR-034), and the Register page's
+ * {@code survey_importer} check is made at the endpoint (UC-010 BR-034), and the Register page's
  * upload reaches the same method under a user's role (UC-003 A6). The department rule is asked
  * for each row either way, so every test runs as an import client assigned to its department.</p>
  */
@@ -77,7 +77,7 @@ class CsvImportServiceTest {
     /** UC-010: two well-formed rows are both imported and become queryable respondent statuses. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "importer", roles = {"elicit_importer"})
+    @TestSecurity(user = "importer", roles = {"survey_importer"})
     void importSubjectsSucceedsForWellFormedCsv() throws Exception {
         Department dept = persistDepartment("WELLFORMED");
         String csv = String.join("\n",
@@ -94,7 +94,7 @@ class CsvImportServiceTest {
     /** UC-010: comment lines and blank lines are skipped rather than counted as row errors. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "importer", roles = {"elicit_importer"})
+    @TestSecurity(user = "importer", roles = {"survey_importer"})
     void importSubjectsSkipsCommentsAndBlankLines() throws Exception {
         Department dept = persistDepartment("COMMENTS");
         String csv = String.join("\n",
@@ -120,7 +120,7 @@ class CsvImportServiceTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "importer", roles = {"elicit_importer"})
+    @TestSecurity(user = "importer", roles = {"survey_importer"})
     void importSubjectsThrowsForLineErrorsButPersistsValidRows() {
         Department dept = persistDepartment("PARTIAL");
         String csv = String.join("\n",
@@ -146,7 +146,7 @@ class CsvImportServiceTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "importer", roles = {"elicit_importer"})
+    @TestSecurity(user = "importer", roles = {"survey_importer"})
     void importSubjectsHandlesQuotedFieldsWithEmbeddedCommas() throws Exception {
         Department dept = persistDepartment("QUOTED");
         String csv = "1," + dept.id + ",CSV-XID-7,Frank,Foster,\"Middle, Q\",1980-12-25,frank@example.org,555-010-0106";

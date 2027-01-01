@@ -110,7 +110,7 @@ class SurveyDefinitionApplyReportingRebuildTest {
     void successfulInstallRebuildsAndReportsIt() {
         UUID arrivingKey = UUID.randomUUID();
         SurveyDefinitionApplyService.ApplyResult result =
-                applyService.apply(bytes(fileForNewSurvey("RebuildNew", arrivingKey)), "new.elicit");
+                applyService.apply(bytes(fileForNewSurvey("RebuildNew", arrivingKey)), "new.esurvey");
 
         assertTrue(result.success(), result.message());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.IMPORT, result.action());
@@ -127,7 +127,7 @@ class SurveyDefinitionApplyReportingRebuildTest {
         Survey existing = newSurveyWithStep("RebuildExisting");
         String file = exportService.exportSurvey(existing.id).replace("Step A", "Step A revised");
 
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "upd.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "upd.esurvey");
 
         assertTrue(result.success(), result.message());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.UPDATE, result.action());
@@ -143,7 +143,7 @@ class SurveyDefinitionApplyReportingRebuildTest {
         survey.respond(500, "{\"status\":\"failed\",\"message\":\"ERROR: duplicate key value violates unique constraint \\\"dim_step_un\\\"\"}");
         String file = fileForNewSurvey("RebuildFails");
 
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "new.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "new.esurvey");
 
         assertTrue(result.success(), "the apply must succeed whatever the rebuild says: " + result.message());
         assertEquals("Reporting schema not rebuilt: ERROR: duplicate key value violates unique constraint \"dim_step_un\"",
@@ -158,7 +158,7 @@ class SurveyDefinitionApplyReportingRebuildTest {
         survey.stop();
         try {
             SurveyDefinitionApplyService.ApplyResult result =
-                    applyService.apply(bytes(fileForNewSurvey("RebuildUnreachable")), "new.elicit");
+                    applyService.apply(bytes(fileForNewSurvey("RebuildUnreachable")), "new.esurvey");
 
             assertTrue(result.success(), result.message());
             assertTrue(result.reporting().startsWith("Reporting schema not rebuilt: "), result.reporting());
@@ -176,7 +176,7 @@ class SurveyDefinitionApplyReportingRebuildTest {
     @TestTransaction
     void rejectedFileAsksNothing() {
         SurveyDefinitionApplyService.ApplyResult result =
-                applyService.apply(bytes("not an elicit file"), "junk.elicit");
+                applyService.apply(bytes("not an elicit file"), "junk.esurvey");
 
         assertFalse(result.success());
         assertNull(result.reporting());

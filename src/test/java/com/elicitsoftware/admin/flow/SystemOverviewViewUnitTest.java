@@ -68,7 +68,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         view.buildInfo = new BuildInfo() {
             @Override
             public String applicationName() {
-                return "elicit-admin";
+                return "survey-admin";
             }
 
             @Override
@@ -135,7 +135,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         view.requiredConfig = new RequiredConfigCheck() {
             @Override
             public List<RequiredSetting> requiredSettings() {
-                return List.of(new RequiredSetting("quarkus.datasource.password", "ELICIT_DB_PASSWORD", "db", true),
+                return List.of(new RequiredSetting("quarkus.datasource.password", "SURVEY_DB_PASSWORD", "db", true),
                         new RequiredSetting("quarkus.mailer.from", "quarkus.mailer.from", "mail", false));
             }
         };
@@ -181,7 +181,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(List.of(t("systemOverviewView.row.application"), t("systemOverviewView.row.version"),
                 t("systemOverviewView.row.built"), t("systemOverviewView.row.profile"),
                 t("systemOverviewView.row.started"), t("systemOverviewView.row.uptime")), column(build, 0));
-        assertEquals(List.of("elicit-admin", "3.1.0", "2026-10-01T10:00:00Z", "prod, kc", "2026-10-20T08:00:00Z",
+        assertEquals(List.of("survey-admin", "3.1.0", "2026-10-01T10:00:00Z", "prod, kc", "2026-10-20T08:00:00Z",
                 t("systemOverviewView.uptime.minutes", "5", "7")), column(build, 1));
     }
 
@@ -241,7 +241,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(List.of(t("systemOverviewView.grid.setting"), t("systemOverviewView.grid.suppliedBy"),
                 t("systemOverviewView.grid.purpose"), t("system.grid.state")), headers(config));
         assertEquals(List.of("quarkus.datasource.password", "quarkus.mailer.from"), column(config, 0));
-        assertEquals(List.of("ELICIT_DB_PASSWORD", "quarkus.mailer.from"), column(config, 1));
+        assertEquals(List.of("SURVEY_DB_PASSWORD", "quarkus.mailer.from"), column(config, 1));
         assertEquals(List.of("db", "mail"), column(config, 2));
         assertEquals(List.of(t("system.badge.present") + "|success", t("system.badge.absent") + "|error"),
                 componentColumn(config, 3).stream().map(PlainSmallViewTestSupport::badge).toList());

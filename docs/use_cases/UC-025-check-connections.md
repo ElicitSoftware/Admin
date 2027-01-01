@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator is authenticated and holds the `elicit_admin` role (UC-001).
+- The administrator is authenticated and holds the `survey_admin` role (UC-001).
 
 ## Main Success Scenario
 
@@ -85,11 +85,11 @@ Every probe gives up after five seconds (NFR-012). Checking all targets never ta
 
 ### BR-098: Targets come from where the runtime reads them
 
-Report and post-survey addresses are read from the same stored rows the runtime uses (`survey.reports`, `survey.post_survey_actions`), and the provider, Survey application (`elicit.survey.url`), relay and collector addresses from the same configuration, so the screen checks what will actually be called. The Survey application is probed at its root, since its rebuild endpoint only accepts POST. A report address stored as a path is probed where the runtime calls it: resolved under the Survey address (UC-005 BR-023).
+Report and post-survey addresses are read from the same stored rows the runtime uses (`survey.reports`, `survey.post_survey_actions`), and the provider, Survey application (`survey.url`), relay and collector addresses from the same configuration, so the screen checks what will actually be called. The Survey application is probed at its root, since its rebuild endpoint only accepts POST. A report address stored as a path is probed where the runtime calls it: resolved under the Survey address (UC-005 BR-023).
 
 ### BR-208: A site-service address is shown where it resolves
 
-A report or post-survey action address that names a site service (UC-005 BR-206) is shown and probed at the address this console's `elicit.services.<name>.url` maps it to, the rest of the stored address appended. A post-survey action is called by Survey, so the screen shows where this console's mapping sends it, which is right only when Survey maps the service the same way. A name this console has not mapped, a mapping it cannot use, or a malformed reference is not probed: the result names the setting, or says the address is malformed.
+A report or post-survey action address that names a site service (UC-005 BR-206) is shown and probed at the address this console's `survey.services.<name>.url` maps it to, the rest of the stored address appended. A post-survey action is called by Survey, so the screen shows where this console's mapping sends it, which is right only when Survey maps the service the same way. A name this console has not mapped, a mapping it cannot use, or a malformed reference is not probed: the result names the setting, or says the address is malformed.
 
 ---
 

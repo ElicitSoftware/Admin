@@ -56,14 +56,14 @@ class SurveyDefinitionUpdateResourceTest {
     /**
      * Creates a brand-new survey through a real, committed Import HTTP call (not a rolled-back
      * {@code @TestTransaction}), then reads its assigned id back directly. Must be called from
-     * inside a {@code @TestSecurity(roles = {"elicit_admin"})} test method — it's a plain method
+     * inside a {@code @TestSecurity(roles = {"survey_admin"})} test method — it's a plain method
      * call on the same thread, so the ambient test security context carries over to the POST
      * this helper makes.
      */
     private long createTargetSurveyViaImport(String uniqueName) {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1||" + uniqueName + "|1|Title|||||\n";
         given()
-                .multiPart("file", "survey.elicit", bytes(content), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes(content), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(200);
@@ -87,12 +87,12 @@ class SurveyDefinitionUpdateResourceTest {
                         .getSingleResult());
     }
 
-    /** UC-001/UC-008: an elicit_admin reaches the resource (a 400 on this malformed request, not 401/403). */
+    /** UC-001/UC-008: an survey_admin reaches the resource (a 400 on this malformed request, not 401/403). */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void adminRoleIsAuthorized() {
         given()
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .multiPart("surveyId", "1")
                 .when().post(UPDATE_PATH)
                 .then()
@@ -101,10 +101,10 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** UC-001/UC-008: an authenticated non-admin is forbidden (403). */
     @Test
-    @TestSecurity(user = "bob", roles = {"elicit_user"})
+    @TestSecurity(user = "bob", roles = {"survey_user"})
     void nonAdminRoleIsForbidden() {
         given()
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .multiPart("surveyId", "1")
                 .when().post(UPDATE_PATH)
                 .then()
@@ -116,7 +116,7 @@ class SurveyDefinitionUpdateResourceTest {
     void anonymousIsRejected() {
         given()
                 .redirects().follow(false)
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .multiPart("surveyId", "1")
                 .when().post(UPDATE_PATH)
                 .then()
@@ -125,7 +125,7 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** A1: a request with no "file" part is rejected before the service is even called. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void missingFilePartReturnsBadRequest() {
         given()
                 .multiPart("surveyId", "1")
@@ -137,10 +137,10 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** A1: a request with no "surveyId" part is rejected before the service is even called. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void missingSurveyIdReturnsBadRequest() {
         given()
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .when().post(UPDATE_PATH)
                 .then()
                 .statusCode(400)
@@ -149,12 +149,12 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** No survey exists with the given target id. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void unknownTargetSurveyReturnsNotFound() {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1|" + java.util.UUID.randomUUID() + "|Name|1|Title|||||\n";
 
         given()
-                .multiPart("file", "survey.elicit", bytes(content), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes(content), "application/octet-stream")
                 .multiPart("surveyId", "987654321")
                 .when().post(UPDATE_PATH)
                 .then()
@@ -164,12 +164,12 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** A2: a file that never validates its header returns a structured failure, not a 500. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void malformedFileReturnsBadRequestWithoutServerError() {
         long targetId = createTargetSurveyViaImport("UpdRest-BadHeader-" + System.nanoTime());
 
         given()
-                .multiPart("file", "survey.elicit", bytes("surveys: 1|Name|1|Title|||\n"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("surveys: 1|Name|1|Title|||\n"), "application/octet-stream")
                 .multiPart("surveyId", String.valueOf(targetId))
                 .when().post(UPDATE_PATH)
                 .then()
@@ -182,7 +182,7 @@ class SurveyDefinitionUpdateResourceTest {
      * end-to-end through the real multipart POST.
      */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void wellFormedUpdateSucceeds() {
         long targetId = createTargetSurveyViaImport("UpdRest-Ok-" + System.nanoTime());
         String key = surveyKeyOf(targetId);
@@ -190,7 +190,7 @@ class SurveyDefinitionUpdateResourceTest {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1|" + key + "|Renamed|1|New Title|||||\n";
 
         given()
-                .multiPart("file", "survey.elicit", bytes(content), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes(content), "application/octet-stream")
                 .multiPart("surveyId", String.valueOf(targetId))
                 .when().post(UPDATE_PATH)
                 .then()
@@ -201,13 +201,13 @@ class SurveyDefinitionUpdateResourceTest {
 
     /** BR-063: a mismatched survey_key is rejected without applying any changes. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void mismatchedSurveyKeyReturnsBadRequest() {
         long targetId = createTargetSurveyViaImport("UpdRest-Mismatch-" + System.nanoTime());
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1|" + java.util.UUID.randomUUID() + "|Other|1|Title|||||\n";
 
         given()
-                .multiPart("file", "survey.elicit", bytes(content), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes(content), "application/octet-stream")
                 .multiPart("surveyId", String.valueOf(targetId))
                 .when().post(UPDATE_PATH)
                 .then()

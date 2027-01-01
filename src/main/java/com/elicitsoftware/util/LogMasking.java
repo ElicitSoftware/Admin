@@ -16,7 +16,7 @@ package com.elicitsoftware.util;
  * <p>
  * Respondent survey access codes and participant email addresses are PII/credential-adjacent
  * values. The application's default {@code com.elicitsoftware} log category is INFO in
- * production, but one {@code ELICIT_LOG_LEVEL=DEBUG} override away from writing these
+ * production, but one {@code SURVEY_LOG_LEVEL=DEBUG} override away from writing these
  * values into logs verbatim. Masking (rather than relying solely on log level) keeps
  * troubleshooting useful - enough of the value survives to correlate a log line with a
  * specific record - without persisting the full value into log aggregation.

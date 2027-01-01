@@ -44,7 +44,7 @@ import java.util.stream.Collectors;
  * This view provides functionality to create new departments or edit existing ones.
  *
  * <p>The view is accessible at the "/edit-department" route with an optional ID parameter.
- * It requires "elicit_admin" role for access. The ID parameter determines whether this is
+ * It requires "survey_admin" role for access. The ID parameter determines whether this is
  * an edit operation (existing department) or a create operation (new department).</p>
  *
  * <p>Route patterns:</p>
@@ -56,7 +56,7 @@ import java.util.stream.Collectors;
  * @author Elicit Software
  */
 @Route(value = "edit-department/:id?", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class EditDepartmentView extends VerticalLayout implements BeforeEnterObserver {
 
     /** Service that owns the transactional persistence of departments. */

@@ -53,14 +53,14 @@ import java.util.List;
  *   <li><strong>Responsive design:</strong> Auto-width columns and full-width layout</li>
  * </ul>
  * 
- * <p>The view is accessible at the "/users" route and requires "elicit_admin" role for access.
+ * <p>The view is accessible at the "/users" route and requires "survey_admin" role for access.
  * It includes informational text explaining the relationship between OIDC authentication
  * and department assignments managed through this interface.</p>
  *
- * <p><strong>Important Note:</strong> By default ({@code elicit.authorization.mode=OIDC}),
+ * <p><strong>Important Note:</strong> By default ({@code survey.authorization.mode=OIDC}),
  * this view manages department assignments only -- role management (Admin/User/Importer)
  * must be configured in the OpenID Connect (OIDC) authentication system separately. When
- * {@code elicit.authorization.mode=DATABASE}, roles are instead assigned directly through
+ * {@code survey.authorization.mode=DATABASE}, roles are instead assigned directly through
  * the Edit User screen (see {@link EditUserView}, UC-016).</p>
  *
  * @author Elicit Software
@@ -68,7 +68,7 @@ import java.util.List;
  * @see EditUserView
  */
 @Route(value = "users", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class UsersView extends VerticalLayout {
 
     /** Grid component for displaying user information in a tabular format. */

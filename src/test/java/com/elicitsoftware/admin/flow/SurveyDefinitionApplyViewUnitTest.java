@@ -95,7 +95,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(t("surveyDefinitionApplyView.revisionNote"), ((Paragraph) parts.get(2)).getText());
         Upload upload = (Upload) parts.get(3);
         assertEquals("survey-apply-upload", upload.getId().orElseThrow());
-        assertEquals(List.of(".elicit"), upload.getAcceptedFileExtensions());
+        assertEquals(List.of(".esurvey"), upload.getAcceptedFileExtensions());
         assertEquals(1, upload.getMaxFiles());
         assertEquals(SurveyDefinitionApplyService.MAX_FILE_BYTES, upload.getMaxFileSize());
         Button button = (Button) upload.getUploadButton();
@@ -114,9 +114,9 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
                 new SurveyDefinitionImportService.ImportResult(true, 41, List.of(), counts), "Reporting schema rebuilt.");
         Upload upload = (Upload) view.getComponentAt(3);
 
-        test(upload).upload("family.elicit", "application/octet-stream", "surveys: x".getBytes(StandardCharsets.UTF_8));
+        test(upload).upload("family.esurvey", "application/octet-stream", "surveys: x".getBytes(StandardCharsets.UTF_8));
 
-        assertEquals(List.of("family.elicit:surveys: x"), applied);
+        assertEquals(List.of("family.esurvey:surveys: x"), applied);
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.newSurveyInstalled"), dialog.getHeaderTitle());
         assertEquals(List.of("Imported as a new survey", t("surveyDefinitionApplyView.surveyKey", KEY),
@@ -133,7 +133,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         answer = new ApplyResult(Action.IMPORT, KEY, true, "Imported",
                 new SurveyDefinitionImportService.ImportResult(true, 0, List.of("bad row 3", "bad row 9"), Map.of()));
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(List.of(t("surveyDefinitionApplyView.recordsInstalled", 0), t("surveyDefinitionApplyView.errors")),
@@ -147,11 +147,11 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
     /** UC-018 A9, BR-207: unmapped site services are named under their own heading; the apply stands. */
     @Test
     void given_unmappedSiteServices_when_applied_then_theyAreListedUnderTheirHeadingAndTheTitleIsUnchanged() {
-        String line = "Site service 'fhhs' is not mapped on this console: set elicit.services.fhhs.url (ELICIT_SERVICES_FHHS_URL)";
+        String line = "Site service 'fhhs' is not mapped on this console: set survey.services.fhhs.url (SURVEY_SERVICES_FHHS_URL)";
         answer = new ApplyResult(Action.UPDATE, KEY, true, "Updated",
                 new SurveyDefinitionUpdateService.UpdateResult(true, List.of(), null, KEY, List.of(line)));
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.surveyUpdated"), dialog.getHeaderTitle());
@@ -168,7 +168,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
                 new SurveyDefinitionUpdateService.UpdateResult(true, List.of(), counts),
                 "Reporting schema not rebuilt: Survey unreachable");
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.surveyUpdated"), dialog.getHeaderTitle());
@@ -183,7 +183,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         answer = new ApplyResult(Action.UPDATE, KEY, false, "Update failed",
                 new SurveyDefinitionUpdateService.UpdateResult(false, List.of("older revision"), null));
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.applyFailed"), dialog.getHeaderTitle());
@@ -197,7 +197,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         answer = new ApplyResult(Action.UPDATE, KEY, true, "Updated",
                 new SurveyDefinitionUpdateService.UpdateResult(true, List.of(), Map.of()));
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         assertEquals(List.of(t("surveyDefinitionApplyView.countsHeader")), headingsIn(openDialog()));
     }
@@ -207,7 +207,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         answer = new ApplyResult(Action.UPDATE, null, true, "Updated",
                 new SurveyDefinitionUpdateService.UpdateResult(true, null, null));
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(List.of(), headingsIn(dialog));
@@ -220,7 +220,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         // summary used to throw on it, so the dialog showed a NullPointerException instead.
         answer = new ApplyResult(Action.REJECTED, null, false, "The file has no survey key.", null);
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.applyFailed"), dialog.getHeaderTitle());
@@ -233,7 +233,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
         // UC-018 BR-075 (#131): a refusal that read the survey key names it under the reason.
         answer = new ApplyResult(Action.REJECTED, KEY, false, "The file is empty.", null);
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.applyFailed"), dialog.getHeaderTitle());
@@ -244,7 +244,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
     void given_serviceThrows_when_applied_then_failureDialogCarriesTheMessage() {
         answer = new IllegalStateException("disk full");
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         ResultDialog dialog = openDialog();
         assertEquals(t("surveyDefinitionApplyView.applyFailed"), dialog.getHeaderTitle());
@@ -255,7 +255,7 @@ class SurveyDefinitionApplyViewUnitTest extends PlainSmallViewTestSupport {
     void given_serviceThrowsWithoutMessage_when_applied_then_theExceptionItselfIsShown() {
         answer = new IllegalStateException();
 
-        view.handleUpload(new byte[0], "f.elicit");
+        view.handleUpload(new byte[0], "f.esurvey");
 
         assertEquals(List.of("java.lang.IllegalStateException"), messagesIn(openDialog()));
     }

@@ -41,7 +41,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 /**
- * Admin-only view for downloading an installed survey definition as a portable {@code .elicit}
+ * Admin-only view for downloading an installed survey definition as a portable {@code .esurvey}
  * file — UC-013 through the console rather than the integration endpoint.
  * <p>
  * The view lists every survey installed in this deployment with its stable key and the revision
@@ -56,7 +56,7 @@ import java.util.List;
  * in a new tab, so it needs nothing beyond the console session the administrator already has.
  */
 @Route(value = "survey-export", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class SurveyDefinitionExportView extends VerticalLayout {
 
     /** Element id of the grid listing the installed surveys, for tests and page objects. */
@@ -81,7 +81,7 @@ public class SurveyDefinitionExportView extends VerticalLayout {
     static final String RENAME_CLASS = "survey-export-rename";
 
     /** The extension of a portable survey definition file, shared with the Author tool. */
-    static final String FILE_EXTENSION = ".elicit";
+    static final String FILE_EXTENSION = ".esurvey";
 
     private static final String CONTENT_TYPE = "application/octet-stream";
     private static final String REVISION_HEADER = "# survey_revision: "; // i18n:ignore (file format header)

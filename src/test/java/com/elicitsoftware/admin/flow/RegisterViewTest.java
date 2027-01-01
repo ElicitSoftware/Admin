@@ -81,7 +81,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
     private RegisterView view;
 
     @BeforeEach
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void setUp() {
         User user = new User();
         user.setId(1);
@@ -101,7 +101,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
 
     /** UC-003 (#8): the CSV column documentation renders as a real UnorderedList. */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void csvColumnDocsRenderAsComponentList() {
         List<UnorderedList> lists = find(UnorderedList.class, view).all();
         assertTrue(lists.stream().anyMatch(ul -> find(ListItem.class, ul).all().size() == EXPECTED_COLUMNS.size()),
@@ -114,7 +114,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * NOT present as literal text — proving the content is a component tree, not injected HTML.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void csvColumnItemsUseTextNotMarkup() {
         UnorderedList columnList = find(UnorderedList.class, view).all().stream()
                 .filter(ul -> find(ListItem.class, ul).all().size() == EXPECTED_COLUMNS.size())
@@ -167,7 +167,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * collapsed into the next and the administrator read a Java debug dump.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     @TestTransaction
     void csvImportSummaryIsOneLinePerSubject() {
         Department dept = persistDepartment("SUCCESS");
@@ -194,7 +194,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * carries an embedded newline, and the {@code AddResponse} debug dump is gone.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     @TestTransaction
     void csvImportSummaryCarriesNoPreformattedText() {
         Department dept = persistDepartment("NOBLOB");
@@ -226,7 +226,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * than the aggregated message run together on one line.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     @TestTransaction
     void csvImportErrorsAreOneItemPerRejectedLine() {
         Department dept = persistDepartment("ERRORS");
@@ -250,7 +250,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
 
     /** UC-003 (#85): the bold CSV column name is styled by a real class, not an inert Lumo one. */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void csvColumnNamesUseTheInlineNameClass() {
         assertEquals(EXPECTED_COLUMNS.size(),
                 find(Span.class, view).withClassName("inline-name").all().size(),
@@ -279,7 +279,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * what a client reads in the code is what the Register page shows.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void addRequestDeclaresItsFieldsInTheCsvColumnOrder() {
         List<String> declared = Arrays.stream(AddRequest.class.getDeclaredFields())
                 .filter(f -> !f.isSynthetic() && !Modifier.isStatic(f.getModifiers()))
@@ -293,7 +293,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * nine fields, in the same order, as the CSV header shown beside them.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void jsonExamplesListTheFieldsInTheCsvHeaderOrder() {
         List<String> pres = preTexts();
         String csvHeader = pres.stream().filter(t -> t.startsWith("surveyId,") && !t.contains("\n"))
@@ -321,7 +321,7 @@ class RegisterViewTest extends QuarkusBrowserlessTest {
      * fields in the order of a CSV row; the order of the form's components is the tab order.
      */
     @Test
-    @TestSecurity(user = "register.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "register.tester", roles = {"survey_user"})
     void registrationFormShowsDepartmentThenSurveyThenTheCsvOrder() {
         FormLayout form = find(FormLayout.class, view).single();
 

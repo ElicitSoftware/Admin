@@ -76,7 +76,7 @@ class SurveyDefinitionUpdateResourceUnitTest {
     private static MultipartBody body(InputStream file, String surveyId) {
         MultipartBody body = new MultipartBody();
         body.file = file;
-        body.fileName = "f.elicit";
+        body.fileName = "f.esurvey";
         body.surveyId = surveyId;
         return body;
     }
@@ -125,7 +125,7 @@ class SurveyDefinitionUpdateResourceUnitTest {
         assertNull(entity(response).getReporting(), "a skipped rebuild says nothing");
         assertEquals(List.of(key), rebuilt);
         assertSame(in, updated.get(0));
-        assertEquals("f.elicit", updated.get(1));
+        assertEquals("f.esurvey", updated.get(1));
         assertEquals(42, updated.get(2));
     }
 

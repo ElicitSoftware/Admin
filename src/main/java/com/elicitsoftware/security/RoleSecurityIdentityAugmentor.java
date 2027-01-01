@@ -32,7 +32,7 @@ import java.util.Set;
  * <p>The OIDC provider remains the primary source of authorization. This
  * augmentor only consults the database when {@link AuthorizationModeConfig}
  * is in {@code DATABASE} mode <em>and</em> the identity has none of
- * {@code elicit_admin}, {@code elicit_user}, or {@code elicit_importer} --
+ * {@code survey_admin}, {@code survey_user}, or {@code survey_importer} --
  * every other provider-supplied role (e.g. {@code offline_access} from the
  * Keycloak example realm's default composite role) is ignored for this check. In the default
  * {@code OIDC} mode, an identity with no OIDC-supplied Elicit role is granted

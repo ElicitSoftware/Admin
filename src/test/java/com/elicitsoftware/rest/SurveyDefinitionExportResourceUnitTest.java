@@ -58,7 +58,7 @@ class SurveyDefinitionExportResourceUnitTest {
         Response response = resource.exportSurvey(3);
         assertEquals(200, response.getStatus());
         assertArrayEquals("# export of 3 é".getBytes(StandardCharsets.UTF_8), (byte[]) response.getEntity());
-        assertEquals("attachment; filename=\"survey_3_definition.elicit\"", response.getHeaderString("Content-Disposition"));
+        assertEquals("attachment; filename=\"survey_3_definition.esurvey\"", response.getHeaderString("Content-Disposition"));
         assertEquals(MediaType.APPLICATION_OCTET_STREAM_TYPE, response.getMediaType());
     }
 

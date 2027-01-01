@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The user is authenticated and holds the `elicit_user` or `elicit_admin` role (UC-001).
+- The user is authenticated and holds the `survey_user` or `survey_admin` role (UC-001).
 - The user is affiliated with at least one department.
 - At least one survey and the target department's message templates exist.
 
@@ -79,7 +79,7 @@
 3. If the user cancels, nothing is imported.
 4. If the user confirms, the system imports the rows it reported as accepted through the single-subject flow and shows a per-subject result summary (registered, already existing, or excluded), one line per row, with the refused rows listed by line number.
 5. See UC-010 for the underlying registration and validation rules.
-6. The upload is a console function: it runs under the user's own role and the departments of their console user record, and is not a use of the registration API or of the `elicit_importer` role (UC-010 BR-034).
+6. The upload is a console function: it runs under the user's own role and the departments of their console user record, and is not a use of the registration API or of the `survey_importer` role (UC-010 BR-034).
 
 ### A7: Subject is not in the user's departments
 

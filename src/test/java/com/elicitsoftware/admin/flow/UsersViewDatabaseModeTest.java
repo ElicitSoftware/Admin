@@ -49,7 +49,7 @@ class UsersViewDatabaseModeTest extends QuarkusBrowserlessTest {
         String text = find(Paragraph.class, view).single().getText();
         assertTrue(text.contains("Edit User"), "DATABASE mode should point to the Edit User screen: " + text);
         assertTrue(text.contains("takes precedence"), "a role from the identity provider wins: " + text);
-        for (String role : List.of("elicit_admin", "elicit_user", "elicit_importer")) {
+        for (String role : List.of("survey_admin", "survey_user", "survey_importer")) {
             assertTrue(text.contains(role), "the text should name " + role + ": " + text);
         }
         assertFalse(text.contains("must be configured"), "DATABASE mode must not send roles to OIDC: " + text);

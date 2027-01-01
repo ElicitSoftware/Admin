@@ -37,7 +37,7 @@ class DefaultAccountInstructionTest {
     @Test
     void given_oneSeededAccount_when_theInstructionIsBuilt_then_itSpeaksOfIt() {
         assertEquals("The database migrations seeded the default account 'admin'. Rename it before this deployment goes"
-                + " live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename"
+                + " live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename"
                 + " the matching account in the identity provider to the same value.",
                 DefaultAccountCheck.instruction(List.of("admin")));
     }
@@ -46,7 +46,7 @@ class DefaultAccountInstructionTest {
     void given_bothSeededAccounts_when_theInstructionIsBuilt_then_itSpeaksOfThem() {
         assertEquals("The database migrations seeded the default accounts 'admin' and 'user'. Rename them before this"
                 + " deployment goes live: open Admin > Users and change the username, and when"
-                + " elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.",
+                + " survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.",
                 DefaultAccountCheck.instruction(List.of("admin", "user")));
     }
 }

@@ -49,7 +49,7 @@ public class SurveyDefinitionExportResource {
      * @return export file as a downloadable attachment
      */
     @GET
-    @RolesAllowed("elicit_admin")
+    @RolesAllowed("survey_admin")
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
     public Response exportSurvey(@QueryParam("id") Integer id) {
         if (id == null) {
@@ -62,7 +62,7 @@ public class SurveyDefinitionExportResource {
         try {
             String exportData = surveyDefinitionExportService.exportSurvey(id);
             return Response.ok(exportData.getBytes(java.nio.charset.StandardCharsets.UTF_8))
-                    .header("Content-Disposition", "attachment; filename=\"survey_" + id + "_definition.elicit\"")
+                    .header("Content-Disposition", "attachment; filename=\"survey_" + id + "_definition.esurvey\"")
                     .type(MediaType.APPLICATION_OCTET_STREAM)
                     .build();
         } catch (IllegalArgumentException e) {

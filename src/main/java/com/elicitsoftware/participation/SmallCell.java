@@ -22,7 +22,7 @@ import java.util.Locale;
  * less turns suppression off. Every rendering of a count on the page, in the CSV and in the PDF
  * goes through one instance of this class, so the three cannot disagree.
  *
- * @param threshold the smallest count shown as itself, {@code elicit.participation.small-cell}
+ * @param threshold the smallest count shown as itself, {@code survey.participation.small-cell}
  * @param locale    the locale numbers and percentages are formatted in
  */
 public record SmallCell(int threshold, Locale locale) {

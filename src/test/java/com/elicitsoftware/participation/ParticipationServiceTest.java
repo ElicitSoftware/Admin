@@ -441,7 +441,7 @@ class ParticipationServiceTest {
     }
 
     /**
-     * UC-031: the console connects as surveyadmin_user, so every table the page reads must be
+     * UC-031: the console connects as survey_db_admin, so every table the page reads must be
      * granted to it (V0.0.21, V0.0.22). The tests connect as that role too
      * ({@code PostgresTestResource}); this one says so, and a missing grant fails with
      * "permission denied".
@@ -450,7 +450,7 @@ class ParticipationServiceTest {
     @TestTransaction
     void consoleRoleCanReadEverythingThePageReads() {
         seed();
-        assertEquals("surveyadmin_user", em.createNativeQuery("SELECT current_user").getSingleResult());
+        assertEquals("survey_db_admin", em.createNativeQuery("SELECT current_user").getSingleResult());
         Participation p = compute(List.of(deptA.id, deptB.id), null, null);
         assertEquals(10, p.overall().registered());
         assertEquals(3, p.cards().size());

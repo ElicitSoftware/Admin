@@ -120,7 +120,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         var result = updateService.updateFromFile(
                 toStream(header(survey) + translationRecord(translationKey, questionKey, "Redacción original", HASH_A, "")),
-                "create.elicit", survey.id);
+                "create.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(1, 0, 0, 0),
@@ -140,7 +140,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         var result = updateService.updateFromFile(
                 toStream(header(survey) + translationRecord(translationKey, questionKey, "Redacción original", HASH_A, "")),
-                "same.elicit", survey.id);
+                "same.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0),
@@ -160,7 +160,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         var result = updateService.updateFromFile(
                 toStream(header(survey) + translationRecord(translationKey, questionKey, "Redacción corregida", HASH_A, "")),
-                "fix.elicit", survey.id);
+                "fix.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 1, 0, 0),
@@ -188,7 +188,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         var result = updateService.updateFromFile(
                 toStream(header(survey) + translationRecord(translationKey, questionKey, "Redacción original", HASH_B, "")),
-                "stale.elicit", survey.id);
+                "stale.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 1, 0, 0),
@@ -209,7 +209,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         String content = header(survey)
                 + "questions: 1|" + questionKey + "|1|Reworded question|Q||false|||||||||0||||\n";
-        var result = updateService.updateFromFile(toStream(content), "reword.elicit", survey.id);
+        var result = updateService.updateFromFile(toStream(content), "reword.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 1, 0, 0),
@@ -232,7 +232,7 @@ class SurveyDefinitionTranslationUpdateTest {
         // The question is marked retired; the file says nothing at all about its translation.
         String content = header(survey)
                 + "questions: 1|" + questionKey + "|1|Original wording|Q||false|||||||||0||2026-01-01 00:00:00+00||\n";
-        var result = updateService.updateFromFile(toStream(content), "retire.elicit", survey.id);
+        var result = updateService.updateFromFile(toStream(content), "retire.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(0, queryLong(
@@ -254,7 +254,7 @@ class SurveyDefinitionTranslationUpdateTest {
         var result = updateService.updateFromFile(
                 toStream(header(survey) + translationRecord(translationKey, questionKey, "Redacción original", HASH_A,
                         "2026-01-01 00:00:00+00")),
-                "drop.elicit", survey.id);
+                "drop.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 0, 1),
@@ -272,7 +272,7 @@ class SurveyDefinitionTranslationUpdateTest {
 
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: " + survey.id + "|" + survey.surveyKey + "|"
                 + survey.name + "|1|" + survey.title + "||||||en|es-419,ar\n";
-        var result = updateService.updateFromFile(toStream(content), "langs.elicit", survey.id);
+        var result = updateService.updateFromFile(toStream(content), "langs.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals("es-419,ar", queryOne("SELECT content_languages FROM survey.surveys WHERE id = ?1", survey.id));
@@ -295,7 +295,7 @@ class SurveyDefinitionTranslationUpdateTest {
         // A malformed record aborts the whole update by exception (A5), as it does for the
         // structural tables; nothing of the file is applied.
         RuntimeException thrown = assertThrows(RuntimeException.class,
-                () -> updateService.updateFromFile(toStream(content), "badfield.elicit", survey.id));
+                () -> updateService.updateFromFile(toStream(content), "badfield.esurvey", survey.id));
         assertTrue(thrown.getMessage().contains("default_value"), thrown.getMessage());
         assertEquals(0, queryLong("SELECT COUNT(*) FROM survey.translations WHERE translation_key = ?1", translationKey));
     }

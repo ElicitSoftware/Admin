@@ -95,7 +95,7 @@ ElicitSurvey Admin 4: Install a survey
 ```
 How to install a survey at a site with Apply Survey Definition in ElicitSurvey Admin.
 
-A survey is built in Author and arrives as a .elicit file. You upload the file, read the result, and add the new survey to a department so that its subjects can be registered. Applying a newer file the same way updates the survey later.
+A survey is built in Author and arrives as a .esurvey file. You upload the file, read the result, and add the new survey to a department so that its subjects can be registered. Applying a newer file the same way updates the survey later.
 
 Video 4 of 15 for administrators of ElicitSurvey, the survey platform from ElicitSoftware.
 
@@ -279,7 +279,7 @@ ElicitSurvey Admin 12: Move a respondent between sites
 ```
 How to move a respondent from one ElicitSurvey site to another with Export and Import Respondent in Admin.
 
-The sending site exports the respondent as a .elicit file with their answers, subject record and access code. The receiving site imports it. The video names the three things that must be true there: the same survey installed, a department with the same code, and an access code not already in use.
+The sending site exports the respondent as a .esurvey file with their answers, subject record and access code. The receiving site imports it. The video names the three things that must be true there: the same survey installed, a department with the same code, and an access code not already in use.
 
 Video 12 of 15 for administrators of ElicitSurvey, the survey platform from ElicitSoftware.
 

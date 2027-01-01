@@ -94,7 +94,7 @@ class SurveyDefinitionApplyServiceTest {
                 .replace(source.surveyKey.toString(), freshKey.toString())
                 .replace("ApplyNew", "ApplyNewArrived");
 
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "new.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "new.esurvey");
 
         assertTrue(result.success(), () -> "apply failed: " + result.message());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.IMPORT, result.action());
@@ -115,7 +115,7 @@ class SurveyDefinitionApplyServiceTest {
 
         String file = exportService.exportSurvey(survey.id).replace("Step A", "Step A revised");
 
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "upd.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "upd.esurvey");
 
         assertTrue(result.success(), () -> "apply failed: " + result.message());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.UPDATE, result.action());
@@ -142,7 +142,7 @@ class SurveyDefinitionApplyServiceTest {
         String file = exportService.exportSurvey(survey.id)
                 .replaceAll("(?m)^surveys: ([^|]*)\\|[^|]*\\|", "surveys: $1||");
 
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "nokey.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(bytes(file), "nokey.esurvey");
 
         assertFalse(result.success());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.REJECTED, result.action());
@@ -156,7 +156,7 @@ class SurveyDefinitionApplyServiceTest {
     void fileWithoutSurveysRecordIsRejected() {
         SurveyDefinitionApplyService.ApplyResult result = applyService.apply(
                 bytes("# ELICIT_SURVEY_EXPORT_V1\n# survey_id: 1\n\nsteps: 1|" + UUID.randomUUID() + "|1|S|D||\n"),
-                "bogus.elicit");
+                "bogus.esurvey");
 
         assertFalse(result.success());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.REJECTED, result.action());
@@ -167,7 +167,7 @@ class SurveyDefinitionApplyServiceTest {
     @Test
     @TestTransaction
     void emptyFileIsRejected() {
-        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(new byte[0], "empty.elicit");
+        SurveyDefinitionApplyService.ApplyResult result = applyService.apply(new byte[0], "empty.esurvey");
 
         assertFalse(result.success());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.REJECTED, result.action());

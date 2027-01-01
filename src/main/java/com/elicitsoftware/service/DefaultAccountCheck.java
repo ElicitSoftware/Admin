@@ -67,7 +67,7 @@ public class DefaultAccountCheck {
         return "The database migrations seeded the default account" + (accounts.size() > 1 ? "s " : " ") + names
                 + ". Rename " + (accounts.size() > 1 ? "them" : "it")
                 + " before this deployment goes live: open Admin > Users and change the username, and when"
-                + " elicit.authorization.mode=DATABASE rename the matching account in the identity provider"
+                + " survey.authorization.mode=DATABASE rename the matching account in the identity provider"
                 + " to the same value.";
     }
 

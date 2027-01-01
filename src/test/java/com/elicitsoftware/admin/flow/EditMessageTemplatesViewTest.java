@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @QuarkusTest
 @QuarkusTestResource(PostgresTestResource.class)
-@TestSecurity(user = "template.tester", roles = {"elicit_admin"})
+@TestSecurity(user = "template.tester", roles = {"survey_admin"})
 class EditMessageTemplatesViewTest extends QuarkusBrowserlessTest {
 
     private Department department;

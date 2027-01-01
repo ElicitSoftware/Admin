@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @QuarkusTestResource(PostgresTestResource.class)
 class ProxySignOutTest {
 
-    /** A GET guarded by {@code @RolesAllowed("elicit_admin")}; the seeded admin holds that role. */
+    /** A GET guarded by {@code @RolesAllowed("survey_admin")}; the seeded admin holds that role. */
     private static final String ADMIN_ONLY = "/api/secured/survey/export";
 
     /** A4 step 3: Logout marks the browser and shows the signed-out page. */

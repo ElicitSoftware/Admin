@@ -93,7 +93,7 @@ class RespondentImportViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(t("respondentImportView.intro"), ((Paragraph) parts.get(1)).getText());
         Upload upload = (Upload) parts.get(2);
         assertEquals("respondent-import-upload", upload.getId().orElseThrow());
-        assertEquals(List.of(".elicit"), upload.getAcceptedFileExtensions());
+        assertEquals(List.of(".esurvey"), upload.getAcceptedFileExtensions());
         assertEquals(1, upload.getMaxFiles());
         assertEquals(5 * 1024 * 1024, upload.getMaxFileSize());
         Button button = (Button) upload.getUploadButton();
@@ -110,7 +110,7 @@ class RespondentImportViewUnitTest extends PlainSmallViewTestSupport {
         counts.put("answers", 12);
         answer = new ImportResult(true, 13, List.of(), counts);
 
-        test((Upload) view.getComponentAt(2)).upload("r.elicit", "application/octet-stream",
+        test((Upload) view.getComponentAt(2)).upload("r.esurvey", "application/octet-stream",
                 "respondent".getBytes(StandardCharsets.UTF_8));
 
         assertEquals(List.of("respondent"), imported);

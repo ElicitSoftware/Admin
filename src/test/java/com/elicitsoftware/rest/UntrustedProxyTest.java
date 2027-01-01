@@ -33,7 +33,7 @@ import static org.hamcrest.Matchers.containsString;
 class UntrustedProxyTest {
 
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void given_aClientOutsideTheTrustedList_when_itSendsForwardingHeaders_then_theyAreIgnored() {
         given()
                 .header("X-Forwarded-Proto", "https")

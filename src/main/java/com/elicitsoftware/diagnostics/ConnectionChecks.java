@@ -106,14 +106,14 @@ public class ConnectionChecks {
 
         // The Survey application, which a survey definition apply asks to rebuild its reporting
         // schema (UC-018 step 7). Probed at its root: the endpoint itself only takes POST.
-        boolean etlBuild = config.getOptionalValue("elicit.survey.etl-build.enabled", Boolean.class).orElse(true);
+        boolean etlBuild = config.getOptionalValue("survey.etl-build.enabled", Boolean.class).orElse(true);
         if (etlBuild) {
-            value(config, "elicit.survey.url").ifPresent(url ->
+            value(config, "survey.url").ifPresent(url ->
                     targets.add(new Target(Translations.get("systemConnectionsView.group.surveyApplication"),
                             Translations.get("systemConnectionsView.source.surveyUrl"), url, Kind.HTTP)));
         }
 
-        String surveyUrl = value(config, "elicit.survey.url").orElse(null);
+        String surveyUrl = value(config, "survey.url").orElse(null);
         for (ReportDefinition report : ReportDefinition.<ReportDefinition>listAll()) {
             if (report.url != null && !report.url.isBlank()) {
                 String survey = report.survey != null ? report.survey.name : "?";

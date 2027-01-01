@@ -261,7 +261,7 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "full.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "full.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         SurveyDefinitionUpdateService.TableUpdateCounts unchangedOne =
@@ -314,8 +314,8 @@ class SurveyDefinitionUpdateServiceTest {
         Survey survey = persistFullDefinitionTree("NUM1");
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
 
-        SurveyDefinitionUpdateService.UpdateResult first = applyTo(survey, exported, "first.elicit");
-        SurveyDefinitionUpdateService.UpdateResult second = applyTo(survey, exported, "second.elicit");
+        SurveyDefinitionUpdateService.UpdateResult first = applyTo(survey, exported, "first.esurvey");
+        SurveyDefinitionUpdateService.UpdateResult second = applyTo(survey, exported, "second.esurvey");
         for (SurveyDefinitionUpdateService.UpdateResult result : new SurveyDefinitionUpdateService.UpdateResult[] {first, second}) {
             assertAllUnchanged(result, DISPLAY_ORDERED_TABLES);
             assertAllUnchanged(result, "questions", "relationships", "select_groups", "select_items");
@@ -329,7 +329,7 @@ class SurveyDefinitionUpdateServiceTest {
 
         String changed = exported.replace("Question NUM1?", "Question NUM1 (revised)?");
         assertNotEquals(exported, changed, "the fixture's question text must be present in the export");
-        SurveyDefinitionUpdateService.UpdateResult third = applyTo(survey, changed, "third.elicit");
+        SurveyDefinitionUpdateService.UpdateResult third = applyTo(survey, changed, "third.esurvey");
 
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 1, 0, 0), third.getCounts().get("questions"),
                 "only the question whose text changed is versioned");
@@ -356,7 +356,7 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
         assertTrue(exported.contains("|1.5|"), () -> "the export must carry the decimal display order verbatim:\n" + exported);
 
-        SurveyDefinitionUpdateService.UpdateResult result = applyTo(survey, exported, "decimal.elicit");
+        SurveyDefinitionUpdateService.UpdateResult result = applyTo(survey, exported, "decimal.esurvey");
 
         assertAllUnchanged(result, DISPLAY_ORDERED_TABLES);
         for (String table : DISPLAY_ORDERED_TABLES) {
@@ -381,7 +381,7 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "self.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "self.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), result.getCounts().get("surveys"));
@@ -422,7 +422,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "reports: 1|" + reportKey + "|Renamed Report|||1\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "changed.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "changed.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 1, 0, 0), result.getCounts().get("surveys"));
@@ -472,7 +472,7 @@ class SurveyDefinitionUpdateServiceTest {
                 "the mark is exported with its type, label and order");
 
         SurveyDefinitionUpdateService.UpdateResult same =
-                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "same.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(exported), "same.esurvey", survey.id);
         assertTrue(same.isSuccess(), () -> "update errors: " + same.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), same.getCounts().get("report_items"));
         assertEquals(0, same.getCounts().get("reports").retired(), "every report the target holds is in the file");
@@ -482,7 +482,7 @@ class SurveyDefinitionUpdateServiceTest {
                 .filter(l -> !(l.startsWith("reports: ") && l.contains("|Drop Me|")))
                 .collect(java.util.stream.Collectors.joining("\n", "", "\n"));
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(dropped), "dropped.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(dropped), "dropped.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 0, 1), result.getCounts().get("report_items"));
@@ -525,7 +525,7 @@ class SurveyDefinitionUpdateServiceTest {
                 .collect(java.util.stream.Collectors.joining("\n", "", "\n"));
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(dropped), "dropped.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(dropped), "dropped.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(1, result.getCounts().get("post_survey_actions").retired(),
@@ -535,7 +535,7 @@ class SurveyDefinitionUpdateServiceTest {
                 "its delivery records go with it");
         assertEquals(1L, queryLong("SELECT count(*) FROM survey.post_survey_actions WHERE survey_id = ?1", survey.id),
                 "the action the file still lists is kept");
-        assertTrue((Boolean) queryOne("SELECT has_table_privilege('surveyadmin_user', 'survey.respondent_psa', 'DELETE')"),
+        assertTrue((Boolean) queryOne("SELECT has_table_privilege('survey_db_admin', 'survey.respondent_psa', 'DELETE')"),
                 "the runtime role must be able to delete delivery records (V0.0.23)");
     }
 
@@ -564,18 +564,18 @@ class SurveyDefinitionUpdateServiceTest {
         assertTrue(line.endsWith("|POST|false"), "BR-134: method and flag are the last two fields: " + line);
 
         SurveyDefinitionUpdateService.UpdateResult result = surveyDefinitionUpdateService.updateFromFile(
-                toStream(exported.replace(line, psaWith(line, null, "GET", "false"))), "get.elicit", survey.id);
+                toStream(exported.replace(line, psaWith(line, null, "GET", "false"))), "get.esurvey", survey.id);
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals("GET", queryOne("SELECT method FROM survey.post_survey_actions WHERE survey_id = ?1", survey.id));
 
         SurveyDefinitionUpdateService.UpdateResult back = surveyDefinitionUpdateService.updateFromFile(
-                toStream(exported.replace(line, psaWith(line, null, null, null))), "six-fields.elicit", survey.id);
+                toStream(exported.replace(line, psaWith(line, null, null, null))), "six-fields.esurvey", survey.id);
         assertTrue(back.isSuccess(), () -> "update errors: " + back.getErrors());
         assertEquals("POST", queryOne("SELECT method FROM survey.post_survey_actions WHERE survey_id = ?1", survey.id),
                 "BR-134: a 6-field record reads as POST");
 
         RuntimeException bad = assertThrows(RuntimeException.class, () -> surveyDefinitionUpdateService.updateFromFile(
-                toStream(exported.replace(line, psaWith(line, null, "DELETE", "false"))), "delete.elicit", survey.id),
+                toStream(exported.replace(line, psaWith(line, null, "DELETE", "false"))), "delete.esurvey", survey.id),
                 "BR-134: only POST, GET and PUT; a malformed record aborts the update");
         assertTrue(bad.getMessage().contains("DELETE"), bad.getMessage());
     }
@@ -594,7 +594,7 @@ class SurveyDefinitionUpdateServiceTest {
                 .replace("Full Title PM2", "Full Title PM2 renamed");
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(insecure), "insecure.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(insecure), "insecure.esurvey", survey.id);
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("https"), result.getErrors().toString());
         assertEquals("Full Title PM2", queryOne("SELECT title FROM survey.surveys WHERE id = ?1", survey.id), "nothing was written");
@@ -602,7 +602,7 @@ class SurveyDefinitionUpdateServiceTest {
 
         SurveyDefinitionUpdateService.UpdateResult ok = surveyDefinitionUpdateService.updateFromFile(
                 toStream(exported.replace(line, psaWith(line, "https://svc.example/notify/{externalId}", "POST", "true"))),
-                "secure.elicit", survey.id);
+                "secure.esurvey", survey.id);
         assertTrue(ok.isSuccess(), () -> "update errors: " + ok.getErrors());
         assertEquals(Boolean.TRUE, queryOne("SELECT sends_external_id FROM survey.post_survey_actions WHERE survey_id = ?1", survey.id));
     }
@@ -627,7 +627,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "surveys: 1|" + otherKey + "|SomeOtherSurvey|1|Title|||||\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "mismatch.elicit", target.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "mismatch.esurvey", target.id);
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("does not match"), result.getErrors().toString());
@@ -647,7 +647,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "surveys: 1||NoKeySurvey|1|Title|||||\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "nokey.elicit", target.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "nokey.esurvey", target.id);
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("predates stable-key assignment"), result.getErrors().toString());
@@ -661,7 +661,7 @@ class SurveyDefinitionUpdateServiceTest {
         String content = "surveys: 1|" + target.surveyKey + "|Name|1|Title|||||\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "badheader.elicit", target.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "badheader.esurvey", target.id);
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("valid format header"), result.getErrors().toString());
@@ -674,7 +674,7 @@ class SurveyDefinitionUpdateServiceTest {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1|" + UUID.randomUUID() + "|Name|1|Title|||||\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "notfound.elicit", 987654321);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "notfound.esurvey", 987654321);
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("Target survey not found"), result.getErrors().toString());
@@ -693,7 +693,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "select_items: 1|" + UUID.randomUUID() + "|999|Text|1|CODE||||||\n";
 
         RuntimeException ex = assertThrows(RuntimeException.class,
-                () -> surveyDefinitionUpdateService.updateFromFile(toStream(content), "dangling.elicit", target.id));
+                () -> surveyDefinitionUpdateService.updateFromFile(toStream(content), "dangling.esurvey", target.id));
 
         assertTrue(ex.getMessage().contains("No ID mapping found"), ex.getMessage());
     }
@@ -711,7 +711,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "steps: 1||1|Step With No Key|D|||||||\n";
 
         RuntimeException ex = assertThrows(RuntimeException.class,
-                () -> surveyDefinitionUpdateService.updateFromFile(toStream(content), "nokey2.elicit", target.id));
+                () -> surveyDefinitionUpdateService.updateFromFile(toStream(content), "nokey2.esurvey", target.id));
 
         assertTrue(ex.getMessage().contains("no element_key to match against"), ex.getMessage());
     }
@@ -747,7 +747,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "ontology: 6|" + ontologyKey + "|OntName|NewTag|5\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "ontology.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "ontology.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), result.getCounts().get("dimensions"));
@@ -823,7 +823,7 @@ class SurveyDefinitionUpdateServiceTest {
 
         OffsetDateTime revision = OffsetDateTime.parse("2026-09-15T12:00:00Z");
         SurveyDefinitionUpdateService.UpdateResult result = surveyDefinitionUpdateService.updateFromFile(
-                toStream(withRevision(exported, revision)), "rev.elicit", survey.id);
+                toStream(withRevision(exported, revision)), "rev.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(revision.toInstant(), loggedRevision(survey.surveyKey),
@@ -844,12 +844,12 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
         OffsetDateTime newer = OffsetDateTime.parse("2026-09-15T12:00:00Z");
         assertTrue(surveyDefinitionUpdateService.updateFromFile(
-                toStream(withRevision(exported, newer)), "newer.elicit", survey.id).isSuccess());
+                toStream(withRevision(exported, newer)), "newer.esurvey", survey.id).isSuccess());
 
         String older = withRevision(exported.replace("Step A", "Step A renamed"),
                 OffsetDateTime.parse("2026-09-01T12:00:00Z"));
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(older), "older.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(older), "older.esurvey", survey.id);
 
         assertFalse(result.isSuccess(), "an older revision should be refused");
         assertTrue(String.join("; ", result.getErrors()).contains("predates the newest revision"),
@@ -873,10 +873,10 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = withRevision(surveyDefinitionExportService.exportSurvey(survey.id),
                 OffsetDateTime.parse("2026-09-15T12:00:00Z"));
         assertTrue(surveyDefinitionUpdateService.updateFromFile(
-                toStream(exported), "first.elicit", survey.id).isSuccess());
+                toStream(exported), "first.esurvey", survey.id).isSuccess());
 
         SurveyDefinitionUpdateService.UpdateResult result = surveyDefinitionUpdateService.updateFromFile(
-                toStream(exported), "again.elicit", survey.id);
+                toStream(exported), "again.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "re-applying the same revision should be allowed: "
                 + result.getErrors());
@@ -897,10 +897,10 @@ class SurveyDefinitionUpdateServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(survey.id);
         assertTrue(surveyDefinitionUpdateService.updateFromFile(
                 toStream(withRevision(exported, OffsetDateTime.parse("2026-09-15T12:00:00Z"))),
-                "newer.elicit", survey.id).isSuccess());
+                "newer.esurvey", survey.id).isSuccess());
 
         SurveyDefinitionUpdateService.UpdateResult result = surveyDefinitionUpdateService.updateFromFile(
-                toStream(withoutRevision(exported)), "legacy.elicit", survey.id);
+                toStream(withoutRevision(exported)), "legacy.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "a pre-revision file should still apply: " + result.getErrors());
     }
@@ -920,7 +920,7 @@ class SurveyDefinitionUpdateServiceTest {
                 SurveyDefinitionFileFields.REVISION_HEADER + " not-a-timestamp");
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(corrupt), "corrupt.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(corrupt), "corrupt.esurvey", survey.id);
 
         assertFalse(result.isSuccess(), "a corrupt revision header should be refused");
         assertTrue(String.join("; ", result.getErrors()).contains("Unparseable"),
@@ -943,12 +943,12 @@ class SurveyDefinitionUpdateServiceTest {
         assertTrue(surveyDefinitionUpdateService.updateFromFile(
                 toStream(withRevision(surveyDefinitionExportService.exportSurvey(target.id),
                         OffsetDateTime.parse("2026-09-15T12:00:00Z"))),
-                "newer.elicit", target.id).isSuccess());
+                "newer.esurvey", target.id).isSuccess());
 
         String foreign = withRevision(surveyDefinitionExportService.exportSurvey(other.id),
                 OffsetDateTime.parse("2026-09-01T12:00:00Z"));
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(foreign), "foreign.elicit", target.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(foreign), "foreign.esurvey", target.id);
 
         assertFalse(result.isSuccess());
         assertTrue(String.join("; ", result.getErrors()).contains("does not match the selected survey's key"),
@@ -973,7 +973,7 @@ class SurveyDefinitionUpdateServiceTest {
                 + "steps: 100|" + stepKey + "|1|Doomed Step|D||0|1970-01-01 00:00:00+00|2026-09-17 12:00:00+00||\n";
 
         SurveyDefinitionUpdateService.UpdateResult result =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "retire.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "retire.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update errors: " + result.getErrors());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 0, 1), result.getCounts().get("steps"));
@@ -983,7 +983,7 @@ class SurveyDefinitionUpdateServiceTest {
                 "retiring must not insert a new version row");
 
         SurveyDefinitionUpdateService.UpdateResult again =
-                surveyDefinitionUpdateService.updateFromFile(toStream(content), "retire.elicit", survey.id);
+                surveyDefinitionUpdateService.updateFromFile(toStream(content), "retire.esurvey", survey.id);
         assertTrue(again.isSuccess());
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), again.getCounts().get("steps"),
                 "an already-retired element is left alone");
@@ -1072,17 +1072,17 @@ class SurveyDefinitionUpdateServiceTest {
         Survey other = newSurvey("UpdPathOther");
         setUrlPath(other, "upd-other-" + other.id);
 
-        SurveyDefinitionUpdateService.UpdateResult kept = applyTo(survey, surveysLineWithPath(survey, null), "nopath.elicit");
+        SurveyDefinitionUpdateService.UpdateResult kept = applyTo(survey, surveysLineWithPath(survey, null), "nopath.esurvey");
         assertEquals(new SurveyDefinitionUpdateService.TableUpdateCounts(0, 0, 1, 0), kept.getCounts().get("surveys"));
         assertEquals("upd-path-" + survey.id, queryOne("SELECT url_path FROM survey.surveys WHERE id = ?1", survey.id));
 
-        applyTo(survey, surveysLineWithPath(survey, "moved-" + survey.id), "moved.elicit");
+        applyTo(survey, surveysLineWithPath(survey, "moved-" + survey.id), "moved.esurvey");
         assertEquals("moved-" + survey.id, queryOne("SELECT url_path FROM survey.surveys WHERE id = ?1", survey.id));
 
         String taken = surveysLineWithPath(survey, "upd-other-" + other.id);
         try {
             SurveyDefinitionUpdateService.UpdateResult refused =
-                    surveyDefinitionUpdateService.updateFromFile(toStream(taken), "taken.elicit", survey.id);
+                    surveyDefinitionUpdateService.updateFromFile(toStream(taken), "taken.esurvey", survey.id);
             assertFalse(refused.isSuccess(), "a path another survey holds must be refused");
             assertTrue(refused.getErrors().toString().contains("UpdPathOther"), refused.getErrors().toString());
         } catch (RuntimeException e) {

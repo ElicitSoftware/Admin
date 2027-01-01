@@ -237,7 +237,7 @@ class ReportingServiceServiceTokenTest {
 
         assertTrue(survey.authorizations.isEmpty(), "no request leaves without the token");
         assertTrue(listed.authorizations.isEmpty(), "no request leaves without the token");
-        String reason = "service token not configured (ELICIT_SERVICE_TOKEN is not set)";
+        String reason = "service token not configured (SURVEY_SERVICE_TOKEN is not set)";
         assertEquals("Report Generation Error - Service: Summary - Error: " + reason, relative.pdf.content[0].text);
         assertEquals("Report Generation Error - Service: Summary - Error: " + reason, absolute.pdf.content[0].text);
         assertTrue(relative.innerHTML.contains(reason));
@@ -262,7 +262,7 @@ class ReportingServiceServiceTokenTest {
         ReportResponse other = call(service(TOKEN), unlisted.origin() + "/report");
 
         assertEquals("Report Generation Error - Service: Summary - Error: the service refused the service token;"
-                + " ELICIT_SERVICE_TOKEN must have the same value on both services", trusted.pdf.content[0].text);
+                + " SURVEY_SERVICE_TOKEN must have the same value on both services", trusted.pdf.content[0].text);
         assertTrue(other.pdf.content[0].text.contains("Service error (HTTP 401)"), other.pdf.content[0].text);
     }
 

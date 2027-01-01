@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * UC-029 step 2: the manual is served to both console roles, and refused to anyone else.
  *
- * <p>UC-029 BR-006 — one document serves {@code elicit_admin} and {@code elicit_user} alike, so
+ * <p>UC-029 BR-006 — one document serves {@code survey_admin} and {@code survey_user} alike, so
  * both are asserted here; a signed-in reader holding neither console role is refused as the
  * console's views refuse them (UC-029 A4). The test classpath carries a stand-in PDF at
  * {@code src/test/resources/manual/}, so the suite never needs a LaTeX run.</p>
@@ -40,7 +40,7 @@ class ManualResourceTest {
 
     /** UC-029 BR-006: the administrator role receives the manual. */
     @Test
-    @TestSecurity(user = "manual.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "manual.admin", roles = {"survey_admin"})
     void anAdministratorGetsTheManual() {
         assertManualIsServed();
     }
@@ -51,14 +51,14 @@ class ManualResourceTest {
      * manual marks the administrator-only procedures where they appear (UC-029 A5).
      */
     @Test
-    @TestSecurity(user = "manual.user", roles = {"elicit_user"})
+    @TestSecurity(user = "manual.user", roles = {"survey_user"})
     void theUserRoleGetsTheSameManual() {
         assertManualIsServed();
     }
 
     /** UC-029 A4: a signed-in reader holding neither console role is refused. */
     @Test
-    @TestSecurity(user = "manual.importer", roles = {"elicit_importer"})
+    @TestSecurity(user = "manual.importer", roles = {"survey_importer"})
     void aReaderWithNoConsoleRoleIsRefused() {
         given().when().get(MANUAL_PATH).then().statusCode(403);
     }

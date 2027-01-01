@@ -41,7 +41,7 @@ class RemovedDebugEndpointsTest {
 
     /** No resource answers either path; what does is the console's page, which says nothing of either. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void given_anAdministrator_when_eitherEndpointIsRequested_then_neitherAnswers() {
         given().when().get("/api/secured/test")
                 .then().body(not(containsString("access code service test")));

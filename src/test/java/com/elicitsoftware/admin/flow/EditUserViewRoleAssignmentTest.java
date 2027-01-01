@@ -42,14 +42,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Browserless UI tests for {@link EditUserView}'s Database Role Assignment section (UC-016),
- * run under {@link DatabaseAuthorizationTestProfile} ({@code elicit.authorization.mode=DATABASE}).
+ * run under {@link DatabaseAuthorizationTestProfile} ({@code survey.authorization.mode=DATABASE}).
  * Complements UC-008 (Manage Users) and UC-001 (role resolution and cumulative expansion are
  * unaffected by this mode's UI).
  */
 @QuarkusTest
 @TestProfile(DatabaseAuthorizationTestProfile.class)
 @QuarkusTestResource(PostgresTestResource.class)
-@TestSecurity(user = "uc016.tester", roles = "elicit_admin")
+@TestSecurity(user = "uc016.tester", roles = "survey_admin")
 class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
 
     private EditUserView view;
@@ -98,12 +98,12 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
                 .orElseThrow(() -> new AssertionError("No Save button"));
     }
 
-    /** UC-016 BR-054: the role dropdown is visible and offers the two roles a user can hold, not elicit_importer. */
+    /** UC-016 BR-054: the role dropdown is visible and offers the two roles a user can hold, not survey_importer. */
     @Test
     void roleDropdownVisibleAndOffersTheRolesAUserCanHold() {
         ComboBox<String> roleBox = roleBox();
-        assertTrue(roleBox.isVisible(), "Role dropdown must be visible when elicit.authorization.mode=DATABASE");
-        assertEquals(java.util.Set.of("elicit_admin", "elicit_user"),
+        assertTrue(roleBox.isVisible(), "Role dropdown must be visible when survey.authorization.mode=DATABASE");
+        assertEquals(java.util.Set.of("survey_admin", "survey_user"),
                 roleBox.getListDataView().getItems().collect(java.util.stream.Collectors.toSet()));
     }
 
@@ -114,7 +114,7 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
         field("editUserView.username").setValue("uc016.grant@example.org");
         field("editUserView.firstName").setValue("Grant");
         field("editUserView.lastName").setValue("Test");
-        roleBox().setValue("elicit_admin");
+        roleBox().setValue("survey_admin");
 
         saveButton().click();
 
@@ -122,7 +122,7 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
         assertNotNull(saved);
         assertEquals(1, UserRole.count("id.userId", saved.getId()));
         UserRole role = UserRole.<UserRole>list("id.userId", saved.getId()).get(0);
-        assertEquals("elicit_admin", role.getId().getRoleName());
+        assertEquals("survey_admin", role.getId().getRoleName());
     }
 
     /**
@@ -137,16 +137,16 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
         field("editUserView.username").setValue("uc016.replace@example.org");
         field("editUserView.firstName").setValue("Replace");
         field("editUserView.lastName").setValue("Test");
-        roleBox().setValue("elicit_admin");
+        roleBox().setValue("survey_admin");
         saveButton().click();
 
-        roleBox().setValue("elicit_user");
+        roleBox().setValue("survey_user");
         saveButton().click();
 
         User saved = User.find("username", "uc016.replace@example.org").firstResult();
         assertEquals(1, UserRole.count("id.userId", saved.getId()));
         UserRole role = UserRole.<UserRole>list("id.userId", saved.getId()).get(0);
-        assertEquals("elicit_user", role.getId().getRoleName());
+        assertEquals("survey_user", role.getId().getRoleName());
     }
 
     /** UC-016: clearing the selection on a second save removes the grant entirely. */
@@ -156,7 +156,7 @@ class EditUserViewRoleAssignmentTest extends QuarkusBrowserlessTest {
         field("editUserView.username").setValue("uc016.clear@example.org");
         field("editUserView.firstName").setValue("Clear");
         field("editUserView.lastName").setValue("Test");
-        roleBox().setValue("elicit_user");
+        roleBox().setValue("survey_user");
         saveButton().click();
 
         roleBox().clear();

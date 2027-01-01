@@ -135,7 +135,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_init_then_theDrawerOffersOnlyLogout() {
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
 
         assertSame(null, layout.user);
         List<SideNavItem> items = nav(layout).getItems();
@@ -148,7 +148,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_userWithoutAdminRoleAndNoManual_when_init_then_theDrawerHoldsTheEverydayItemsOnly() {
         login.user = withDepartment();
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         assertSame(login.user, layout.user);
         List<SideNavItem> items = nav(layout).getItems();
@@ -165,7 +165,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         login.user = withDepartment();
         manualAvailable = true;
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         List<SideNavItem> items = nav(layout).getItems();
         assertEquals(List.of(t("mainLayout.nav.searchSubjects"), t("mainLayout.nav.registerSubjects"),
@@ -181,7 +181,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_administrator_when_init_then_theAdminAndSystemSectionsListEveryEntryInOrder() {
         login.user = withDepartment();
 
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
 
         List<SideNavItem> items = nav(layout).getItems();
         assertEquals(List.of(t("mainLayout.nav.searchSubjects"), t("mainLayout.nav.registerSubjects"),
@@ -218,7 +218,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_defaultBrandAndNoManual_when_init_then_theHeaderHoldsToggleLogoTitleAndLanguageSelector() {
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         Div header = header(layout);
         assertEquals("navbar", header.getElement().getAttribute("slot"));
@@ -247,7 +247,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_aMountedBrandWithACssClass_when_init_then_theHeaderCarriesItsClassAndName() {
         brand = new BrandUtil.BrandInfo("acme", "Acme Health", "/opt/brand/logo.png", "acme-brand");
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         Div header = header(layout);
         assertTrue(header.hasClassName("acme-brand"));
@@ -263,7 +263,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_aBrandWithNoCssClass_when_init_then_theHeaderKeepsOnlyItsOwnClass() {
         brand = new BrandUtil.BrandInfo("acme", "Acme Health", "/opt/brand/logo.png", null);
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         assertEquals(List.of("branded-header"), new ArrayList<>(header(layout).getClassNames()));
     }
@@ -272,7 +272,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_noBrandDetected_when_init_then_theHeaderFallsBackToTheDefaultTitleWithoutALogo() {
         brand = null;
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         Div header = header(layout);
         assertEquals(List.of("branded-header"), new ArrayList<>(header.getClassNames()));
@@ -285,7 +285,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_aPackagedManual_when_init_then_theHeaderLinksToItInANewTab() {
         manualAvailable = true;
 
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         Anchor link = find(Anchor.class, header(layout)).all().stream()
                 .filter(a -> a.hasClassName("header-manual-link")).findFirst().orElseThrow();
@@ -299,7 +299,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noPackagedManual_when_init_then_theHeaderOffersNoManualLink() {
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         assertTrue(find(Anchor.class, header(layout)).all().stream().noneMatch(a -> a.hasClassName("header-manual-link")));
     }
@@ -309,7 +309,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         login.user = withDepartment();
         MainLayout layout = new MainLayout();
         layout.uiSessionLogin = login(login);
-        layout.identity = identity("someone", "elicit_user");
+        layout.identity = identity("someone", "survey_user");
         layout.brandUtil = new BrandUtil() {
             @Override
             public BrandInfo detectCurrentBrand() {
@@ -329,7 +329,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_attachedLayout_when_navigating_then_theContentIsScrolledIntoView() {
         login.user = withDepartment();
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         int[] scrolls = {0};
         layout.setContent(new Div() {
             @Override
@@ -347,7 +347,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_layoutNotAttached_when_navigating_then_nothingIsScrolled() {
         login.user = withDepartment();
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         int[] scrolls = {0};
         layout.setContent(new Div() {
             @Override
@@ -367,7 +367,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_surveyInstalledAndNoSeededAccounts_when_showingAView_then_theViewIsShownUnwrapped() {
         login.user = withDepartment();
         seeded = List.of();
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -382,7 +382,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_noSurveyInstalled_when_showingAViewToAUser_then_thePlainTextBannerPrecedesTheView() {
         login.user = withDepartment();
         presence.installed = false;
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -406,7 +406,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_noSurveyInstalled_when_showingAViewToAnAdministrator_then_theBannerLinksToTheRemedy() {
         login.user = withDepartment();
         presence.installed = false;
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -421,7 +421,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_seededAccountsRemain_when_showingAViewToAnAdministrator_then_theAccountBannerPrecedesTheView() {
         login.user = withDepartment();
         seeded = List.of("admin");
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -438,7 +438,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         login.user = withDepartment();
         presence.installed = false;
         seeded = List.of("admin", "user");
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -454,7 +454,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_seededAccountsRemain_when_showingAViewToAUser_then_noAccountBannerIsShown() {
         login.user = withDepartment();
         seeded = List.of("admin");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         Div view = new Div();
 
         layout.showRouterLayoutContent(view);
@@ -467,7 +467,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_userWithDepartments_when_showingAView_then_noDialogAndNoReRead() {
         login.user = withDepartment();
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -477,7 +477,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_showingAView_then_noDialogIsOpened() {
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -488,7 +488,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_userWithoutDepartment_when_showingAView_then_theUserVariantOfTheDialogOpens() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -507,7 +507,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     void given_administratorWithoutDepartment_when_showingAView_then_theAdministratorVariantOpens() {
         login.user = user("someone");
         manualAvailable = true;
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -523,7 +523,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_theDialogIsOpen_when_navigatingAgain_then_theSameOverlayIsReused() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
         layout.showRouterLayoutContent(new Div());
@@ -535,7 +535,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_theDialogWasClosedElsewhere_when_navigatingAgain_then_aFreshOneOpens() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         layout.showRouterLayoutContent(new Div());
         Dialog first = openDialogs().get(0);
         first.close();
@@ -552,7 +552,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         login.user = user("someone");
         login.replaceOnRefresh = true;
         login.afterRefresh = withDepartment();
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -565,7 +565,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
         login.user = user("someone");
         login.replaceOnRefresh = true;
         login.afterRefresh = null;
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new Div());
 
@@ -575,7 +575,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_theDialogIsOpen_when_aDepartmentIsAssigned_then_theNextScreenClosesIt() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
         layout.showRouterLayoutContent(new Div());
         Dialog dialog = openDialogs().get(0);
 
@@ -589,7 +589,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_administratorWithoutDepartment_when_onEditDepartment_then_theRemedyScreenIsNotBlocked() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_admin");
+        MainLayout layout = build("survey_admin");
         layout.showRouterLayoutContent(new Div());
         Dialog dialog = openDialogs().get(0);
 
@@ -603,7 +603,7 @@ class MainLayoutUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_userWithoutDepartment_when_onEditDepartment_then_theDialogStillBlocks() {
         login.user = user("someone");
-        MainLayout layout = build("elicit_user");
+        MainLayout layout = build("survey_user");
 
         layout.showRouterLayoutContent(new EditDepartmentView());
 

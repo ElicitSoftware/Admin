@@ -60,7 +60,7 @@ class EmailServiceUnitTest {
             sent.addAll(List.of(mails));
             return answer.get();
         };
-        service.fromEmail = "elicit@example.org";
+        service.fromEmail = "survey@example.org";
         service.mailerHost = "smtp.example.org";
         service.mailerPort = 2525;
         service.mailSendTimeoutSeconds = 5;
@@ -110,10 +110,10 @@ class EmailServiceUnitTest {
         assertEquals(1, sent.size());
         Mail mail = sent.get(0);
         assertEquals(List.of("jane.doe@example.org"), mail.getTo());
-        assertEquals("elicit@example.org", mail.getFrom());
+        assertEquals("survey@example.org", mail.getFrom());
         assertEquals("ElicitSurvey Admin test email", mail.getSubject());
         assertEquals("This is a test message from ElicitSurvey Admin, sent by alice to confirm that the mail relay at "
-                + "smtp.example.org:2525 accepts mail from elicit@example.org. No action is needed.", mail.getText());
+                + "smtp.example.org:2525 accepts mail from survey@example.org. No action is needed.", mail.getText());
         assertNull(mail.getHtml());
     }
 
@@ -165,7 +165,7 @@ class EmailServiceUnitTest {
 
         Mail mail = sent.get(0);
         assertEquals(List.of("jane@example.org"), mail.getTo());
-        assertEquals("elicit@example.org", mail.getFrom());
+        assertEquals("survey@example.org", mail.getFrom());
         assertEquals("Your survey", mail.getSubject());
         assertEquals("Please answer", mail.getHtml());
         assertNull(mail.getText());
@@ -219,9 +219,9 @@ class EmailServiceUnitTest {
     @Test
     void given_noDepartmentSender_when_theSenderIsChosen_then_theSiteAddressIsUsed() {
         EmailService service = accepting();
-        assertEquals("elicit@example.org", service.senderFor(null));
-        assertEquals("elicit@example.org", service.senderFor(department(1, null)));
-        assertEquals("elicit@example.org", service.senderFor(department(1, "  ")));
+        assertEquals("survey@example.org", service.senderFor(null));
+        assertEquals("survey@example.org", service.senderFor(department(1, null)));
+        assertEquals("survey@example.org", service.senderFor(department(1, "  ")));
         assertEquals("unit@example.org", service.senderFor(department(1, "unit@example.org")));
     }
 
@@ -230,6 +230,6 @@ class EmailServiceUnitTest {
     void given_aDepartmentSender_when_aTestEmailIsSent_then_itComesFromTheSiteAddress() {
         departments.put(1L, department(1, "clinic@hospital.example.org"));
         accepting().sendTestEmail("a@b.org", "alice");
-        assertEquals("elicit@example.org", sent.get(0).getFrom());
+        assertEquals("survey@example.org", sent.get(0).getFrom());
     }
 }

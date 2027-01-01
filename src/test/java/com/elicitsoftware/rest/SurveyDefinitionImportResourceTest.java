@@ -46,12 +46,12 @@ class SurveyDefinitionImportResourceTest {
         return content.getBytes(StandardCharsets.UTF_8);
     }
 
-    /** UC-001/UC-008: an elicit_admin reaches the resource (a 400 on this malformed file, not 401/403). */
+    /** UC-001/UC-008: an survey_admin reaches the resource (a 400 on this malformed file, not 401/403). */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void adminRoleIsAuthorized() {
         given()
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(400);
@@ -59,10 +59,10 @@ class SurveyDefinitionImportResourceTest {
 
     /** UC-001/UC-008: an authenticated non-admin is forbidden (403). */
     @Test
-    @TestSecurity(user = "bob", roles = {"elicit_user"})
+    @TestSecurity(user = "bob", roles = {"survey_user"})
     void nonAdminRoleIsForbidden() {
         given()
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(403);
@@ -73,7 +73,7 @@ class SurveyDefinitionImportResourceTest {
     void anonymousIsRejected() {
         given()
                 .redirects().follow(false)
-                .multiPart("file", "survey.elicit", bytes("not a valid export file"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("not a valid export file"), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(anyOf(is(401), is(302)));
@@ -81,7 +81,7 @@ class SurveyDefinitionImportResourceTest {
 
     /** UC-014: a request with no "file" part is rejected before the service is even called. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void missingFilePartReturnsBadRequest() {
         given()
                 .multiPart("username", "admin")
@@ -93,10 +93,10 @@ class SurveyDefinitionImportResourceTest {
 
     /** UC-014: a file that never validates its header returns a structured failure, not a 500. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void malformedFileReturnsBadRequestWithoutServerError() {
         given()
-                .multiPart("file", "survey.elicit", bytes("surveys: 1|Name|1|Title|||\n"), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes("surveys: 1|Name|1|Title|||\n"), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(400)
@@ -109,12 +109,12 @@ class SurveyDefinitionImportResourceTest {
      * the real multipart POST.
      */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void wellFormedSurveyOnlyFileImportsSuccessfully() {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nsurveys: 1||REST Import Survey|1|Title|||||\n";
 
         given()
-                .multiPart("file", "survey.elicit", bytes(content), "application/octet-stream")
+                .multiPart("file", "survey.esurvey", bytes(content), "application/octet-stream")
                 .when().post(IMPORT_PATH)
                 .then()
                 .statusCode(200)

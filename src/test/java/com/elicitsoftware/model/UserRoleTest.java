@@ -26,16 +26,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Traceability: UC-016 (Manage User Role Assignments) — direct database role grants in
  * {@code survey.user_roles}, managed by the admin UI when
- * {@code elicit.authorization.mode=DATABASE}.</p>
+ * {@code survey.authorization.mode=DATABASE}.</p>
  */
 class UserRoleTest {
 
     @Test
     void constructorBuildsCompositeKey() {
-        UserRole role = new UserRole(42L, "elicit_admin");
+        UserRole role = new UserRole(42L, "survey_admin");
 
         assertEquals(42L, role.getId().getUserId());
-        assertEquals("elicit_admin", role.getId().getRoleName());
+        assertEquals("survey_admin", role.getId().getRoleName());
     }
 
     @Test
@@ -47,7 +47,7 @@ class UserRoleTest {
     @Test
     void setIdReplacesCompositeKey() {
         UserRole role = new UserRole();
-        UserRoleId id = new UserRoleId(1L, "elicit_user");
+        UserRoleId id = new UserRoleId(1L, "survey_user");
 
         role.setId(id);
 
@@ -56,8 +56,8 @@ class UserRoleTest {
 
     @Test
     void userRolesWithSameCompositeKeyAreEqual() {
-        UserRole a = new UserRole(1L, "elicit_admin");
-        UserRole b = new UserRole(1L, "elicit_admin");
+        UserRole a = new UserRole(1L, "survey_admin");
+        UserRole b = new UserRole(1L, "survey_admin");
 
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
@@ -67,16 +67,16 @@ class UserRoleTest {
 
     @Test
     void userRolesWithDifferentRoleNamesAreNotEqual() {
-        UserRole a = new UserRole(1L, "elicit_admin");
-        UserRole b = new UserRole(1L, "elicit_user");
+        UserRole a = new UserRole(1L, "survey_admin");
+        UserRole b = new UserRole(1L, "survey_user");
 
         assertNotEquals(a, b);
     }
 
     @Test
     void userRolesWithDifferentUserIdsAreNotEqual() {
-        UserRole a = new UserRole(1L, "elicit_admin");
-        UserRole b = new UserRole(2L, "elicit_admin");
+        UserRole a = new UserRole(1L, "survey_admin");
+        UserRole b = new UserRole(2L, "survey_admin");
 
         assertNotEquals(a, b);
     }
@@ -85,17 +85,17 @@ class UserRoleTest {
     void userRoleIdSettersUpdateFields() {
         UserRoleId id = new UserRoleId();
         id.setUserId(5L);
-        id.setRoleName("elicit_importer");
+        id.setRoleName("survey_importer");
 
         assertEquals(5L, id.getUserId());
-        assertEquals("elicit_importer", id.getRoleName());
+        assertEquals("survey_importer", id.getRoleName());
     }
 
     @Test
     void userRoleIdEqualityIsValueBased() {
-        UserRoleId a = new UserRoleId(1L, "elicit_admin");
-        UserRoleId b = new UserRoleId(1L, "elicit_admin");
-        UserRoleId different = new UserRoleId(1L, "elicit_user");
+        UserRoleId a = new UserRoleId(1L, "survey_admin");
+        UserRoleId b = new UserRoleId(1L, "survey_admin");
+        UserRoleId different = new UserRoleId(1L, "survey_user");
 
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
@@ -106,9 +106,9 @@ class UserRoleTest {
 
     @Test
     void deduplicatesInSetByCompositeKey() {
-        UserRole a = new UserRole(1L, "elicit_admin");
-        UserRole sameKey = new UserRole(1L, "elicit_admin");
-        UserRole other = new UserRole(1L, "elicit_user");
+        UserRole a = new UserRole(1L, "survey_admin");
+        UserRole sameKey = new UserRole(1L, "survey_admin");
+        UserRole other = new UserRole(1L, "survey_user");
 
         Set<UserRole> set = Set.of(a, other);
         assertEquals(2, set.size());

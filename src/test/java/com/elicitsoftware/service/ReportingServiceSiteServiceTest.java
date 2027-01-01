@@ -100,7 +100,7 @@ class ReportingServiceSiteServiceTest {
 
     private static Map<String, String> fhhsMapped(String suffix) {
         Map<String, String> mappings = new HashMap<>();
-        mappings.put("elicit.services.fhhs.url", origin() + suffix);
+        mappings.put("survey.services.fhhs.url", origin() + suffix);
         return mappings;
     }
 
@@ -126,7 +126,7 @@ class ReportingServiceSiteServiceTest {
         ReportResponse response = call(service(TOKEN, Map.of()), "{service:fhhs}/proband/report");
 
         assertTrue(paths.isEmpty(), "nothing is sent");
-        String reason = "Site service 'fhhs' is not mapped: set elicit.services.fhhs.url (ELICIT_SERVICES_FHHS_URL)";
+        String reason = "Site service 'fhhs' is not mapped: set survey.services.fhhs.url (SURVEY_SERVICES_FHHS_URL)";
         assertEquals("Error - Proband", response.title);
         assertEquals("Report Generation Error - Service: Proband - Error: " + reason, response.pdf.content[0].text);
         assertTrue(response.innerHTML.contains(reason), response.innerHTML);
@@ -134,7 +134,7 @@ class ReportingServiceSiteServiceTest {
 
     @Test
     void br206_aWronglyMappedServiceIsNotCalledAndTheValueIsNotShown() {
-        Map<String, String> mappings = Map.of("elicit.services.fhhs.url", "http://user:secret@127.0.0.1:1/");
+        Map<String, String> mappings = Map.of("survey.services.fhhs.url", "http://user:secret@127.0.0.1:1/");
         ReportResponse response = call(service(TOKEN, mappings), "{service:fhhs}/proband/report");
 
         assertTrue(paths.isEmpty(), "nothing is sent");

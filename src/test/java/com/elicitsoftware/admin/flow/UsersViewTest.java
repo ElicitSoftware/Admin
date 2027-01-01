@@ -78,7 +78,7 @@ class UsersViewTest extends QuarkusBrowserlessTest {
         Paragraph info = find(Paragraph.class, view).single();
         assertTrue(info.getText().contains("OpenID Connect"),
                 "OIDC mode should explain that roles are configured in the OIDC provider");
-        for (String role : List.of("elicit_admin", "elicit_user", "elicit_importer")) {
+        for (String role : List.of("survey_admin", "survey_user", "survey_importer")) {
             assertTrue(info.getText().contains(role), "the OIDC text should name " + role + ": " + info.getText());
         }
     }

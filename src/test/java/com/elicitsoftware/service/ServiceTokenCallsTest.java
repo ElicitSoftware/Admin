@@ -34,9 +34,9 @@ class ServiceTokenCallsTest {
 
     private static final UUID KEY = UUID.fromString("11111111-1111-1111-1111-111111111111");
     private static final String TOKEN = "unit-test-service-token-0123456789abcdef";
-    private static final String NOT_CONFIGURED = "service token not configured (ELICIT_SERVICE_TOKEN is not set)";
+    private static final String NOT_CONFIGURED = "service token not configured (SURVEY_SERVICE_TOKEN is not set)";
     private static final String REFUSED =
-            "the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services";
+            "the service refused the service token; SURVEY_SERVICE_TOKEN must have the same value on both services";
 
     private static ServiceToken token(String value) {
         return new ServiceToken(Optional.ofNullable(value), Optional.empty(), "http://survey:8080");

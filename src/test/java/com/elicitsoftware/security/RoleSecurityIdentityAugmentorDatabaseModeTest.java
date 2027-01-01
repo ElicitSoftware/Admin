@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Confirms {@link RoleSecurityIdentityAugmentor}'s database fallback runs, and expands the
  * raw grant to its full cumulative set (UC-001 BR-006), when
- * {@code elicit.authorization.mode=DATABASE}.
+ * {@code survey.authorization.mode=DATABASE}.
  *
  * <p>Traceability: UC-001 A3/BR-005/BR-006. The seeded {@code admin}/{@code user} users
  * (V0.0.3) have raw grants in {@code survey.user_roles} (V0.0.11); with no OIDC-supplied role
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><strong>2026-09 audit finding #6:</strong> this test previously exercised the augmentor
  * indirectly through the (formerly public) {@code GET /api/secured/roles} diagnostic endpoint.
- * That endpoint was first restricted to {@code elicit_admin} and has since been removed; the
+ * That endpoint was first restricted to {@code survey_admin} and has since been removed; the
  * OIDC diagnostics view (UC-009) shows the same identity to an administrator. The augmentor is
  * invoked directly here instead - a cleaner test that doesn't couple identity augmentation to an
  * unrelated REST resource's authorization policy.</p>
@@ -56,7 +56,7 @@ class RoleSecurityIdentityAugmentorDatabaseModeTest {
     @Inject
     RoleSecurityIdentityAugmentor augmentor;
 
-    /** UC-001/A3/BR-006: a raw elicit_admin database grant expands to all three roles. */
+    /** UC-001/A3/BR-006: a raw survey_admin database grant expands to all three roles. */
     @Test
     void databaseGrantExpandsToFullRoleSet() {
         SecurityIdentity noRoleIdentity = QuarkusSecurityIdentity.builder()
@@ -66,12 +66,12 @@ class RoleSecurityIdentityAugmentorDatabaseModeTest {
         SecurityIdentity augmented = augmentor.augment(noRoleIdentity, SYNC_CONTEXT)
                 .await().indefinitely();
 
-        assertTrue(augmented.getRoles().contains("elicit_admin"));
-        assertTrue(augmented.getRoles().contains("elicit_user"));
-        assertFalse(augmented.getRoles().contains("elicit_importer"), "BR-006: no user role implies elicit_importer");
+        assertTrue(augmented.getRoles().contains("survey_admin"));
+        assertTrue(augmented.getRoles().contains("survey_user"));
+        assertFalse(augmented.getRoles().contains("survey_importer"), "BR-006: no user role implies survey_importer");
     }
 
-    /** UC-001/A3/BR-006: a raw elicit_user database grant stays elicit_user only. */
+    /** UC-001/A3/BR-006: a raw survey_user database grant stays survey_user only. */
     @Test
     void userGrantExpandsToUserOnly() {
         SecurityIdentity noRoleIdentity = QuarkusSecurityIdentity.builder()
@@ -81,8 +81,8 @@ class RoleSecurityIdentityAugmentorDatabaseModeTest {
         SecurityIdentity augmented = augmentor.augment(noRoleIdentity, SYNC_CONTEXT)
                 .await().indefinitely();
 
-        assertTrue(augmented.getRoles().contains("elicit_user"));
-        assertFalse(augmented.getRoles().contains("elicit_admin"));
-        assertFalse(augmented.getRoles().contains("elicit_importer"));
+        assertTrue(augmented.getRoles().contains("survey_user"));
+        assertFalse(augmented.getRoles().contains("survey_admin"));
+        assertFalse(augmented.getRoles().contains("survey_importer"));
     }
 }

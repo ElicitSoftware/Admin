@@ -43,9 +43,9 @@ into `survey` and `admin` (the two commented mounts and `i18n.file.system.path` 
 `docker-compose.yml`), which video 15 needs:
 
 ```bash
-export ELICIT_TAG=latest ELICIT_AUTHORIZATION=DATABASE
-docker compose -p elicit-videos down -v                 # a new installation
-docker compose -p elicit-videos up -d db keycloak survey admin mailpit pedigree
+export RELEASE_TAG=latest SURVEY_AUTHORIZATION=DATABASE
+docker compose -p esurvey-videos down -v                 # a new installation
+docker compose -p esurvey-videos up -d db keycloak survey admin mailpit pedigree
 ```
 
 `DATABASE` authorization is what puts the Role field on the Edit User screen (video 5). The stack
@@ -91,7 +91,7 @@ the console as a take does, so restore the snapshot before the real one.
 ## When the voice misreads a word
 
 `PHONEMES=1 python tools/narrate.py tutorial_scripts.md <number> /tmp/x` prints what will be
-said. Respell a word written for the eye in `RESPELL` (".elicit" is said "dot elicit"), or
+said. Respell a word written for the eye in `RESPELL` (".esurvey" is said "dot e survey"), or
 correct the phonemes in `SAID`.
 
 Check every new line that holds a word spelled one way and said two: use, close, read, live,

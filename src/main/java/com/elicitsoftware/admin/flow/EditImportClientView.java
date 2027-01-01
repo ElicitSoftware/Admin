@@ -45,7 +45,7 @@ import java.util.Set;
  *
  * <p>The name is the principal name the client's tokens carry (BR-165) and may not be one a
  * user holds (BR-166). The departments are the ones the registration API admits the client
- * for (UC-010 BR-137); the role {@code elicit_importer} is assigned in the identity provider
+ * for (UC-010 BR-137); the role {@code survey_importer} is assigned in the identity provider
  * and is not edited here.</p>
  *
  * @see ImportClientsView

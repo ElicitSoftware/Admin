@@ -67,7 +67,7 @@ class RegisterViewDepartmentScopeTest extends QuarkusBrowserlessTest {
     private String token;
 
     @BeforeEach
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void setUp() {
         token = Long.toString(System.nanoTime(), 36);
         own = DepartmentFixtures.department(token + "A");
@@ -130,7 +130,7 @@ class RegisterViewDepartmentScopeTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_aSubjectOfTheUsersDepartment_when_openedByItsId_then_theFormHoldsItInUpdateMode() {
         long id = persistSubject(own, "Ann");
 
@@ -143,7 +143,7 @@ class RegisterViewDepartmentScopeTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_aSubjectOfAnotherDepartment_when_openedByItsId_then_itIsAnsweredAsNotFoundAndTheFormStaysEmpty() {
         long id = persistSubject(other, "Bob");
 
@@ -158,7 +158,7 @@ class RegisterViewDepartmentScopeTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_theUsersDepartmentWasRemovedWhileEditing_when_updating_then_theStoredSubjectIsUnchanged() throws Exception {
         long id = persistSubject(own, "Cleo");
         enterToEdit(id);
@@ -174,7 +174,7 @@ class RegisterViewDepartmentScopeTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_aSubjectOfTheUsersDepartment_when_updating_then_theChangeIsStored() throws Exception {
         long id = persistSubject(own, "Dana");
         enterToEdit(id);

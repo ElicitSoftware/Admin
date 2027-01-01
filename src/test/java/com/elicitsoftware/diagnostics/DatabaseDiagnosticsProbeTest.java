@@ -39,7 +39,7 @@ class DatabaseDiagnosticsProbeTest {
         diagnostics.dataSource = application.dataSource();
         diagnostics.ownerDataSource = owner.dataSource();
         diagnostics.applicationUser = "elicit_app";
-        diagnostics.ownerUser = "elicit_owner";
+        diagnostics.ownerUser = "survey_db_owner";
         return diagnostics;
     }
 
@@ -74,14 +74,14 @@ class DatabaseDiagnosticsProbeTest {
     @Test
     void given_aWrongOwnerPassword_when_checkOwnerConnection_then_downWithTheReasonAndTheConfiguredUser() {
         ConnectionReport report = diagnostics(ScriptedDataSource.answeringRow("x", "y"),
-                ScriptedDataSource.refusing("password authentication failed for user \"elicit_owner\"")).checkOwnerConnection();
+                ScriptedDataSource.refusing("password authentication failed for user \"survey_db_owner\"")).checkOwnerConnection();
 
         assertEquals("owner", report.label());
-        assertEquals("elicit_owner", report.configuredUser());
+        assertEquals("survey_db_owner", report.configuredUser());
         assertNull(report.connectedAs());
         assertEquals(CheckResult.Status.DOWN, report.result().status());
         assertEquals("owner connection", report.result().name());
-        assertEquals("password authentication failed for user \"elicit_owner\"", report.result().detail());
+        assertEquals("password authentication failed for user \"survey_db_owner\"", report.result().detail());
         assertPlausible(report.result());
     }
 

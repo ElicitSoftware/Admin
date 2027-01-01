@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator presents a valid bearer token and holds the `elicit_admin` role (UC-001).
+- The administrator presents a valid bearer token and holds the `survey_admin` role (UC-001).
 - A respondent with the requested identifier exists, and every one of its subjects belongs to a department the administrator is assigned to (BR-185).
 
 ## Main Success Scenario

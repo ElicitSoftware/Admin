@@ -33,7 +33,7 @@ class ProxyHeaderSetupWarningTest {
     @Test
     void aBroadTrustListIsAnOutstandingItem() {
         assertTrue(setupWarnings.warnings().stream()
-                        .anyMatch(w -> w.text().contains("ELICIT_AUTH_HEADER") && w.text().contains("ELICIT_TRUSTED_PROXIES")),
+                        .anyMatch(w -> w.text().contains("SURVEY_AUTH_HEADER") && w.text().contains("SURVEY_TRUSTED_PROXIES")),
                 "expected the trust-list warning among " + setupWarnings.warnings());
     }
 }

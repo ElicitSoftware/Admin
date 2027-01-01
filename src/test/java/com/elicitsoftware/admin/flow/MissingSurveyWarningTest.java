@@ -131,7 +131,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 step 3: with no survey installed, the layout shows the banner. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void layoutShowsBannerWhenNoSurveyIsInstalled() {
         seedSessionUser("warning.admin");
         presence.installed = false;
@@ -145,7 +145,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 A1: with a survey installed, the layout shows no banner. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void layoutShowsNoBannerWhenASurveyIsInstalled() {
         seedSessionUser("warning.admin");
         presence.installed = true;
@@ -161,7 +161,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 BR-077: the banner is added alongside the routed view, never in place of it. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void bannerDoesNotReplaceTheRoutedView() {
         seedSessionUser("warning.admin");
         presence.installed = false;
@@ -175,7 +175,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 BR-076: the banner follows the installed state across navigations, without a restart. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void bannerFollowsTheInstalledStateAcrossNavigations() {
         seedSessionUser("warning.admin");
         MainLayout layout = attachLayout();
@@ -199,7 +199,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 step 5 / BR-078: an administrator is offered a route to Apply Survey Definition. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void administratorIsOfferedTheRouteToApplySurveyDefinition() {
         Component banner = MissingSurveyNotice.banner(true);
         UI.getCurrent().add(banner);
@@ -213,7 +213,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 A3 / BR-078: a user who cannot apply a definition is not offered the route. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void nonAdministratorIsNotOfferedTheRoute() {
         seedSessionUser("warning.user");
         presence.installed = false;
@@ -253,7 +253,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 step 5: with no survey installed, subject search explains its empty state. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void searchViewExplainsItsEmptyStateWhenNoSurveyIsInstalled() {
         seedSessionUser("warning.user");
         presence.installed = false;
@@ -270,7 +270,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 A1: with a survey installed, subject search shows no explanation. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void searchViewShowsNoExplanationWhenASurveyIsInstalled() {
         seedSessionUser("warning.user");
         presence.installed = true;
@@ -284,7 +284,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 BR-077: subject search stays usable while its explanation is shown. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void searchViewKeepsItsGridWhileExplaining() {
         seedSessionUser("warning.user");
         presence.installed = false;
@@ -299,7 +299,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 BR-076: repeated entries neither stack explanations nor keep a stale one. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void searchViewExplanationIsReplacedNotStacked() {
         seedSessionUser("warning.user");
         SearchView view = CDI.current().select(SearchView.class).get();
@@ -319,7 +319,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 step 5: with no survey installed, subject registration explains its empty state. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void registerViewExplainsItsEmptyStateWhenNoSurveyIsInstalled() {
         seedSessionUser("warning.user");
         presence.installed = false;
@@ -334,7 +334,7 @@ class MissingSurveyWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-019 A1: with a survey installed, subject registration shows no explanation. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void registerViewShowsNoExplanationWhenASurveyIsInstalled() {
         seedSessionUser("warning.user");
         presence.installed = true;

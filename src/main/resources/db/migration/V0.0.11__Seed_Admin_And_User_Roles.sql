@@ -12,10 +12,10 @@
 --------------------------------
 -- Seed database role grants for the dev accounts created in
 -- V0.0.3__POPULATE_DEV_DATA.sql, so both have a working role under
--- elicit.authorization.mode=DATABASE. Looked up by username rather than a
+-- survey.authorization.mode=DATABASE. Looked up by username rather than a
 -- hardcoded id so this stays correct regardless of sequence state. Has no
 -- effect on OIDC-mode deployments -- the augmentor only consults these rows
--- when elicit.authorization.mode=DATABASE.
+-- when survey.authorization.mode=DATABASE.
 --------------------------------
 INSERT INTO survey.user_roles(user_id, role_name)
 SELECT id, 'elicit_admin' FROM survey.users WHERE username = 'admin';

@@ -11,9 +11,9 @@
 
 ## Preconditions
 
-- The administrator is signed in to the console and holds the `elicit_admin` role (UC-001).
+- The administrator is signed in to the console and holds the `survey_admin` role (UC-001).
 - At least one survey is installed (UC-014 or UC-018).
-- The Survey application is reachable at `elicit.survey.url` (UC-025 lists it).
+- The Survey application is reachable at `survey.url` (UC-025 lists it).
 
 ## Main Success Scenario
 
@@ -86,7 +86,7 @@ The name must match `^[a-z_][a-z0-9_]{0,62}$` and may not be `survey`, `surveyre
 
 ### BR-117: The rename is Survey's to do
 
-The console never touches a reporting schema itself: it connects as `surveyadmin_user`, which owns none of them, and the schema's name lives on the survey row that Survey's build maintains. The console shows the name and relays the request; Survey validates, renames and records in one transaction.
+The console never touches a reporting schema itself: it connects as `survey_db_admin`, which owns none of them, and the schema's name lives on the survey row that Survey's build maintains. The console shows the name and relays the request; Survey validates, renames and records in one transaction.
 
 ### BR-119: The list fits a laptop window
 

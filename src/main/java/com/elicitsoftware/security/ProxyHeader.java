@@ -22,7 +22,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 import java.util.Optional;
 
 /**
- * Sign-in through a trusted proxy (UC-033): {@code ELICIT_AUTH_HEADER} names the header a site's
+ * Sign-in through a trusted proxy (UC-033): {@code SURVEY_AUTH_HEADER} names the header a site's
  * gatekeeper sets to the signed-in username, {@code X-Forwarded-User} for example. Off unless it is
  * named (BR-197).
  */
@@ -30,7 +30,7 @@ import java.util.Optional;
 public class ProxyHeader {
 
     /** The environment variable the packaged configuration reads the setting from. */
-    public static final String VARIABLE = "ELICIT_AUTH_HEADER";
+    public static final String VARIABLE = "SURVEY_AUTH_HEADER";
 
     /** The identity attribute recording how a session signed in. */
     public static final String SIGN_IN_ATTRIBUTE = "signIn";
@@ -43,10 +43,10 @@ public class ProxyHeader {
      */
     public static final String SIGNED_OUT_COOKIE = "elicit-signed-out";
 
-    @ConfigProperty(name = "elicit.auth.header")
+    @ConfigProperty(name = "survey.auth.header")
     Optional<String> configured;
 
-    @ConfigProperty(name = "elicit.auth.logout-url")
+    @ConfigProperty(name = "survey.auth.logout-url")
     Optional<String> logoutUrl;
 
     @Inject
@@ -58,7 +58,7 @@ public class ProxyHeader {
     /**
      * Whether sign-in comes from the proxy's header.
      *
-     * @return {@code true} when {@code ELICIT_AUTH_HEADER} names a header
+     * @return {@code true} when {@code SURVEY_AUTH_HEADER} names a header
      */
     public boolean isEnabled() {
         return name().isPresent();
@@ -98,11 +98,11 @@ public class ProxyHeader {
                     + "and does not use the identity provider.", VARIABLE, header, trustedProxies.entries());
             if (isTrustTooBroad()) {
                 Log.warnf("%s is set but the trusted proxies are still the default (loopback and every private "
-                        + "range): any machine there can name a user. Set ELICIT_TRUSTED_PROXIES to the proxy.", VARIABLE);
+                        + "range): any machine there can name a user. Set SURVEY_TRUSTED_PROXIES to the proxy.", VARIABLE);
             }
             if (!authorizationMode.isDatabaseMode()) {
-                Log.warnf("%s is set but elicit.authorization.mode is OIDC: the header carries no role, so nobody "
-                        + "signed in through it receives one. Set ELICIT_AUTHORIZATION=DATABASE.", VARIABLE);
+                Log.warnf("%s is set but survey.authorization.mode is OIDC: the header carries no role, so nobody "
+                        + "signed in through it receives one. Set SURVEY_AUTHORIZATION=DATABASE.", VARIABLE);
             }
         });
     }

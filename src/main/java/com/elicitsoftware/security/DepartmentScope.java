@@ -85,7 +85,7 @@ public class DepartmentScope {
      * The refusal is of the whole request, before any record of it is read.
      *
      * @throws ForbiddenException when the principal has no active import client record, or its
-     *         identity lacks {@code elicit_importer} or carries a console role beside it
+     *         identity lacks {@code survey_importer} or carries a console role beside it
      */
     @Transactional
     public void requireImportClient() {

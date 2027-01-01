@@ -200,7 +200,7 @@ class SurveyDefinitionImportServiceUnitTest {
 
     @Test
     void given_aCompleteFile_when_imported_then_everyRecordIsInstalledAndCounted() {
-        SurveyDefinitionImportService.ImportResult result = service.importFromFile(fullFile(), "fhhs.elicit");
+        SurveyDefinitionImportService.ImportResult result = service.importFromFile(fullFile(), "fhhs.esurvey");
 
         assertTrue(result.isSuccess(), String.valueOf(result.getErrors()));
         assertEquals(List.of(), result.getErrors());
@@ -214,7 +214,7 @@ class SurveyDefinitionImportServiceUnitTest {
         assertEquals(((Number) insertInto("surveys").param(1)).longValue(), args[0]);
         assertEquals(UUID.fromString(SURVEY_KEY), args[1]);
         assertEquals("IMPORT", args[2]);
-        assertEquals("fhhs.elicit", args[3]);
+        assertEquals("fhhs.esurvey", args[3]);
         assertEquals(result.getCounts().toString(), args[4]);
         assertEquals(OffsetDateTime.parse(REVISION), args[5]);
     }

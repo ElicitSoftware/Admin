@@ -35,7 +35,7 @@ import java.util.Optional;
 public class BuildInfo {
 
 
-    @ConfigProperty(name = "quarkus.application.name", defaultValue = "elicit-admin")
+    @ConfigProperty(name = "quarkus.application.name", defaultValue = "survey-admin")
     String applicationName;
 
     @ConfigProperty(name = "quarkus.application.version")
@@ -59,7 +59,7 @@ public class BuildInfo {
     /**
      * Returns {@code quarkus.application.name}.
      *
-     * @return the application name, {@code elicit-admin} by default
+     * @return the application name, {@code survey-admin} by default
      */
     public String applicationName() {
         return applicationName;

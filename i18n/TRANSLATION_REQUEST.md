@@ -30,7 +30,7 @@ concise, gender-neutral language and the formal register where the language dist
 | subject / respondent | The person invited to take a survey (subject before, respondent once they answer) | Keep the distinction |
 | department | Organizational unit that owns subjects and templates | Translate consistently |
 | message template | Stored invitation or reminder email text | Translate consistently |
-| survey definition | The authored survey installed into this console (the `.elicit` file) | Translate consistently; "apply" installs or updates it |
+| survey definition | The authored survey installed into this console (the `.esurvey` file) | Translate consistently; "apply" installs or updates it |
 | role, administrator, user | Access levels | Translate consistently |
 | content language | A language a survey's own questions and options are published in, as opposed to the language of the console itself | Translate consistently; keep it distinct from the console's language |
 | base language | The language a survey's content is written in, and the one every untranslated string falls back to | Translate consistently |
@@ -171,7 +171,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `registerView.apiDoc.bulk.h` | 2. Bulk subject registration | Register subjects page (API instructions) · heading | 40 |  |
 | `registerView.apiDoc.requestBodyArray` | Request body example (array of subjects): | Register subjects page (API instructions) · heading | 60 |  |
 | `registerView.apiDoc.csvUpload.h` | 3. CSV file upload (REST API) | Register subjects page (API instructions) · heading | 40 |  |
-| `registerView.apiDoc.auth.importerRole` | Requires a Bearer token with the elicit_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page | Register subjects page (API instructions) · paragraph; role name and "Bearer" stay as written; Import Clients is the menu item mainLayout.nav.importClients | 160 |  |
+| `registerView.apiDoc.auth.importerRole` | Requires a Bearer token with the survey_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page | Register subjects page (API instructions) · paragraph; role name and "Bearer" stay as written; Import Clients is the menu item mainLayout.nav.importClients | 160 |  |
 | `registerView.apiDoc.requestBody` | Request body: | Register subjects page (API instructions) · heading | 20 |  |
 | `registerView.apiDoc.requestBodyFile` | Form field 'file' containing a CSV file with subject data | Register subjects page (API instructions) · paragraph; 'file' is the field name | 80 |  |
 | `registerView.apiDoc.csvFormat` | CSV file format: | Register subjects page (API instructions) · heading | 30 |  |
@@ -263,7 +263,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `editUserView.departments` | Departments | Edit user · multi-select label | 30 |  |
 | `editUserView.role` | Role | Edit user · dropdown label | 20 |  |
 | `editUserView.role.heading` | Database role assignment | Edit user · section heading | 40 |  |
-| `editUserView.role.info` | Sets this user's database role fallback. Choose the user's highest role; elicit_admin implies elicit_user. | Edit user · explanatory paragraph; elicit_admin and elicit_user are role identifiers, keep as written | 200 |  |
+| `editUserView.role.info` | Sets this user's database role fallback. Choose the user's highest role; survey_admin implies survey_user. | Edit user · explanatory paragraph; survey_admin and survey_user are role identifiers, keep as written | 200 |  |
 | `editUserView.saved` | User saved | Edit user · notification | 40 |  |
 | `editUserView.error.usernameRequired` | Username is required | Edit user · field error | 60 |  |
 | `editUserView.error.usernameLength` | Username must be 1-255 characters | Edit user · field error | 60 |  |
@@ -276,7 +276,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `editUserView.error.usernameExists` | A user with this username already exists. | Edit user · field error and notification | 80 |  |
 | `editUserView.error.usernameIsImportClient` | An import client has this name. A name is a user or an import client, never both. | Edit user · field error and notification | 120 |  |
 | `surveyDefinitionExportView.title` | Export survey definition | Export survey definition · heading | 40 |  |
-| `surveyDefinitionExportView.intro` | Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool. | Export survey definition · paragraph; "Apply Survey Definition" names a console screen, "Author" is a product name | 400 |  |
+| `surveyDefinitionExportView.intro` | Download a survey definition file (.esurvey) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool. | Export survey definition · paragraph; "Apply Survey Definition" names a console screen, "Author" is a product name | 400 |  |
 | `surveyDefinitionExportView.revisionNote` | Every download is a fresh revision of the definition as it stands right now. To roll one revision out to several sites, download once and distribute that file rather than exporting again at each site. | Export survey definition · paragraph | 300 |  |
 | `surveyDefinitionExportView.empty` | No survey is installed in this deployment, so there is nothing to export. | Export survey definition · paragraph shown when no survey is installed | 120 |  |
 | `surveyDefinitionExportView.grid.name` | Name | Export survey definition · grid column header | 20 |  |
@@ -328,8 +328,8 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `debugView.roles` | Roles: {0} | Debug page (diagnostics) · label | 40 | params: {0} = role list identical |
 | `debugView.authorizationMode` | Authorization Mode: {0} | Debug page (diagnostics) · label (where roles may come from) | 40 | params: {0} = OIDC or DATABASE, a setting value that stays as it is |
 | `debugView.roleSource` | Role Source: {0} | Debug page (diagnostics) · label | 40 | params: {0} = source name |
-| `debugView.hasAdminRole` | Has elicit_admin: {0} | Debug page (diagnostics) · label; elicit_admin is a technical role name, keep it | 40 | params: {0} = true/false |
-| `debugView.hasUserRole` | Has elicit_user: {0} | Debug page (diagnostics) · label; elicit_user is a technical role name, keep it | 40 | params: {0} = true/false |
+| `debugView.hasAdminRole` | Has survey_admin: {0} | Debug page (diagnostics) · label; survey_admin is a technical role name, keep it | 40 | params: {0} = true/false |
+| `debugView.hasUserRole` | Has survey_user: {0} | Debug page (diagnostics) · label; survey_user is a technical role name, keep it | 40 | params: {0} = true/false |
 | `debugView.idToken` | ID Token: {0} | Debug page (diagnostics) · label | 40 | params: {0} = masked token |
 | `debugView.idTokenUnavailable` | ID Token: Not available or resolvable | Debug page (diagnostics) · label | 60 |  |
 | `debugView.idTokenError` | ID Token Error: {0} | Debug page (diagnostics) · label | 60 | params: {0} = technical error text |
@@ -363,14 +363,14 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `paginationControls.nextPage` | Go to next page | Grid pager · accessible name of an icon button | 30 |  |
 | `paginationControls.previousPage` | Go to previous page | Grid pager · accessible name of an icon button | 30 |  |
 | `respondentImportView.title` | Import Respondent | Import respondent screen · heading | 30 |  |
-| `respondentImportView.intro` | Upload a respondent export file (.elicit) produced by the "Export" action on the Search Subjects grid to import that respondent into this instance. | Import respondent screen · paragraph; "Export" and "Search Subjects" name UI items | 200 |  |
+| `respondentImportView.intro` | Upload a respondent export file (.esurvey) produced by the "Export" action on the Search Subjects grid to import that respondent into this instance. | Import respondent screen · paragraph; "Export" and "Search Subjects" name UI items | 200 |  |
 | `respondentImportView.upload` | Upload | Import respondent screen · upload button | 15 |  |
 | `respondentImportView.importSuccessful` | Import Successful | Import respondent screen · result dialog title | 30 |  |
 | `respondentImportView.importFailed` | Import Failed | Import respondent screen · result dialog title | 30 |  |
 | `respondentImportView.recordsImported` | Records imported: {0} | Import respondent screen · result summary line | 40 | params: {0} = count |
 | `respondentImportView.errors` | Errors: | Import respondent screen · result summary heading | 15 |  |
 | `surveyDefinitionApplyView.title` | Apply Survey Definition | Apply survey definition screen · heading | 30 |  |
-| `surveyDefinitionApplyView.intro` | Upload a survey definition file (.elicit) exported from the Author tool. You do not need to say whether this is a new survey or a revision of one already here — the file identifies itself, and this instance works out which it is. | Apply survey definition screen · paragraph; Author is the product name of the authoring tool | 300 |  |
+| `surveyDefinitionApplyView.intro` | Upload a survey definition file (.esurvey) exported from the Author tool. You do not need to say whether this is a new survey or a revision of one already here — the file identifies itself, and this instance works out which it is. | Apply survey definition screen · paragraph; Author is the product name of the authoring tool | 300 |  |
 | `surveyDefinitionApplyView.revisionNote` | A revision older than the one already installed is refused. Reverting to an earlier revision is a database restore, not an upload. | Apply survey definition screen · paragraph | 200 |  |
 | `surveyDefinitionApplyView.upload` | Upload | Apply survey definition screen · upload button | 15 |  |
 | `surveyDefinitionApplyView.applyFailed` | Apply Failed | Apply survey definition screen · result dialog title | 30 |  |
@@ -383,10 +383,10 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `surveyDefinitionApplyView.errors` | Errors: | Apply survey definition screen · result summary heading | 15 |  |
 | `surveyDefinitionApplyView.siteServices` | Site services to map: | Apply Survey Definition result · heading over the site services still to be mapped; the apply succeeded | 60 |  |
 | `unauthorizedView.title` | Access Restricted | Access restricted screen · heading | 30 |  |
-| `unauthorizedView.message` | You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'elicit_user' or 'elicit_admin' role. | Access restricted screen · paragraph; elicit_user and elicit_admin are technical role names, keep them | 200 |  |
+| `unauthorizedView.message` | You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'survey_user' or 'survey_admin' role. | Access restricted screen · paragraph; survey_user and survey_admin are technical role names, keep them | 200 |  |
 | `unauthorizedView.logout` | Logout | Access restricted screen · button | 15 |  |
-| `usersView.info.databaseMode` | Departments are assigned through this interface. A user's role is assigned here too, on the Edit User screen, unless the identity provider supplies one (elicit_admin, elicit_user or elicit_importer), which then takes precedence. | Users screen · explanatory paragraph when roles are managed in the console unless the identity provider supplies one; elicit_admin, elicit_user and elicit_importer are role names, keep them untranslated | 240 |  |
-| `usersView.info.oidcMode` | Roles are assigned in the OpenID Connect (OIDC) identity provider: elicit_admin, elicit_user or elicit_importer. Departments are assigned through this interface. | Users screen · explanatory paragraph when roles come from the identity provider; elicit_admin, elicit_user and elicit_importer are role names, keep them untranslated | 200 |  |
+| `usersView.info.databaseMode` | Departments are assigned through this interface. A user's role is assigned here too, on the Edit User screen, unless the identity provider supplies one (survey_admin, survey_user or survey_importer), which then takes precedence. | Users screen · explanatory paragraph when roles are managed in the console unless the identity provider supplies one; survey_admin, survey_user and survey_importer are role names, keep them untranslated | 240 |  |
+| `usersView.info.oidcMode` | Roles are assigned in the OpenID Connect (OIDC) identity provider: survey_admin, survey_user or survey_importer. Departments are assigned through this interface. | Users screen · explanatory paragraph when roles come from the identity provider; survey_admin, survey_user and survey_importer are role names, keep them untranslated | 200 |  |
 | `usersView.grid.username` | Username | Users screen · grid column header | 15 |  |
 | `usersView.grid.firstName` | First Name | Users screen · grid column header | 15 |  |
 | `usersView.grid.lastName` | Last Name | Users screen · grid column header | 15 |  |
@@ -394,7 +394,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `usersView.grid.department` | Department | Users screen · grid column header | 20 |  |
 | `usersView.addUser` | Add User | Users screen · primary button | 20 |  |
 | `importClientsView.pageTitle` | Import clients | Import clients screen · browser tab title | 30 |  |
-| `importClientsView.info` | An import client is a system that registers subjects through the registration API. Enter the name its tokens carry and the departments it may register into. The elicit_importer role is assigned in the identity provider, and an import client has no access to this console. | Import clients screen · explanatory paragraph; elicit_importer is a role identifier, keep as written | 320 |  |
+| `importClientsView.info` | An import client is a system that registers subjects through the registration API. Enter the name its tokens carry and the departments it may register into. The survey_importer role is assigned in the identity provider, and an import client has no access to this console. | Import clients screen · explanatory paragraph; survey_importer is a role identifier, keep as written | 320 |  |
 | `importClientsView.grid.name` | Name | Import clients screen · grid column header | 15 |  |
 | `importClientsView.grid.description` | Description | Import clients screen · grid column header | 20 |  |
 | `importClientsView.grid.active` | Active | Import clients screen · grid column header | 15 |  |
@@ -449,8 +449,8 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `system.badge.present` | Present | System screens · status badge for a setting that is set | 12 |  |
 | `system.badge.absent` | Absent | System screens · status badge for a setting that is missing | 12 |  |
 | `system.milliseconds` | {0} ms | System screens · duration in milliseconds | 12 | params: {0} = number; identical where "ms" is the usual abbreviation |
-| `defaultAccountNotice.instruction.one` | The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that one seeded default account still exists | 400 | params: {0} = the quoted account name; keep Admin > Users and elicit.authorization.mode=DATABASE as they are |
-| `defaultAccountNotice.instruction.many` | The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that several seeded default accounts still exist | 400 | params: {0} = the quoted account names joined with common.listAnd; keep Admin > Users and elicit.authorization.mode=DATABASE as they are |
+| `defaultAccountNotice.instruction.one` | The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that one seeded default account still exists | 400 | params: {0} = the quoted account name; keep Admin > Users and survey.authorization.mode=DATABASE as they are |
+| `defaultAccountNotice.instruction.many` | The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value. | Console-wide banner · warning that several seeded default accounts still exist | 400 | params: {0} = the quoted account names joined with common.listAnd; keep Admin > Users and survey.authorization.mode=DATABASE as they are |
 | `defaultAccountNotice.openUsers` | Open Users | Console-wide banner · link to the Users screen | 20 |  |
 | `systemOverviewView.pageTitle` | System Overview | System overview · browser tab title | 40 |  |
 | `systemOverviewView.title` | System Overview | System overview · page heading | 40 |  |
@@ -491,8 +491,8 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemOverviewView.warning.noDepartment` | No department exists. Create one on the Departments screen before registering subjects. | System overview · outstanding setup item | 120 |  |
 | `systemOverviewView.warning.noMessageTemplate` | No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen. | System overview · outstanding setup item | 140 |  |
 | `systemOverviewView.warning.legacySetting` | The setting {0} is configured but no longer read; use {1} instead. | System overview · outstanding setup item | 120 | params: {0} = old property name, {1} = new property name |
-| `systemOverviewView.warning.revealTokensIgnored` | The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked. | System overview · outstanding setup item; keep the property name as written | 140 |  |
-| `systemOverviewView.warning.devServiceToken` | The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every ElicitSurvey service. | System overview · outstanding setup item; the command and the variable name stay | 220 |  |
+| `systemOverviewView.warning.revealTokensIgnored` | The setting survey.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked. | System overview · outstanding setup item; keep the property name as written | 140 |  |
+| `systemOverviewView.warning.devServiceToken` | The service token is the development value. Generate one for this site (openssl rand -hex 32) and set SURVEY_SERVICE_TOKEN to it on every ElicitSurvey service. | System overview · outstanding setup item; the command and the variable name stay | 220 |  |
 | `systemOverviewView.remedy.users` | Open Users | System overview · link after a setup item | 25 |  |
 | `systemOverviewView.remedy.applySurveyDefinition` | Apply a survey definition | System overview · link after a setup item | 30 |  |
 | `systemOverviewView.remedy.departments` | Open Departments | System overview · link after a setup item | 25 |  |
@@ -717,7 +717,7 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `systemEmailView.result.accepted` | accepted by {0}:{1} | System email page · the mail relay accepted a test email | 120 | params: {0} = relay host, {1} = relay port |
 | `systemEmailView.result.noAnswer` | no answer from {0}:{1} within {2} s | System email page · the mail relay did not answer a test email | 160 | params: {0} = relay host, {1} = relay port, {2} = seconds waited |
 | `systemConnectionsView.group.surveyApplication` | Survey application | System connections page · Dependency column | 40 |  |
-| `systemConnectionsView.source.surveyUrl` | elicit.survey.url (reporting schema rebuild) | System connections page · Source column; the setting name stays | 100 |  |
+| `systemConnectionsView.source.surveyUrl` | survey.url (reporting schema rebuild) | System connections page · Source column; the setting name stays | 100 |  |
 | `systemDatabaseView.module.survey` | Survey | System database page · Module column; the name of the Survey application | 30 | identical |
 | `systemDatabaseView.module.admin` | Admin | System database page · Module column; the name of the Admin application | 30 | identical |
 | `systemDatabaseView.module.fhhs` | Family History | System database page · Module column; the Family History report module | 40 |  |
@@ -725,9 +725,9 @@ Every row is one key in `translations.properties`. Return a file `translations_<
 | `searchView.status.notStarted` | Not Started | Search page · Status column | 30 |  |
 | `searchView.status.inProgress` | In Progress | Search page · Status column | 30 |  |
 | `searchView.status.finished` | Finished | Search page · Status column | 30 |  |
-| `reportingRebuild.disabled` | Reporting ETL is disabled (elicit.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
-| `serviceToken.notConfigured` | service token not configured (ELICIT_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
-| `serviceToken.refused` | the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
+| `reportingRebuild.disabled` | Reporting ETL is disabled (survey.etl.enabled=false) | Apply Survey Definition page · reason the reporting schema was not rebuilt; continues reportingRebuild.notRebuilt; the setting name stays | 160 |  |
+| `serviceToken.notConfigured` | service token not configured (SURVEY_SERVICE_TOKEN is not set) | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service was not made; continues reportingRebuild.notRebuilt; the variable name stays | 160 |  |
+| `serviceToken.refused` | the service refused the service token; SURVEY_SERVICE_TOKEN must have the same value on both services | Apply Survey Definition result, rename dialog, report error block · reason a call to another ElicitSurvey service failed; continues reportingRebuild.notRebuilt; the variable name stays | 200 |  |
 | `siteServices.unmapped` | Site service ''{0}'' is not mapped: set {1} ({2}) | Report error block, Connections result · why a report was not requested or an address not checked; the setting and variable names stay | 160 | params: {0} = service name, {1} = setting name, {2} = environment variable |
 | `siteServices.badMapping` | Site service ''{0}'' is mapped wrongly: {1} ({2}) must be an absolute http or https address with a host and no user information, query or fragment | Report error block, Connections result, Apply Survey Definition result · why a site service's configured address cannot be used; the setting and variable names, http and https stay | 240 | params: {0} = service name, {1} = setting name, {2} = environment variable |
 | `siteServices.malformed` | The address names a site service in a form that is not understood: write {0} followed by nothing or a path beginning with / | Report error block, Connections result · why an address that names a site service is refused | 180 | params: {0} = the form {service:<name>}, which stays |
@@ -916,7 +916,7 @@ registerView.apiDoc.requestBodyExample=Request body example:
 registerView.apiDoc.bulk.h=2. Bulk subject registration
 registerView.apiDoc.requestBodyArray=Request body example (array of subjects):
 registerView.apiDoc.csvUpload.h=3. CSV file upload (REST API)
-registerView.apiDoc.auth.importerRole=Requires a Bearer token with the elicit_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page
+registerView.apiDoc.auth.importerRole=Requires a Bearer token with the survey_importer role and no other ElicitSurvey role, for a client entered on the Import Clients page
 registerView.apiDoc.requestBody=Request body:
 registerView.apiDoc.requestBodyFile=Form field 'file' containing a CSV file with subject data
 registerView.apiDoc.csvFormat=CSV file format:
@@ -1016,7 +1016,7 @@ editUserView.active=Active
 editUserView.departments=Departments
 editUserView.role=Role
 editUserView.role.heading=Database role assignment
-editUserView.role.info=Sets this user's database role fallback. Choose the user's highest role; elicit_admin implies elicit_user.
+editUserView.role.info=Sets this user's database role fallback. Choose the user's highest role; survey_admin implies survey_user.
 editUserView.saved=User saved
 editUserView.error.usernameRequired=Username is required
 editUserView.error.usernameLength=Username must be 1-255 characters
@@ -1029,7 +1029,7 @@ editUserView.error.fixValidation=Please fix the validation errors before saving
 editUserView.error.usernameExists=A user with this username already exists.
 editUserView.error.usernameIsImportClient=An import client has this name. A name is a user or an import client, never both.
 surveyDefinitionExportView.title=Export survey definition
-surveyDefinitionExportView.intro=Download a survey definition file (.elicit) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool.
+surveyDefinitionExportView.intro=Download a survey definition file (.esurvey) for any survey installed here. The file carries the survey's structure only, never respondent data, and can be applied to another ElicitSurvey deployment through Apply Survey Definition or opened in the Author tool.
 surveyDefinitionExportView.revisionNote=Every download is a fresh revision of the definition as it stands right now. To roll one revision out to several sites, download once and distribute that file rather than exporting again at each site.
 surveyDefinitionExportView.empty=No survey is installed in this deployment, so there is nothing to export.
 surveyDefinitionExportView.grid.name=Name
@@ -1081,8 +1081,8 @@ debugView.isAnonymous=Is Anonymous: {0}
 debugView.roles=Roles: {0}
 debugView.authorizationMode=Authorization Mode: {0}
 debugView.roleSource=Role Source: {0}
-debugView.hasAdminRole=Has elicit_admin: {0}
-debugView.hasUserRole=Has elicit_user: {0}
+debugView.hasAdminRole=Has survey_admin: {0}
+debugView.hasUserRole=Has survey_user: {0}
 debugView.idToken=ID Token: {0}
 debugView.idTokenUnavailable=ID Token: Not available or resolvable
 debugView.idTokenError=ID Token Error: {0}
@@ -1116,14 +1116,14 @@ paginationControls.lastPage=Go to last page
 paginationControls.nextPage=Go to next page
 paginationControls.previousPage=Go to previous page
 respondentImportView.title=Import Respondent
-respondentImportView.intro=Upload a respondent export file (.elicit) produced by the "Export" action on the Search Subjects grid to import that respondent into this instance.
+respondentImportView.intro=Upload a respondent export file (.esurvey) produced by the "Export" action on the Search Subjects grid to import that respondent into this instance.
 respondentImportView.upload=Upload
 respondentImportView.importSuccessful=Import Successful
 respondentImportView.importFailed=Import Failed
 respondentImportView.recordsImported=Records imported: {0}
 respondentImportView.errors=Errors:
 surveyDefinitionApplyView.title=Apply Survey Definition
-surveyDefinitionApplyView.intro=Upload a survey definition file (.elicit) exported from the Author tool. You do not need to say whether this is a new survey or a revision of one already here — the file identifies itself, and this instance works out which it is.
+surveyDefinitionApplyView.intro=Upload a survey definition file (.esurvey) exported from the Author tool. You do not need to say whether this is a new survey or a revision of one already here — the file identifies itself, and this instance works out which it is.
 surveyDefinitionApplyView.revisionNote=A revision older than the one already installed is refused. Reverting to an earlier revision is a database restore, not an upload.
 surveyDefinitionApplyView.upload=Upload
 surveyDefinitionApplyView.applyFailed=Apply Failed
@@ -1136,10 +1136,10 @@ surveyDefinitionApplyView.countsHeader=created / versioned / unchanged / retired
 surveyDefinitionApplyView.errors=Errors:
 surveyDefinitionApplyView.siteServices=Site services to map:
 unauthorizedView.title=Access Restricted
-unauthorizedView.message=You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'elicit_user' or 'elicit_admin' role.
+unauthorizedView.message=You are authenticated but do not have the required permissions to access this application. Please contact your administrator to request access with the 'survey_user' or 'survey_admin' role.
 unauthorizedView.logout=Logout
-usersView.info.databaseMode=Departments are assigned through this interface. A user's role is assigned here too, on the Edit User screen, unless the identity provider supplies one (elicit_admin, elicit_user or elicit_importer), which then takes precedence.
-usersView.info.oidcMode=Roles are assigned in the OpenID Connect (OIDC) identity provider: elicit_admin, elicit_user or elicit_importer. Departments are assigned through this interface.
+usersView.info.databaseMode=Departments are assigned through this interface. A user's role is assigned here too, on the Edit User screen, unless the identity provider supplies one (survey_admin, survey_user or survey_importer), which then takes precedence.
+usersView.info.oidcMode=Roles are assigned in the OpenID Connect (OIDC) identity provider: survey_admin, survey_user or survey_importer. Departments are assigned through this interface.
 usersView.grid.username=Username
 usersView.grid.firstName=First Name
 usersView.grid.lastName=Last Name
@@ -1147,7 +1147,7 @@ usersView.grid.active=Active
 usersView.grid.department=Department
 usersView.addUser=Add User
 importClientsView.pageTitle=Import clients
-importClientsView.info=An import client is a system that registers subjects through the registration API. Enter the name its tokens carry and the departments it may register into. The elicit_importer role is assigned in the identity provider, and an import client has no access to this console.
+importClientsView.info=An import client is a system that registers subjects through the registration API. Enter the name its tokens carry and the departments it may register into. The survey_importer role is assigned in the identity provider, and an import client has no access to this console.
 importClientsView.grid.name=Name
 importClientsView.grid.description=Description
 importClientsView.grid.active=Active
@@ -1202,8 +1202,8 @@ system.badge.notChecked=Not checked
 system.badge.present=Present
 system.badge.absent=Absent
 system.milliseconds={0} ms
-defaultAccountNotice.instruction.one=The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
-defaultAccountNotice.instruction.many=The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when elicit.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
+defaultAccountNotice.instruction.one=The database migrations seeded the default account {0}. Rename it before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
+defaultAccountNotice.instruction.many=The database migrations seeded the default accounts {0}. Rename them before this deployment goes live: open Admin > Users and change the username, and when survey.authorization.mode=DATABASE rename the matching account in the identity provider to the same value.
 defaultAccountNotice.openUsers=Open Users
 systemOverviewView.pageTitle=System Overview
 systemOverviewView.title=System Overview
@@ -1244,8 +1244,8 @@ systemOverviewView.warning.noAccessCodeTemplate=No message template contains the
 systemOverviewView.warning.noDepartment=No department exists. Create one on the Departments screen before registering subjects.
 systemOverviewView.warning.noMessageTemplate=No message template exists, so registering a subject sends no invitation. Create one on the Message Templates screen.
 systemOverviewView.warning.legacySetting=The setting {0} is configured but no longer read; use {1} instead.
-systemOverviewView.warning.revealTokensIgnored=The setting elicit.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked.
-systemOverviewView.warning.devServiceToken=The service token is the development value. Generate one for this site (openssl rand -hex 32) and set ELICIT_SERVICE_TOKEN to it on every ElicitSurvey service.
+systemOverviewView.warning.revealTokensIgnored=The setting survey.debug.reveal-tokens is on but is honored only in development mode; tokens stay masked.
+systemOverviewView.warning.devServiceToken=The service token is the development value. Generate one for this site (openssl rand -hex 32) and set SURVEY_SERVICE_TOKEN to it on every ElicitSurvey service.
 systemOverviewView.remedy.users=Open Users
 systemOverviewView.remedy.applySurveyDefinition=Apply a survey definition
 systemOverviewView.remedy.departments=Open Departments
@@ -1470,7 +1470,7 @@ systemEmailView.result.noSender=no sender address is configured (quarkus.mailer.
 systemEmailView.result.accepted=accepted by {0}:{1}
 systemEmailView.result.noAnswer=no answer from {0}:{1} within {2} s
 systemConnectionsView.group.surveyApplication=Survey application
-systemConnectionsView.source.surveyUrl=elicit.survey.url (reporting schema rebuild)
+systemConnectionsView.source.surveyUrl=survey.url (reporting schema rebuild)
 systemDatabaseView.module.survey=Survey
 systemDatabaseView.module.admin=Admin
 systemDatabaseView.module.fhhs=Family History
@@ -1478,9 +1478,9 @@ system.build.unknown=unknown
 searchView.status.notStarted=Not Started
 searchView.status.inProgress=In Progress
 searchView.status.finished=Finished
-reportingRebuild.disabled=Reporting ETL is disabled (elicit.etl.enabled=false)
-serviceToken.notConfigured=service token not configured (ELICIT_SERVICE_TOKEN is not set)
-serviceToken.refused=the service refused the service token; ELICIT_SERVICE_TOKEN must have the same value on both services
+reportingRebuild.disabled=Reporting ETL is disabled (survey.etl.enabled=false)
+serviceToken.notConfigured=service token not configured (SURVEY_SERVICE_TOKEN is not set)
+serviceToken.refused=the service refused the service token; SURVEY_SERVICE_TOKEN must have the same value on both services
 siteServices.unmapped=Site service ''{0}'' is not mapped: set {1} ({2})
 siteServices.badMapping=Site service ''{0}'' is mapped wrongly: {1} ({2}) must be an absolute http or https address with a host and no user information, query or fragment
 siteServices.malformed=The address names a site service in a form that is not understood: write {0} followed by nothing or a path beginning with /

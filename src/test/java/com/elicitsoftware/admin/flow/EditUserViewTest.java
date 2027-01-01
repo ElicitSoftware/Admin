@@ -113,6 +113,6 @@ class EditUserViewTest extends QuarkusBrowserlessTest {
     void roleDropdownHiddenInOidcMode() {
         boolean visible = find(ComboBox.class, view).all().stream()
                 .anyMatch(box -> UI.getCurrent().getTranslation("editUserView.role").equals(box.getLabel()) && box.isVisible());
-        assertFalse(visible, "Role dropdown must not be visible when elicit.authorization.mode=OIDC");
+        assertFalse(visible, "Role dropdown must not be visible when survey.authorization.mode=OIDC");
     }
 }

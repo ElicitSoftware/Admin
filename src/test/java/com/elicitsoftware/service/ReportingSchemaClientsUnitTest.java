@@ -114,7 +114,7 @@ class ReportingSchemaClientsUnitTest {
     void given_surveysEtlIsDisabled_when_asked_then_theReasonIsInTheAdministratorsLanguage() {
         Outcome outcome = rebuild(StubHttpClient.answering(409, "{\"message\":\"ETL off\"}"));
         assertEquals(ReportingSchemaRebuildClient.Status.FAILED, outcome.status());
-        assertEquals("Reporting ETL is disabled (elicit.etl.enabled=false)", outcome.message());
+        assertEquals("Reporting ETL is disabled (survey.etl.enabled=false)", outcome.message());
     }
 
     @Test

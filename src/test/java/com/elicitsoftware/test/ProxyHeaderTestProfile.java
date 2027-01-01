@@ -28,8 +28,8 @@ public class ProxyHeaderTestProfile implements QuarkusTestProfile {
     @Override
     public Map<String, String> getConfigOverrides() {
         return Map.of(
-                "elicit.auth.header", HEADER,
-                "elicit.authorization.mode", "DATABASE");
+                "survey.auth.header", HEADER,
+                "survey.authorization.mode", "DATABASE");
     }
 
     /** The same, behind a gatekeeper with a sign-out address of its own (UC-033 BR-201). */
@@ -40,9 +40,9 @@ public class ProxyHeaderTestProfile implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
             return Map.of(
-                    "elicit.auth.header", HEADER,
-                    "elicit.authorization.mode", "DATABASE",
-                    "elicit.auth.logout-url", LOGOUT_URL);
+                    "survey.auth.header", HEADER,
+                    "survey.authorization.mode", "DATABASE",
+                    "survey.auth.logout-url", LOGOUT_URL);
         }
     }
 
@@ -51,8 +51,8 @@ public class ProxyHeaderTestProfile implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
             return Map.of(
-                    "elicit.auth.header", HEADER,
-                    "elicit.authorization.mode", "DATABASE",
+                    "survey.auth.header", HEADER,
+                    "survey.authorization.mode", "DATABASE",
                     "quarkus.http.proxy.trusted-proxies", "10.9.9.9");
         }
     }

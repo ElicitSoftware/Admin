@@ -339,7 +339,7 @@ public class MainLayout extends AppLayout implements AfterNavigationListener {
                 VaadinIcon.CHART.create());
         nav.addItem(searchLink, registerLink, participationLink);
         // Message Templates Button (Admin only)
-        if (identity.hasRole("elicit_admin")) {
+        if (identity.hasRole("survey_admin")) {
             SideNavItem adminSection = new SideNavItem(getTranslation("mainLayout.nav.admin"));
             adminSection.setPrefixComponent(VaadinIcon.COG.create());
             adminSection.addItem(new SideNavItem(getTranslation("mainLayout.nav.departments"), DepartmentsView.class,

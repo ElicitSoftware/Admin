@@ -36,7 +36,7 @@ import static org.hamcrest.Matchers.is;
  *
  * <p>Traceability: UC-001 (Authenticate and Access the Admin Console) and
  * UC-011/UC-008 — the respondent export endpoint is restricted to the
- * {@code elicit_admin} role. These tests use annotation-based OIDC mocking
+ * {@code survey_admin} role. These tests use annotation-based OIDC mocking
  * ({@link TestSecurity}) to assert the security pipeline enforces that role
  * without a live identity provider.</p>
  *
@@ -52,9 +52,9 @@ class RespondentExportSecurityTest {
     private static final String EXPORT_PATH = "/api/secured/respondent/export";
     private static final int NONEXISTENT_ID = 999999;
 
-    /** UC-001/UC-008: an elicit_admin reaches the resource (404 for a missing id, not 401/403). */
+    /** UC-001/UC-008: an survey_admin reaches the resource (404 for a missing id, not 401/403). */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void adminRoleIsAuthorized() {
         given()
             .queryParam("id", NONEXISTENT_ID)
@@ -65,7 +65,7 @@ class RespondentExportSecurityTest {
 
     /** UC-001/UC-008: an authenticated non-admin is forbidden (403). */
     @Test
-    @TestSecurity(user = "bob", roles = {"elicit_user"})
+    @TestSecurity(user = "bob", roles = {"survey_user"})
     void nonAdminRoleIsForbidden() {
         given()
             .queryParam("id", NONEXISTENT_ID)
@@ -117,7 +117,7 @@ class RespondentExportSecurityTest {
 
     /** BR-185: a respondent whose subject is in the administrator's department is exported. */
     @Test
-    @TestSecurity(user = SCOPED_ADMIN, roles = {"elicit_admin"})
+    @TestSecurity(user = SCOPED_ADMIN, roles = {"survey_admin"})
     void aRespondentInTheAdministratorsDepartmentIsExported() {
         String token = token();
         Department own = DepartmentFixtures.department(token + "O");
@@ -133,7 +133,7 @@ class RespondentExportSecurityTest {
 
     /** A4: one outside the administrator's departments reads exactly as one that does not exist. */
     @Test
-    @TestSecurity(user = SCOPED_ADMIN, roles = {"elicit_admin"})
+    @TestSecurity(user = SCOPED_ADMIN, roles = {"survey_admin"})
     void aRespondentInAnotherDepartmentIsNotFound() {
         String token = token();
         Department own = DepartmentFixtures.department(token + "O");
@@ -150,7 +150,7 @@ class RespondentExportSecurityTest {
 
     /** BR-185 with UC-002 BR-181: an auto-registered respondent has no department and is exported. */
     @Test
-    @TestSecurity(user = SCOPED_ADMIN, roles = {"elicit_admin"})
+    @TestSecurity(user = SCOPED_ADMIN, roles = {"survey_admin"})
     void anAutoRegisteredRespondentIsExported() {
         String token = token();
         Department own = DepartmentFixtures.department(token + "O");
@@ -166,7 +166,7 @@ class RespondentExportSecurityTest {
 
     /** BR-185: an administrator with no console record exports no respondent with a subject. */
     @Test
-    @TestSecurity(user = "export.scope.norecord", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.scope.norecord", roles = {"survey_admin"})
     void anAdministratorWithNoDepartmentExportsNoSubject() {
         String token = token();
         DepartmentFixtures.noConsoleRecord("export.scope.norecord");

@@ -14,26 +14,26 @@
 -- does before any module starts (installation manual, "The database"): the roles and the two
 -- empty schemas. No migration creates either, and none of the roles is a superuser (umbrella
 -- C-020), so from here on nothing in a test run holds more than the application does on a site:
--- Flyway migrates as elicit_owner and the application connects as surveyadmin_user
+-- Flyway migrates as survey_db_owner and the application connects as survey_db_admin
 -- (PostgresTestResource).
 CREATE ROLE dbowner WITH NOLOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION;
 CREATE ROLE dbuser WITH NOLOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION;
 
-CREATE ROLE elicit_owner WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
+CREATE ROLE survey_db_owner WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
     PASSWORD 'SURVEYPW';
-GRANT dbowner TO elicit_owner;
+GRANT dbowner TO survey_db_owner;
 
-CREATE ROLE survey_user WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
+CREATE ROLE survey_db_user WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
     PASSWORD 'SURVEYPW';
-GRANT dbuser TO survey_user;
+GRANT dbuser TO survey_db_user;
 
-CREATE ROLE surveyadmin_user WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
+CREATE ROLE survey_db_admin WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
     PASSWORD 'SAOWNERPW';
-GRANT dbuser TO surveyadmin_user;
+GRANT dbuser TO survey_db_admin;
 
-CREATE ROLE surveyreport_user WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
+CREATE ROLE survey_db_report WITH LOGIN NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION
     PASSWORD 'SRUSERPW';
-GRANT dbuser TO surveyreport_user;
+GRANT dbuser TO survey_db_report;
 
 GRANT CONNECT, CREATE ON DATABASE survey TO dbowner;
 GRANT CONNECT ON DATABASE survey TO dbuser;
@@ -41,12 +41,12 @@ GRANT CONNECT ON DATABASE survey TO dbuser;
 GRANT USAGE, CREATE ON SCHEMA public TO dbowner;
 GRANT USAGE ON SCHEMA public TO dbuser;
 
-CREATE SCHEMA survey AUTHORIZATION elicit_owner;
-GRANT USAGE ON SCHEMA survey TO survey_user;
-GRANT USAGE ON SCHEMA survey TO surveyadmin_user;
-GRANT USAGE ON SCHEMA survey TO surveyreport_user;
+CREATE SCHEMA survey AUTHORIZATION survey_db_owner;
+GRANT USAGE ON SCHEMA survey TO survey_db_user;
+GRANT USAGE ON SCHEMA survey TO survey_db_admin;
+GRANT USAGE ON SCHEMA survey TO survey_db_report;
 
-CREATE SCHEMA surveyreport AUTHORIZATION elicit_owner;
-GRANT USAGE ON SCHEMA surveyreport TO survey_user;
-GRANT USAGE ON SCHEMA surveyreport TO surveyadmin_user;
-GRANT USAGE ON SCHEMA surveyreport TO surveyreport_user;
+CREATE SCHEMA surveyreport AUTHORIZATION survey_db_owner;
+GRANT USAGE ON SCHEMA surveyreport TO survey_db_user;
+GRANT USAGE ON SCHEMA surveyreport TO survey_db_admin;
+GRANT USAGE ON SCHEMA surveyreport TO survey_db_report;

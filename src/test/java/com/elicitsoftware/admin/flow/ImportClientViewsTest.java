@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @QuarkusTest
 @QuarkusTestResource(PostgresTestResource.class)
-@TestSecurity(user = "uc032.tester", roles = "elicit_admin")
+@TestSecurity(user = "uc032.tester", roles = "survey_admin")
 class ImportClientViewsTest extends QuarkusBrowserlessTest {
 
     private static String token() {
@@ -127,7 +127,7 @@ class ImportClientViewsTest extends QuarkusBrowserlessTest {
         assertTrue(grid.getGenericDataView().getItems()
                 .anyMatch(client -> ("service-account-list-" + token).equals(client.getName())
                         && client.getDepartments().size() == 1));
-        assertTrue(find(Paragraph.class, view).single().getText().contains("elicit_importer"));
+        assertTrue(find(Paragraph.class, view).single().getText().contains("survey_importer"));
         assertEquals(UI.getCurrent().getTranslation("importClientsView.pageTitle"), view.getPageTitle());
     }
 

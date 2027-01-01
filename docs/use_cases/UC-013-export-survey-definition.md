@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator is signed in to the console, or presents a valid bearer token, and holds the `elicit_admin` role (UC-001).
+- The administrator is signed in to the console, or presents a valid bearer token, and holds the `survey_admin` role (UC-001).
 - A survey with the requested identifier exists.
 
 ## Main Success Scenario
@@ -71,11 +71,11 @@ Each export produces a fresh revision, including a re-export of a survey that wa
 
 ### BR-080: Export is an administrator's action in the console as well as the API
 
-The console offers Export Survey Definition only to administrators, in the same Admin section as Apply Survey Definition; other users neither see the entry nor can open it directly. The gate is the same `elicit_admin` role that guards the integration endpoint, so the two routes never disagree about who may take a definition out of a deployment.
+The console offers Export Survey Definition only to administrators, in the same Admin section as Apply Survey Definition; other users neither see the entry nor can open it directly. The gate is the same `survey_admin` role that guards the integration endpoint, so the two routes never disagree about who may take a definition out of a deployment.
 
 ### BR-081: A downloaded file is named for its survey and revision
 
-A file downloaded from the console is named the way the Author tool names its own exports: the survey name with characters unsafe for a file system replaced, then the revision to the minute, then `.elicit`. Files from either tool therefore identify themselves and sort chronologically side by side.
+A file downloaded from the console is named the way the Author tool names its own exports: the survey name with characters unsafe for a file system replaced, then the revision to the minute, then `.esurvey`. Files from either tool therefore identify themselves and sort chronologically side by side.
 
 ### BR-182: Header values stay on one line
 

@@ -50,19 +50,19 @@ const OUT = process.env.MANUAL_IMAGES
 /**
  * The survey the figures install, and the finished respondents figure 15 needs. Both come from
  * `fixtures/`, so the capture depends on nothing outside this repository. MANUAL_SURVEY_DEFINITION
- * points it at another definition — `../../../../FHHS/family-history-survey.elicit` in an umbrella
+ * points it at another definition — `../../../../FHHS/family-history-survey.esurvey` in an umbrella
  * checkout — but then the respondent fixtures no longer match it and figure 15 falls back to
  * whatever the deployment already has.
  */
 const FIXTURES = path.resolve(import.meta.dirname, 'fixtures');
 const DEFINITION = process.env.MANUAL_SURVEY_DEFINITION
   ? path.resolve(process.env.MANUAL_SURVEY_DEFINITION)
-  : path.join(FIXTURES, 'household-survey.elicit');
+  : path.join(FIXTURES, 'household-survey.esurvey');
 /** Three respondents who finished the fixture survey, exported from the multi-site e2e run. */
 const RESPONDENT_FIXTURES = [
-  'respondent-marcus-bell.elicit',
-  'respondent-nadia-okafor.elicit',
-  'respondent-theo-lindqvist.elicit',
+  'respondent-marcus-bell.esurvey',
+  'respondent-nadia-okafor.esurvey',
+  'respondent-theo-lindqvist.esurvey',
 ].map((name) => path.join(FIXTURES, name));
 
 /**
@@ -125,9 +125,9 @@ const DEPARTMENT = {
   name: 'Manual Clinic',
   code: 'MANUAL',
   // EditDepartmentView validates this with Vaadin's EmailValidator, which rejects a bare host
-  // such as elicit@localhost and leaves "Create department" disabled. Same domain as the
+  // such as survey@localhost and leaves "Create department" disabled. Same domain as the
   // subject fixture below.
-  fromEmail: 'elicit@example.org',
+  fromEmail: 'survey@example.org',
   // Required by EditDepartmentView: the id of the template sent on registration. The template
   // created below is the first one on a fresh database, so it is id 1.
   defaultMessageId: '1',
@@ -135,8 +135,8 @@ const DEPARTMENT = {
 
 /** One non-default account per console role (UC-008, UC-016). */
 const ACCOUNTS = [
-  { username: 'manual.admin', firstName: 'Avery', lastName: 'Stone', role: 'elicit_admin' },
-  { username: 'manual.user', firstName: 'Robin', lastName: 'Patel', role: 'elicit_user' },
+  { username: 'manual.admin', firstName: 'Avery', lastName: 'Stone', role: 'survey_admin' },
+  { username: 'manual.user', firstName: 'Robin', lastName: 'Patel', role: 'survey_user' },
 ];
 
 /**
@@ -472,7 +472,7 @@ async function captureCsvImport() {
   const departmentId = process.env.MANUAL_DEPARTMENT_ID || '1';
   // UC-003 BR-175: every row names its survey, by the ID the department screen shows.
   const surveyId = surveyIdOnDepartment ?? process.env.MANUAL_SURVEY_ID ?? '1';
-  const csv = path.join(os.tmpdir(), 'elicit-manual-subjects.csv');
+  const csv = path.join(os.tmpdir(), 'esurvey-manual-subjects.csv');
   await writeFile(csv, [
     '# surveyId,departmentId,xid,firstName,lastName,middleName,dob,email,phone',
     `${surveyId},${departmentId},MRN0101,Jordan,Reyes,,1984-03-12,jordan.reyes@example.org,734-555-0101`,
@@ -668,7 +668,7 @@ async function ensureUsers() {
       await pause(300);
     }
     await multiCombo('Departments', DEPARTMENT.name);
-    // The Database role assignment section only exists when elicit.authorization.mode=DATABASE;
+    // The Database role assignment section only exists when survey.authorization.mode=DATABASE;
     // under the compose stack's default (OIDC) roles come from the identity provider instead.
     if (await host('Role').isVisible().catch(() => false)) {
       await combo('Role', account.role);
