@@ -60,7 +60,7 @@ public class RequiredConfigCheck {
                     "systemOverviewView.setting.oidcSecret"),
             new Required("quarkus.mailer.from", "quarkus.mailer.from",
                     "systemOverviewView.setting.mailerFrom"),
-            new Required("elicit.service.token", "SURVEY_SERVICE_TOKEN",
+            new Required("survey.service.token", "SURVEY_SERVICE_TOKEN",
                     "systemOverviewView.setting.serviceToken"));
 
     private static final List<LegacySetting> LEGACY = List.of(

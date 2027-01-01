@@ -132,7 +132,7 @@ The definition is committed before Survey is asked, and a reporting schema that 
 
 ### BR-159: Calls to Survey carry the service token
 
-Survey answers its `/api` paths only to a caller that presents the deployment's service token. Every request this console sends there -- the rebuild of this use case and the rename of UC-030 -- carries it as `Authorization: Bearer <token>`, read from `elicit.service.token` (environment `SURVEY_SERVICE_TOKEN`). The token is never placed in an address, and neither request follows a redirect. It appears in no log line, no result line, no trace and on no screen (NFR-024); the System pages say only whether it is set.
+Survey answers its `/api` paths only to a caller that presents the deployment's service token. Every request this console sends there -- the rebuild of this use case and the rename of UC-030 -- carries it as `Authorization: Bearer <token>`, read from `survey.service.token` (environment `SURVEY_SERVICE_TOKEN`). The token is never placed in an address, and neither request follows a redirect. It appears in no log line, no result line, no trace and on no screen (NFR-024); the System pages say only whether it is set.
 
 ### BR-160: The service token goes only to addresses the configuration names
 

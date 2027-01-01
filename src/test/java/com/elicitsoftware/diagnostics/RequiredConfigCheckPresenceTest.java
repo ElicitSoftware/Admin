@@ -44,7 +44,7 @@ class RequiredConfigCheckPresenceTest {
                         "client secret registered with the identity provider", false),
                 new RequiredSetting("quarkus.mailer.from", "quarkus.mailer.from",
                         "sender address of every invitation and reminder", false),
-                new RequiredSetting("elicit.service.token", "SURVEY_SERVICE_TOKEN",
+                new RequiredSetting("survey.service.token", "SURVEY_SERVICE_TOKEN",
                         "service token the ElicitSurvey services authenticate their calls to each other with", false)),
                 settings);
     }
