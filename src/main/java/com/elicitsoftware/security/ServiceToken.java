@@ -57,7 +57,7 @@ public class ServiceToken {
      * The value the platform's compose files and the development profile carry, so that a
      * checkout runs with no setup. It is public knowledge and protects nothing at a real site.
      */
-    public static final String DEVELOPMENT_VALUE = "elicit-dev-service-token-not-for-a-real-site";
+    public static final String DEVELOPMENT_VALUE = "survey-dev-service-token-not-for-a-real-site";
 
     /** What a caller reports, in the log, when it has no token to send. */
     public static final String NOT_CONFIGURED = "service token not configured";

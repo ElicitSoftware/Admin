@@ -68,7 +68,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         view.buildInfo = new BuildInfo() {
             @Override
             public String applicationName() {
-                return "elicit-admin";
+                return "survey-admin";
             }
 
             @Override
@@ -181,7 +181,7 @@ class SystemOverviewViewUnitTest extends PlainSmallViewTestSupport {
         assertEquals(List.of(t("systemOverviewView.row.application"), t("systemOverviewView.row.version"),
                 t("systemOverviewView.row.built"), t("systemOverviewView.row.profile"),
                 t("systemOverviewView.row.started"), t("systemOverviewView.row.uptime")), column(build, 0));
-        assertEquals(List.of("elicit-admin", "3.1.0", "2026-10-01T10:00:00Z", "prod, kc", "2026-10-20T08:00:00Z",
+        assertEquals(List.of("survey-admin", "3.1.0", "2026-10-01T10:00:00Z", "prod, kc", "2026-10-20T08:00:00Z",
                 t("systemOverviewView.uptime.minutes", "5", "7")), column(build, 1));
     }
 

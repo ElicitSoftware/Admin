@@ -78,14 +78,14 @@ class SiteServicesTest {
     @Test
     void br206_theMappedAddressWithoutItsTrailingSlashIsFollowedByTheRest() {
         SiteServices services = mapping(Map.of(
-                "survey.services.fhhs.url", " http://elicit-fhhs:8080/ ",
+                "survey.services.fhhs.url", " http://survey-fhhs:8080/ ",
                 "survey.services.prefixed.url", "https://reports.example.org/fhhs//"));
 
-        assertEquals(Optional.of("http://elicit-fhhs:8080/proband/report"), services.resolve("{service:fhhs}/proband/report"));
+        assertEquals(Optional.of("http://survey-fhhs:8080/proband/report"), services.resolve("{service:fhhs}/proband/report"));
         assertEquals(Optional.of("https://reports.example.org/fhhs/proband/report"),
                 services.resolve("{service:prefixed}/proband/report"));
-        assertEquals(Optional.of("http://elicit-fhhs:8080"), services.resolve("{service:fhhs}"));
-        assertEquals(Optional.of("http://elicit-fhhs:8080/familyhistory/generate/{respondentId}"),
+        assertEquals(Optional.of("http://survey-fhhs:8080"), services.resolve("{service:fhhs}"));
+        assertEquals(Optional.of("http://survey-fhhs:8080/familyhistory/generate/{respondentId}"),
                 services.resolve("{service:fhhs}/familyhistory/generate/{respondentId}"), "the rest is kept as written");
         assertEquals(Optional.empty(), services.resolve("http://elsewhere/report"), "a full address is not this class's");
     }

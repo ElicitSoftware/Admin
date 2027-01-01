@@ -125,9 +125,9 @@ const DEPARTMENT = {
   name: 'Manual Clinic',
   code: 'MANUAL',
   // EditDepartmentView validates this with Vaadin's EmailValidator, which rejects a bare host
-  // such as elicit@localhost and leaves "Create department" disabled. Same domain as the
+  // such as survey@localhost and leaves "Create department" disabled. Same domain as the
   // subject fixture below.
-  fromEmail: 'elicit@example.org',
+  fromEmail: 'survey@example.org',
   // Required by EditDepartmentView: the id of the template sent on registration. The template
   // created below is the first one on a fresh database, so it is id 1.
   defaultMessageId: '1',
@@ -472,7 +472,7 @@ async function captureCsvImport() {
   const departmentId = process.env.MANUAL_DEPARTMENT_ID || '1';
   // UC-003 BR-175: every row names its survey, by the ID the department screen shows.
   const surveyId = surveyIdOnDepartment ?? process.env.MANUAL_SURVEY_ID ?? '1';
-  const csv = path.join(os.tmpdir(), 'elicit-manual-subjects.csv');
+  const csv = path.join(os.tmpdir(), 'esurvey-manual-subjects.csv');
   await writeFile(csv, [
     '# surveyId,departmentId,xid,firstName,lastName,middleName,dob,email,phone',
     `${surveyId},${departmentId},MRN0101,Jordan,Reyes,,1984-03-12,jordan.reyes@example.org,734-555-0101`,

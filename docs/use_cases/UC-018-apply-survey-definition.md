@@ -144,7 +144,7 @@ When no token is configured the console sends no request that would have carried
 
 ### BR-162: The service token is checked at start
 
-A token that is set but shorter than 32 characters stops the start, with a message that names `SURVEY_SERVICE_TOKEN` and the length required and gives neither the value nor its length. A token that is not set, or blank, does not stop the start: the console logs one WARN naming the variable and reports not ready on `/q/health/ready` through a check named `service-token`, with the reason "SURVEY_SERVICE_TOKEN is not set". A token equal to the development value the compose stack supplies (`elicit-dev-service-token-not-for-a-real-site`) is logged at WARN at start and listed as outstanding setup work (UC-020 BR-163).
+A token that is set but shorter than 32 characters stops the start, with a message that names `SURVEY_SERVICE_TOKEN` and the length required and gives neither the value nor its length. A token that is not set, or blank, does not stop the start: the console logs one WARN naming the variable and reports not ready on `/q/health/ready` through a check named `service-token`, with the reason "SURVEY_SERVICE_TOKEN is not set". A token equal to the development value the compose stack supplies (`survey-dev-service-token-not-for-a-real-site`) is logged at WARN at start and listed as outstanding setup work (UC-020 BR-163).
 
 ### BR-134: A post-survey action carries its method and whether it sends the External ID
 

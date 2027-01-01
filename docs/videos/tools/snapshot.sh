@@ -3,7 +3,7 @@
 # without recording those before it: snapshot.sh save|restore <name> [folder]
 # A video starts where the one before it ended; record.sh saves a snapshot after each.
 set -e
-PROJECT="${COMPOSE_PROJECT_NAME:-elicit-videos}"
+PROJECT="${COMPOSE_PROJECT_NAME:-esurvey-videos}"
 ACTION="$1"; NAME="$2"; FOLDER="${3:-$(dirname "$0")/../work/snapshots}"
 [ -n "$NAME" ] || { echo "usage: snapshot.sh save|restore <name> [folder]" >&2; exit 2; }
 mkdir -p "$FOLDER"

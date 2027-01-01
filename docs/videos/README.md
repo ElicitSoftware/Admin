@@ -44,8 +44,8 @@ into `survey` and `admin` (the two commented mounts and `i18n.file.system.path` 
 
 ```bash
 export RELEASE_TAG=latest SURVEY_AUTHORIZATION=DATABASE
-docker compose -p elicit-videos down -v                 # a new installation
-docker compose -p elicit-videos up -d db keycloak survey admin mailpit pedigree
+docker compose -p esurvey-videos down -v                 # a new installation
+docker compose -p esurvey-videos up -d db keycloak survey admin mailpit pedigree
 ```
 
 `DATABASE` authorization is what puts the Role field on the Edit User screen (video 5). The stack

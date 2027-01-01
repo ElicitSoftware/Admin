@@ -29,13 +29,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class ConnectionChecksSiteServiceTest {
 
     private static final SiteServices FHHS_MAPPED = new SiteServices(setting -> Optional.ofNullable(
-            Map.of("survey.services.fhhs.url", "http://elicit-fhhs:8080/").get(setting)));
+            Map.of("survey.services.fhhs.url", "http://survey-fhhs:8080/").get(setting)));
 
     @Test
     void br208_aMappedServiceIsShownAtItsResolvedAddress() {
-        assertEquals("http://elicit-fhhs:8080/proband/report",
+        assertEquals("http://survey-fhhs:8080/proband/report",
                 ConnectionChecks.reportAddress("http://survey:8080", "{service:fhhs}/proband/report", FHHS_MAPPED));
-        assertEquals(Optional.of("http://elicit-fhhs:8080/familyhistory/generate"),
+        assertEquals(Optional.of("http://survey-fhhs:8080/familyhistory/generate"),
                 ConnectionChecks.siteAddress("{service:fhhs}/familyhistory/generate", FHHS_MAPPED), "a post-survey action");
         assertEquals("http://survey:8080/api/reports/respondent-summary",
                 ConnectionChecks.reportAddress("http://survey:8080", "/api/reports/respondent-summary", FHHS_MAPPED),
