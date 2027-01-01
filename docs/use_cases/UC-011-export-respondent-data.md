@@ -5,7 +5,7 @@
 **Use Case ID:** UC-011
 **Use Case Name:** Export Respondent Data
 **Primary Actor:** Survey Administrator
-**Goal:** Export a single respondent's complete survey response data as a portable file for backup or transfer to another Elicit instance.
+**Goal:** Export a single respondent's complete survey response data as a portable file for backup or transfer to another ElicitSurvey instance.
 **Status:** Implemented
 
 ## Preconditions

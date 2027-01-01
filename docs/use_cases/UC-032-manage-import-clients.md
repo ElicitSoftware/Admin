@@ -11,7 +11,7 @@
 ## Preconditions
 
 - The administrator is authenticated and holds the `elicit_admin` role (UC-001).
-- The client exists in the identity provider and holds the `elicit_importer` role there and no other Elicit role.
+- The client exists in the identity provider and holds the `elicit_importer` role there and no other ElicitSurvey role.
 
 ## Main Success Scenario
 

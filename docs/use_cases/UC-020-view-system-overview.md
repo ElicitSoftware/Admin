@@ -70,7 +70,7 @@ Setup warnings and summaries are re-established each time the screen is opened, 
 
 ### BR-163: The development service token is setup work
 
-The compose stack supplies a well-known service token so that an evaluation starts with no setup. A console whose token equals that value lists it among the outstanding setup work, in the manner of the seeded accounts (UC-021), telling the operator to generate a value for the site and give it to every Elicit service; the item names the variable, never the value.
+The compose stack supplies a well-known service token so that an evaluation starts with no setup. A console whose token equals that value lists it among the outstanding setup work, in the manner of the seeded accounts (UC-021), telling the operator to generate a value for the site and give it to every ElicitSurvey service; the item names the variable, never the value.
 
 ### BR-084: Configuration is shown, not edited
 

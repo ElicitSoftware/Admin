@@ -1,10 +1,10 @@
-# Entity Model — Elicit Admin
+# Entity Model — ElicitSurvey Admin
 
 This model is recovered from the Flyway migrations under
 `src/main/resources/db/migration` and the JPA/Panache entities under
 `com.elicitsoftware.model`. All tables live in the shared `survey` schema.
 
-Elicit Admin is one module of a multi-module platform. Some entities are
+ElicitSurvey Admin is one module of a multi-module platform. Some entities are
 **owned** by the Admin module (created by its migrations: departments, subjects,
 messages, message types, message templates, users, user roles, import clients, and the
 user/department, user/survey and import client/department associations). Others — **SURVEY**,

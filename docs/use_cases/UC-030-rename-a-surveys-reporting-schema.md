@@ -19,7 +19,7 @@
 
 1. The administrator opens Export Survey Definition in the console's Admin section, which lists every installed survey (UC-013). Beside each survey the list shows the name of its reporting schema, read from `survey.surveys.report_schema`, and a Rename action.
 2. The administrator chooses Rename for a survey.
-3. The system opens a dialog naming the survey and its current schema, with a field for the new name and a warning: queries and BI connections outside Elicit that name the old schema stop working, while nothing inside Elicit is affected because every module reads the name from the survey.
+3. The system opens a dialog naming the survey and its current schema, with a field for the new name and a warning: queries and BI connections outside ElicitSurvey that name the old schema stop working, while nothing inside ElicitSurvey is affected because every module reads the name from the survey.
 4. The administrator types the new name.
 5. The system checks the name as it is typed (BR-116), showing in the field why a name is not acceptable.
 6. The administrator confirms an acceptable name.
@@ -94,7 +94,7 @@ The Export Survey Definition list is seven columns wide, and the survey key alon
 
 ### BR-118: The warning is about the outside
 
-Inside Elicit a rename takes effect everywhere at once, because nothing hard-codes a survey schema's name. What breaks is a query, a saved report or a BI connection outside Elicit that names the old schema. The dialog says so before the administrator confirms, and the name is shown in the list afterwards so it can be passed on.
+Inside ElicitSurvey a rename takes effect everywhere at once, because nothing hard-codes a survey schema's name. What breaks is a query, a saved report or a BI connection outside ElicitSurvey that names the old schema. The dialog says so before the administrator confirms, and the name is shown in the list afterwards so it can be passed on.
 
 ---
 

@@ -65,7 +65,7 @@ Each asset is reported individually, because a partial mount (metadata and color
 
 ### BR-184: Logos are reported by their configured names
 
-The horizontal logo, the icon and the favicon are looked for under the names the mounted `brand-config.json` gives them (umbrella UC-014 BR-008), and each falls back on its own to the default brand's file. A named file the mount lacks is a warning, and so is a mounted favicon with no mounted icon (umbrella UC-014 BR-009), because the header would show the Elicit mark beside the site's favicon.
+The horizontal logo, the icon and the favicon are looked for under the names the mounted `brand-config.json` gives them (umbrella UC-014 BR-008), and each falls back on its own to the default brand's file. A named file the mount lacks is a warning, and so is a mounted favicon with no mounted icon (umbrella UC-014 BR-009), because the header would show the ElicitSurvey mark beside the site's favicon.
 
 ### BR-092: Reload is explicit
 

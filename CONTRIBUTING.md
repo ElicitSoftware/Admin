@@ -1,6 +1,6 @@
-# Contributing to Elicit Admin
+# Contributing to ElicitSurvey Admin
 
-Thank you for your interest in contributing to Elicit Admin! This document provides guidelines and standards for contributing to the project.
+Thank you for your interest in contributing to ElicitSurvey Admin! This document provides guidelines and standards for contributing to the project.
 
 ## Table of Contents
 - [Development Methodology](#development-methodology)
@@ -123,7 +123,7 @@ git clone https://github.com/ElicitSoftware/admin.git
 cd admin
 ```
 
-2. **Run the full reference stack** (Postgres, Keycloak, Mailpit, and every Elicit app,
+2. **Run the full reference stack** (Postgres, Keycloak, Mailpit, and every ElicitSurvey app,
    including this one) via the `docker-compose.yml` one directory above this repo — see that
    repo's own setup instructions. This is the easiest way to get a fully working environment
    (Keycloak realm, seeded roles, seeded dev data) without configuring anything by hand.
@@ -413,7 +413,7 @@ Reviewers will check:
 
 ### What Admin Does
 
-Elicit Admin is the administration console for the Elicit survey platform (see
+ElicitSurvey Admin is the administration console for the ElicitSurvey platform (see
 `docs/vision.md`). It doesn't author surveys — that's the separate **Author** tool — Admin is
 for running and monitoring them:
 
@@ -460,4 +460,4 @@ let the build write the header of a new file and never paste one from another fi
 
 ---
 
-**Thank you for contributing to Elicit Admin!**
+**Thank you for contributing to ElicitSurvey Admin!**
