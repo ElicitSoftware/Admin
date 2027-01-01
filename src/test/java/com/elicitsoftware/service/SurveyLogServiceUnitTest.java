@@ -57,7 +57,7 @@ class SurveyLogServiceUnitTest {
 
     @Test
     void given_aSuccessfulChange_when_logged_then_theRowRecordsTheSummaryAndWhoDidIt() {
-        service(null).logSuccess(3L, KEY, "IMPORT", "fhhs.elicit", "Installed", REVISION);
+        service(null).logSuccess(3L, KEY, "IMPORT", "fhhs.esurvey", "Installed", REVISION);
 
         ScriptedEntityManager.Call row = db.calls("INSERT INTO survey.survey_log").get(0);
         assertEquals(77L, row.param(1));
@@ -66,7 +66,7 @@ class SurveyLogServiceUnitTest {
         assertEquals("IMPORT", row.param(4));
         assertEquals("SUCCESS", row.param(5));
         assertEquals("alice", row.param(6));
-        assertEquals("fhhs.elicit", row.param(7));
+        assertEquals("fhhs.esurvey", row.param(7));
         assertEquals("Installed", row.param(8));
         assertNull(row.param(9));
         assertEquals(REVISION, row.param(10));
@@ -75,7 +75,7 @@ class SurveyLogServiceUnitTest {
 
     @Test
     void given_aFailedChange_when_logged_then_theRowRecordsTheError() {
-        service(null).logFailure(null, KEY, "UPDATE", "f.elicit", "Line 3: bad", null);
+        service(null).logFailure(null, KEY, "UPDATE", "f.esurvey", "Line 3: bad", null);
 
         ScriptedEntityManager.Call row = db.calls("INSERT INTO survey.survey_log").get(0);
         assertEquals("FAILURE", row.param(5));

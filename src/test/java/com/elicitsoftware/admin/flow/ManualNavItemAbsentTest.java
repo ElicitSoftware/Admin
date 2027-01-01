@@ -54,14 +54,14 @@ class ManualNavItemAbsentTest extends QuarkusBrowserlessTest {
 
     /** UC-029 A1: no manual packaged, so no entry -- for an administrator. */
     @Test
-    @TestSecurity(user = "nomanual.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "nomanual.admin", roles = {"survey_admin"})
     void administratorDrawerOmitsTheManualWhenTheImageCarriesNone() {
         assertNoManualEntry(3, "nomanual.admin");
     }
 
     /** UC-029 A1 with BR-006: the entry is absent for the other role too, not merely role-gated away. */
     @Test
-    @TestSecurity(user = "nomanual.user", roles = {"elicit_user"})
+    @TestSecurity(user = "nomanual.user", roles = {"survey_user"})
     void userDrawerOmitsTheManualWhenTheImageCarriesNone() {
         assertNoManualEntry(4, "nomanual.user");
     }

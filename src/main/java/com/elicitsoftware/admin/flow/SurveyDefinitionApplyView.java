@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Admin-only view for applying an authored survey definition (.elicit) to this deployment —
+ * Admin-only view for applying an authored survey definition (.esurvey) to this deployment —
  * UC-018. The administrator uploads the file and nothing else: the file's stable survey key
  * decides whether this deployment is seeing the survey for the first time (install, UC-014) or
  * already has it (update in place, UC-017), and for an update the file's revision must not
@@ -43,7 +43,7 @@ import java.util.Map;
  * same capability over REST.
  */
 @Route(value = "survey-apply", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class SurveyDefinitionApplyView extends VerticalLayout {
 
     @Inject
@@ -61,7 +61,7 @@ public class SurveyDefinitionApplyView extends VerticalLayout {
 
         Upload upload = new Upload();
         upload.setId("survey-apply-upload");
-        upload.setAcceptedFileExtensions(".elicit");
+        upload.setAcceptedFileExtensions(".esurvey");
         upload.setMaxFiles(1);
         upload.setMaxFileSize(SurveyDefinitionApplyService.MAX_FILE_BYTES);
 

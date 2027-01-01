@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Covers {@link SurveyDefinitionFileFields#rebaseDisplayKey(String, Number)} — the rule that lets
- * one authored {@code .elicit} file be applied to several deployments that each allocate the
+ * one authored {@code .esurvey} file be applied to several deployments that each allocate the
  * survey a different id.
  * <p>
  * A plain unit test on purpose: the rule is pure string arithmetic on the leading component of a

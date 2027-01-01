@@ -10,7 +10,7 @@ export const BASE = (process.env.ADMIN_URL || 'http://localhost:8081').replace(/
 export const MAIL = (process.env.MAILPIT_URL || 'http://localhost:8025').replace(/\/+$/, '');
 const FIXTURES = path.resolve(import.meta.dirname, '../fixtures');
 /** The survey the series installs: the umbrella's census sample, exported from Author. */
-export const DEFINITION = process.env.VIDEO_DEFINITION || path.join(FIXTURES, 'census-household-survey.elicit');
+export const DEFINITION = process.env.VIDEO_DEFINITION || path.join(FIXTURES, 'census-household-survey.esurvey');
 export const SUBJECTS = process.env.VIDEO_SUBJECTS || path.join(FIXTURES, 'subjects.csv');
 export const SURVEY = 'Census Household Survey';
 export const DEPARTMENT = 'Riverside Clinic';
@@ -363,13 +363,13 @@ VIDEOS[5] = async (t) => {
 
   await t.say(6);
   await t.clickOn(u.field('Role'), 800);
-  await u.option('elicit_user').waitFor();
+  await u.option('survey_user').waitFor();
   await t.until(3.0);
-  await t.glide(u.option('elicit_user'), 600);
+  await t.glide(u.option('survey_user'), 600);
   await t.until(7.0);
-  await t.glide(u.option('elicit_admin'), 600);
+  await t.glide(u.option('survey_admin'), 600);
   await t.until(9.5);
-  await t.clickOn(u.option('elicit_user'), 600);
+  await t.clickOn(u.option('survey_user'), 600);
   await t.rest(0.3);
 
   await t.say(7);

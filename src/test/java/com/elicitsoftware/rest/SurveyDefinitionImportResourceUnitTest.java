@@ -74,7 +74,7 @@ class SurveyDefinitionImportResourceUnitTest {
     private static MultipartBody body(InputStream file) {
         MultipartBody body = new MultipartBody();
         body.file = file;
-        body.fileName = "fhhs.elicit";
+        body.fileName = "fhhs.esurvey";
         return body;
     }
 
@@ -110,7 +110,7 @@ class SurveyDefinitionImportResourceUnitTest {
         assertEquals(Translations.get("reportingRebuild.rebuilt"), r.getReporting());
         assertEquals(List.of(key), rebuilt);
         assertSame(file, imported.get(0));
-        assertEquals("fhhs.elicit", imported.get(1));
+        assertEquals("fhhs.esurvey", imported.get(1));
     }
 
     @Test

@@ -88,18 +88,18 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
         return find(Grid.class, view).single();
     }
 
-    /** UC-013: the view is restricted to elicit_admin, the same gate as the REST endpoint. */
+    /** UC-013: the view is restricted to survey_admin, the same gate as the REST endpoint. */
     @Test
     void viewRequiresAdminRole() {
         RolesAllowed rolesAllowed = SurveyDefinitionExportView.class.getAnnotation(RolesAllowed.class);
         assertNotNull(rolesAllowed, "SurveyDefinitionExportView must declare @RolesAllowed");
-        assertArrayEquals(new String[]{"elicit_admin"}, rolesAllowed.value());
+        assertArrayEquals(new String[]{"survey_admin"}, rolesAllowed.value());
     }
 
     /** UC-013 step 1: every installed survey is listed, each with its own download control. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void viewListsInstalledSurveysWithDownloads() {
         Survey survey = newSurveyWithStep("ExportViewListed");
 
@@ -126,7 +126,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** UC-030 step 1 / A1: the schema column names a built survey's schema and offers Rename; an unbuilt one says so and offers nothing. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void reportSchemaColumnShowsTheNameAndRenameOnlyWhenBuilt() {
         Survey built = newSurveyWithStep("ExportViewBuilt");
         Survey unbuilt = newSurveyWithStep("ExportViewUnbuilt");
@@ -151,7 +151,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** UC-030 BR-119: the key column is fixed-width and its cells carry the part the stylesheet wraps. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void surveyKeyColumnIsFixedWidthAndWraps() {
         Survey survey = newSurveyWithStep("ExportViewKeyWidth");
 
@@ -169,7 +169,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** UC-013 step 4: the download is a self-contained definition file named after the survey. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void downloadProducesDefinitionFile() throws IOException {
         Survey survey = newSurveyWithStep("Export View File");
         SurveyDefinitionExportView view = attachView();
@@ -186,7 +186,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
 
         String fileName = response.getFileName();
         assertTrue(fileName.startsWith("Export_View_File_"), "unsafe characters are replaced, as in Author: " + fileName);
-        assertTrue(fileName.endsWith(".elicit"), fileName);
+        assertTrue(fileName.endsWith(".esurvey"), fileName);
         OffsetDateTime revision = SurveyDefinitionExportView.revisionOf(content);
         assertEquals(SurveyDefinitionExportView.fileNameFor(survey.name, revision), fileName,
                 "BR-072: the file name carries the revision stamped in the header");
@@ -195,7 +195,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** UC-013 A2: a survey removed between listing and click yields a not-found error, not a crash. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void downloadOfMissingSurveyReportsNotFound() {
         SurveyDefinitionExportView view = attachView();
 
@@ -208,12 +208,12 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** UC-013: the Installed Revision column reflects the survey log, or says nothing is recorded. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void installedRevisionColumnReflectsSurveyLog() {
         Survey unlogged = newSurveyWithStep("ExportViewUnlogged");
         Survey logged = newSurveyWithStep("ExportViewLogged");
         OffsetDateTime revision = OffsetDateTime.of(2026, 9, 15, 14, 32, 7, 0, ZoneOffset.UTC);
-        surveyLogService.logSuccess(logged.id.longValue(), logged.surveyKey, "IMPORT", "logged.elicit",
+        surveyLogService.logSuccess(logged.id.longValue(), logged.surveyKey, "IMPORT", "logged.esurvey",
                 "test", revision);
 
         SurveyDefinitionExportView view = attachView();
@@ -225,7 +225,7 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     /** With nothing installed the view says so instead of showing an empty grid. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "export.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "export.admin", roles = {"survey_admin"})
     void emptyDeploymentShowsNoticeInsteadOfGrid() {
         SurveyDefinitionExportView view = attachView();
         view.removeAll();
@@ -243,11 +243,11 @@ class SurveyDefinitionExportViewTest extends QuarkusBrowserlessTest {
     @Test
     void fileNameMatchesAuthorConvention() {
         OffsetDateTime revision = OffsetDateTime.of(2026, 9, 15, 14, 32, 7, 0, ZoneOffset.UTC);
-        assertEquals("Family_History_20260915-1432.elicit",
+        assertEquals("Family_History_20260915-1432.esurvey",
                 SurveyDefinitionExportView.fileNameFor("Family History", revision));
-        assertEquals("survey_20260915-1432.elicit", SurveyDefinitionExportView.fileNameFor(null, revision));
-        assertEquals("survey_20260915-1432.elicit", SurveyDefinitionExportView.fileNameFor("///", revision));
-        assertEquals("a.b-c_20260915-1432.elicit", SurveyDefinitionExportView.fileNameFor("_a.b-c_", revision));
+        assertEquals("survey_20260915-1432.esurvey", SurveyDefinitionExportView.fileNameFor(null, revision));
+        assertEquals("survey_20260915-1432.esurvey", SurveyDefinitionExportView.fileNameFor("///", revision));
+        assertEquals("a.b-c_20260915-1432.esurvey", SurveyDefinitionExportView.fileNameFor("_a.b-c_", revision));
     }
 
     /** The revision comes from the file's own header, so the name and the content agree. */

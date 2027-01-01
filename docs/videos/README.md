@@ -91,7 +91,7 @@ the console as a take does, so restore the snapshot before the real one.
 ## When the voice misreads a word
 
 `PHONEMES=1 python tools/narrate.py tutorial_scripts.md <number> /tmp/x` prints what will be
-said. Respell a word written for the eye in `RESPELL` (".elicit" is said "dot elicit"), or
+said. Respell a word written for the eye in `RESPELL` (".esurvey" is said "dot e survey"), or
 correct the phonemes in `SAID`.
 
 Check every new line that holds a word spelled one way and said two: use, close, read, live,

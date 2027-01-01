@@ -262,7 +262,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_init_then_theExplanationNamesThePrincipalAsText() {
-        newView("elicit_user");
+        newView("survey_user");
 
         view.init();
 
@@ -280,7 +280,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_entering_then_nothingElseIsChecked() {
-        newView("elicit_user");
+        newView("survey_user");
         view.init();
         presence.installed = false;
 
@@ -301,7 +301,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_editingButtonsShown_when_enteringWithoutAnAccessCode_then_registrationModeIsRestored() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Button save = new Button();
         Button update = new Button();
         save.setVisible(false);
@@ -318,7 +318,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_onlyOneButton_when_enteringWithoutAnAccessCode_then_itIsLeftAlone() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Button save = new Button();
         save.setVisible(false);
         setField(view, "saveButton", save);
@@ -332,7 +332,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSubjectInOneOfTheUsersDepartments_when_enteringByItsId_then_updateModeHoldsThatSubject() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Subject ann = storedSubject(5, 3);
         Button[] buttons = buttons();
 
@@ -346,7 +346,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSubjectInAnotherDepartment_when_enteringByItsId_then_itIsAnsweredAsNotFound() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         storedSubject(5, 8);
         foreignDepartments.add(8L);
         Button[] buttons = buttons();
@@ -362,7 +362,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anIdThatNamesNoSubjectOrIsNotANumber_when_entering_then_theNoticeNamesNoIdentifier() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Button[] buttons = buttons();
 
         view.beforeEnter(enterToEdit("404"));
@@ -376,7 +376,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anAccessCodeInTheQuery_when_entering_then_noSubjectIsLoaded() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         storedSubject(5, 3);
         Button[] buttons = buttons();
 
@@ -392,7 +392,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSubjectStoredInAnotherDepartment_when_updating_then_nothingIsWritten() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Subject held = storedSubject(5, 8);
         foreignDepartments.add(8L);
         setField(view, "subject", held);
@@ -406,7 +406,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSubjectThatNoLongerExists_when_updating_then_nothingIsWritten() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Subject held = new Subject();
         held.setId(77);
         setField(view, "subject", held);
@@ -419,7 +419,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aDepartmentTheUserIsNotAssignedTo_when_updatingIntoIt_then_nothingIsWritten() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         setField(view, "subject", storedSubject(5, 3));
         foreignDepartments.add(8L);
 
@@ -431,7 +431,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSubjectAndADepartmentOfTheUsers_when_updating_then_theSubjectIsWritten() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Subject held = storedSubject(5, 3);
         setField(view, "subject", held);
 
@@ -444,7 +444,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aDepartmentTheUserIsNotAssignedTo_when_saving_then_nothingIsRegistered() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         foreignDepartments.add(8L);
 
         view.saveSubject(binderChoosing(8));
@@ -458,7 +458,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noSurveyInstalled_when_enteringAsAnAdministrator_then_theEmptyStateLeadsWithALink() {
-        signedIn("elicit_admin");
+        signedIn("survey_admin");
         view.add(new Div());
         presence.installed = false;
 
@@ -472,7 +472,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noSurveyInstalled_when_enteringAsAUser_then_theEmptyStateOffersNoLink() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         presence.installed = false;
 
         view.refreshMissingSurveyNotice();
@@ -484,7 +484,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theEmptyStateShown_when_aSurveyIsInstalled_then_theNextEntryRemovesIt() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         presence.installed = false;
         view.refreshMissingSurveyNotice();
         view.refreshMissingSurveyNotice();
@@ -506,7 +506,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aFormFailingValidation_when_saving_then_theUserIsAskedToFixItAndNothingIsStored() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         view.saveSubject(invalidBinder());
 
@@ -516,7 +516,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aFormFailingValidation_when_updating_then_theUserIsAskedToFixIt() throws Exception {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         setField(view, "subject", storedSubject(5, 3));
 
         view.updateSubject(invalidBinder());
@@ -528,7 +528,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_twoValidRows_when_uploading_then_theSummaryListsEachSubject() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         upload("#surveyId,departmentId,xid,firstName,lastName,middleName,dob,email,phone\n"
                 + "\n"
@@ -552,7 +552,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_oneValidRow_when_uploading_then_theHeadingIsSingular() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         upload("7,3,,Ann,Lee,,,ann@example.org,\n");
 
@@ -561,7 +561,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noRows_when_uploading_then_theSummaryCountsNone() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         upload("# only a comment\n");
 
@@ -572,7 +572,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_rowsWithPartialDetails_when_uploading_then_eachLineSaysOnlyWhatIsKnown() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         putSubject = request -> switch (request.xid) {
             case "nameless" -> {
                 Status status = new Status();
@@ -614,7 +614,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_spanishLocale_when_uploading_then_theOutcomesAreTranslated() {
         UI.getCurrent().setLocale(Locale.forLanguageTag("es-419"));
-        signedIn("elicit_user");
+        signedIn("survey_user");
         putSubject = request -> response(new AddResponseStatus(null, switch (request.xid) {
             case "n" -> "New Subject";
             case "e" -> "Existing Subject";
@@ -629,7 +629,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theServiceReportsAnError_when_uploading_then_theSummaryAddsAnErrorsSection() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         putSubject = request -> {
             if ("bad".equals(request.xid)) {
                 AddResponse failed = new AddResponse();
@@ -650,7 +650,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aRowForADepartmentTheUserIsNotAssignedTo_when_uploading_then_thatLineIsRefusedAndNotRegistered() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         foreignDepartments.add(8L);
 
         upload("7,3,ok,Ann,Lee,,,a@x.org,\n7,8,other,Bob,Ray,,,b@x.org,\n");
@@ -663,7 +663,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_rejectedRows_when_uploading_then_theErrorDialogListsEachRejectedLine() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         upload("7,3,,Ann,Lee,,,a@x.org,\n7,3,,,Lee,,,a@x.org,\n7,x,,Ann,Lee,,,a@x.org,\nseven,3,,Ann,Lee,,,a@x.org,\n");
 
@@ -678,7 +678,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
     /** UC-003 A6 step 1, BR-175: a row without its survey rejects the whole file, unread. */
     @Test
     void given_aRowWithoutItsSurvey_when_uploading_then_theFileIsRejectedWithAWarning() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         upload("7,3,ok,Ann,Lee,,,a@x.org,\n,3,old,Bob,Ray,,,b@x.org\n");
 
@@ -694,7 +694,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
      */
     @Test
     void given_aMixedFile_when_uploading_then_theConfirmationSaysWhatWillHappenAndCancelImportsNothing() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         notOffered.add("3/9");
 
         ConfirmDialog confirmation = confirmationFor(
@@ -710,7 +710,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
     /** UC-006 BR-172, UC-010 BR-177: a row whose department lacks its survey is refused. */
     @Test
     void given_aRowWhoseDepartmentLacksItsSurvey_when_confirmed_then_onlyTheOthersAreRegistered() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         notOffered.add("3/9");
 
         upload("7,3,ok,Ann,Lee,,,a@x.org,\n9,3,other,Cy,Day,,,c@x.org,\n");
@@ -723,7 +723,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anUnreadableUpload_when_uploading_then_theDialogSaysOnlyThatItFailed() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         view.handleCsvUpload(null);
 
@@ -737,7 +737,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_installedSurveys_when_buildingThePicker_then_theyAreListedByName() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
         Survey census = new Survey();
         census.id = 1;
         census.name = "Census";
@@ -752,7 +752,7 @@ class RegisterViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theUsersDepartments_when_buildingThePicker_then_onlyTheyAreListedByName() {
-        signedIn("elicit_user");
+        signedIn("survey_user");
 
         ComboBox<Department> picker = invoke(view, "getDepartmentComboBox", new Class<?>[0]);
 

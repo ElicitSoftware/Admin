@@ -75,7 +75,7 @@ import java.util.stream.Collectors;
  * two downloads cannot disagree.
  */
 @Route(value = "participation", layout = MainLayout.class)
-@RolesAllowed({"elicit_user", "elicit_admin"})
+@RolesAllowed({"survey_user", "survey_admin"})
 public class ParticipationView extends VerticalLayout implements HasDynamicTitle {
 
     /** Element ids, for tests and page objects. */

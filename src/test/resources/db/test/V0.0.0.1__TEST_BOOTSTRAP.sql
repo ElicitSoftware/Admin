@@ -16,7 +16,7 @@
 -- objects owned by OTHER Elicit modules (surveys, respondents, answers, ...). On the
 -- shared production database Survey's migrations have created those objects. On a
 -- throwaway test container they have not, so this script creates the minimal set
--- needed for db/migration to apply cleanly. It runs as elicit_owner, like Survey's
+-- needed for db/migration to apply cleanly. It runs as survey_db_owner, like Survey's
 -- migrations, so the objects have the owner they have on a site. The roles and the
 -- two schemas come from db/testcontainers-init.sql, which runs first.
 --
@@ -686,14 +686,14 @@ CREATE INDEX IF NOT EXISTS translations_key_current_idx
 
 -- -----------------------------------------------------------------------------
 -- 9. The grants Survey's migrations give the console's role on Survey's own
---    tables (Survey V001, V006, V009). Every other grant surveyadmin_user holds
+--    tables (Survey V001, V006, V009). Every other grant survey_db_admin holds
 --    comes from Admin's db/migration, so a table missing from both is refused
 --    in a test as it would be on a site.
 -- -----------------------------------------------------------------------------
-GRANT USAGE ON SEQUENCE survey.surveys_seq TO surveyadmin_user;
-GRANT DELETE, UPDATE, INSERT, SELECT ON TABLE survey.surveys TO surveyadmin_user;
-GRANT DELETE, INSERT, SELECT, UPDATE ON survey.excluded_xids TO surveyadmin_user;
-GRANT DELETE, UPDATE, INSERT, SELECT ON TABLE survey.post_survey_actions TO surveyadmin_user;
+GRANT USAGE ON SEQUENCE survey.surveys_seq TO survey_db_admin;
+GRANT DELETE, UPDATE, INSERT, SELECT ON TABLE survey.surveys TO survey_db_admin;
+GRANT DELETE, INSERT, SELECT, UPDATE ON survey.excluded_xids TO survey_db_admin;
+GRANT DELETE, UPDATE, INSERT, SELECT ON TABLE survey.post_survey_actions TO survey_db_admin;
 
 -- -----------------------------------------------------------------------------
 -- 10. Seed survey.surveys(id=1). V0.0.3 dev-data (which runs in test because it

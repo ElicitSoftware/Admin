@@ -64,7 +64,7 @@ import jakarta.transaction.Transactional;
  * @author Elicit Software
  */
 @Route(value = "edit-message-template/:id?", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class EditMessageTemplatesView extends VerticalLayout implements BeforeEnterObserver {
 
     /** Injected service for handling user session and login information. */

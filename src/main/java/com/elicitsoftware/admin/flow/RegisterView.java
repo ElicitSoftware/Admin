@@ -113,7 +113,7 @@ import java.util.Optional;
  * @see AccessCodeService
  */
 @Route(value = "register/:id?", layout = MainLayout.class)
-@RolesAllowed({"elicit_admin", "elicit_user"})
+@RolesAllowed({"survey_admin", "survey_user"})
 public class RegisterView extends HorizontalLayout implements HasDynamicTitle, BeforeEnterObserver {
 
     /**
@@ -1334,7 +1334,7 @@ public class RegisterView extends HorizontalLayout implements HasDynamicTitle, B
             missingSurveyNotice = null;
         }
         if (!surveyPresence.isSurveyInstalled()) {
-            missingSurveyNotice = MissingSurveyNotice.emptyState(identity.hasRole("elicit_admin"));
+            missingSurveyNotice = MissingSurveyNotice.emptyState(identity.hasRole("survey_admin"));
             addComponentAsFirst(missingSurveyNotice);
         }
     }

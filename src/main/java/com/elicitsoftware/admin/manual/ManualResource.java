@@ -27,8 +27,8 @@ import java.io.InputStream;
  * The path is relative to {@link com.elicitsoftware.config.RestApplication}'s
  * {@code @ApplicationPath("/api")}, so the reader's new tab opens {@code /api/manual}.
  * <p>
- * One document serves both console roles (UC-029 BR-006): {@code elicit_admin} and
- * {@code elicit_user} alike receive it, and the manual marks the procedures only an
+ * One document serves both console roles (UC-029 BR-006): {@code survey_admin} and
+ * {@code survey_user} alike receive it, and the manual marks the procedures only an
  * administrator may carry out rather than being published twice. A signed-in reader holding
  * neither role is refused as the console's views refuse them (UC-029 A4), and an unauthenticated
  * request never reaches this resource — the {@code authenticated} HTTP policy challenges it first.

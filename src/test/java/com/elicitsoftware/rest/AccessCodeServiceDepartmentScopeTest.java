@@ -103,7 +103,7 @@ class AccessCodeServiceDepartmentScopeTest {
 
     /** UC-010 BR-177, A8: the client's own department, but a survey that department does not have. */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aSurveyTheDepartmentDoesNotHave_when_subjectsArePosted_then_eachFormRefusesIt() {
         QuarkusTransaction.requiringNew().run(() -> Department.getEntityManager()
                 .createNativeQuery("DELETE FROM survey.department_surveys WHERE department_id = ?1")
@@ -132,7 +132,7 @@ class AccessCodeServiceDepartmentScopeTest {
 
     /** UC-010 BR-178, A9: a CSV row without its survey rejects the whole upload. */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aCsvRowWithoutItsSurvey_when_uploaded_then_theWholeFileIsRejected() {
         String named = "NOSURV-" + token + "-1";
         String unnamed = "NOSURV-" + token + "-2";
@@ -149,7 +149,7 @@ class AccessCodeServiceDepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aDepartmentTheClientIsNotAssignedTo_when_oneSubjectIsPosted_then_itIsForbiddenAndNothingIsStored() {
         String xid = "SCOPE-" + token + "-1";
 
@@ -163,7 +163,7 @@ class AccessCodeServiceDepartmentScopeTest {
 
     /** UC-010 step 6, A1: an excluded subject is answered "Excluded Subject" and nothing is stored. */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_anExcludedXid_when_oneSubjectIsPosted_then_theOutcomeIsExcludedSubject() {
         String xid = "SCOPE-" + token + "-x";
         // An id of the test's own: the console's role may not draw from the table's sequence.
@@ -183,7 +183,7 @@ class AccessCodeServiceDepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_theClientsOwnDepartment_when_oneSubjectIsPosted_then_itIsRegisteredWithItsAccessCode() {
         String xid = "SCOPE-" + token + "-2";
 
@@ -198,7 +198,7 @@ class AccessCodeServiceDepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aBatchAcrossDepartments_when_posted_then_theForeignRecordIsNotPermittedAndTheOthersGoOn() {
         String foreign = "SCOPE-" + token + "-3";
         String mine = "SCOPE-" + token + "-4";
@@ -217,7 +217,7 @@ class AccessCodeServiceDepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aCsvAcrossDepartments_when_uploaded_then_theForeignLineIsReportedAndNotStored() {
         String foreign = "SCOPE-" + token + "-6";
         String mine = "SCOPE-" + token + "-7";
@@ -235,14 +235,14 @@ class AccessCodeServiceDepartmentScopeTest {
 
     /** BR-170, UC-032 BR-167: an inactive import client is refused as if it had no record. */
     @Test
-    @TestSecurity(user = INACTIVE, roles = {"elicit_importer"})
+    @TestSecurity(user = INACTIVE, roles = {"survey_importer"})
     void given_anInactiveImportClient_when_anyEndpointIsCalled_then_theWholeRequestIsForbidden() {
         assertAllThreeEndpointsForbidden("inactive");
     }
 
     /** BR-170, A7: the role without an import client record is refused, whole request, all three forms. */
     @Test
-    @TestSecurity(user = MACHINE, roles = {"elicit_importer"})
+    @TestSecurity(user = MACHINE, roles = {"survey_importer"})
     void given_theImporterRoleAndNoImportClientRecord_when_anyEndpointIsCalled_then_theWholeRequestIsForbidden() {
         assertAllThreeEndpointsForbidden("unrecorded");
     }
@@ -252,35 +252,35 @@ class AccessCodeServiceDepartmentScopeTest {
      * arrangement the Users screen offered before UC-032.
      */
     @Test
-    @TestSecurity(user = USER, roles = {"elicit_importer"})
+    @TestSecurity(user = USER, roles = {"survey_importer"})
     void given_theImporterRoleAndOnlyAConsoleUserRecord_when_anyEndpointIsCalled_then_theWholeRequestIsForbidden() {
         assertAllThreeEndpointsForbidden("consoleonly");
     }
 
-    /** BR-034: the API accepts elicit_importer and no other role; a user registers on the Register page. */
+    /** BR-034: the API accepts survey_importer and no other role; a user registers on the Register page. */
     @Test
-    @TestSecurity(user = USER, roles = {"elicit_user"})
+    @TestSecurity(user = USER, roles = {"survey_user"})
     void given_aUser_when_anyEndpointIsCalled_then_itIsForbidden() {
         assertAllThreeEndpointsForbidden("user");
     }
 
-    /** BR-034, UC-001 BR-006: elicit_admin does not imply elicit_importer. */
+    /** BR-034, UC-001 BR-006: survey_admin does not imply survey_importer. */
     @Test
-    @TestSecurity(user = USER, roles = {"elicit_admin"})
+    @TestSecurity(user = USER, roles = {"survey_admin"})
     void given_anAdministrator_when_anyEndpointIsCalled_then_itIsForbidden() {
         assertAllThreeEndpointsForbidden("admin");
     }
 
-    /** BR-170: an import client's token that carries a console role beside elicit_importer is refused. */
+    /** BR-170: an import client's token that carries a console role beside survey_importer is refused. */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer", "elicit_user"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer", "survey_user"})
     void given_anImportClientWhoseTokenAlsoCarriesElicitUser_when_anyEndpointIsCalled_then_itIsForbidden() {
         assertAllThreeEndpointsForbidden("mixeduser");
     }
 
-    /** BR-170: the same with elicit_admin. */
+    /** BR-170: the same with survey_admin. */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer", "elicit_admin"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer", "survey_admin"})
     void given_anImportClientWhoseTokenAlsoCarriesElicitAdmin_when_anyEndpointIsCalled_then_itIsForbidden() {
         assertAllThreeEndpointsForbidden("mixedadmin");
     }
@@ -290,7 +290,7 @@ class AccessCodeServiceDepartmentScopeTest {
      * and the department, and nothing stored; the access code came back once, when it was created.
      */
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_anExistingSubject_when_postedAgain_then_theAnswerCarriesTheOutcomeAndNoStoredField() {
         String xid = "SCOPE-" + token + "-11";
         String accessCode = given().contentType(ContentType.JSON).body(subjectJson(own.id, xid))

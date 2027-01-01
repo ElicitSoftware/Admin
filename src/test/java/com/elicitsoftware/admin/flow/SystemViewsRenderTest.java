@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @QuarkusTest
 @QuarkusTestResource(PostgresTestResource.class)
-@TestSecurity(user = "system.admin", roles = {"elicit_admin"})
+@TestSecurity(user = "system.admin", roles = {"survey_admin"})
 class SystemViewsRenderTest extends QuarkusBrowserlessTest {
 
     /** The values the test profile configures; none may appear on a screen (NFR-011). */

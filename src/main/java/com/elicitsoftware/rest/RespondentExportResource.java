@@ -53,7 +53,7 @@ public class RespondentExportResource {
      *         export is refused because a subject's department has no code (UC-011 A3)
      */
     @GET
-    @RolesAllowed("elicit_admin")
+    @RolesAllowed("survey_admin")
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
     public Response exportRespondent(@QueryParam("id") Integer id,
                                      @QueryParam("respondent_id") Integer respondentIdAlias) {
@@ -77,7 +77,7 @@ public class RespondentExportResource {
         try {
             String exportData = respondentExportService.exportRespondent(respondentId);
             return Response.ok(exportData.getBytes(java.nio.charset.StandardCharsets.UTF_8))
-                    .header("Content-Disposition", "attachment; filename=\"respondent_" + respondentId + "_export.elicit\"")
+                    .header("Content-Disposition", "attachment; filename=\"respondent_" + respondentId + "_export.esurvey\"")
                     .type(MediaType.APPLICATION_OCTET_STREAM)
                     .build();
         } catch (IllegalArgumentException e) {

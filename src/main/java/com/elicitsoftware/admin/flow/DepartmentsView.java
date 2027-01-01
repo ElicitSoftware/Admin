@@ -32,13 +32,13 @@ import jakarta.inject.Inject;
  * This view provides functionality to view, edit, and create new departments.
  * 
  * <p>The view is accessible at the "/departments" route and requires 
- * "elicit_admin" role for access. It displays departments in a sortable grid
+ * "survey_admin" role for access. It displays departments in a sortable grid
  * with edit buttons for each row and includes a button to create new departments.</p>
  * 
  * @author Elicit Software
  */
 @Route(value = "departments", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class DepartmentsView extends VerticalLayout {
 
     /**

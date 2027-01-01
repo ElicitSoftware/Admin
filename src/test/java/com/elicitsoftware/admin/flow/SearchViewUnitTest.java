@@ -249,7 +249,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_init_then_theExplanationNamesThePrincipalAsText() {
-        build("elicit_user");
+        build("survey_user");
 
         List<Paragraph> paragraphs = find(Paragraph.class, view).all();
         assertEquals(3, paragraphs.size());
@@ -268,7 +268,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_consoleUser_when_init_then_theSearchBarOffersEveryFilterWithAllDepartmentsChosen() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         assertEquals(t("searchView.heading"), find(H5.class, view).single().getText());
         assertEquals(t("searchView.filter.accessCode"), filter("access-code-filter").getLabel());
@@ -293,7 +293,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_allDepartmentsAndBlankFilters_when_searching_then_theQueryCoversEveryOwnDepartmentOnly() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         filter("first-name-filter").setValue("   ");
 
         search();
@@ -307,7 +307,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_everyTextFilter_when_searching_then_eachIsBoundAsALowerCasedWildcardParameter() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         filter("access-code-filter").setValue("AbC");
         filter("first-name-filter").setValue("Ann");
         filter("last-name-filter").setValue("Lee");
@@ -329,7 +329,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_oneDepartmentChosen_when_searching_then_onlyItsIdIsBound() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         departments().setValue(Set.of(clinic));
 
         search();
@@ -340,7 +340,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_autoRegisteredChosenAlone_when_searching_then_onlyRespondentsWithNoDepartmentMatch() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         Department autoRegistered = departments().getListDataView().getItems()
                 .filter(d -> d.id == SearchView.AUTO_REGISTERED_ID).findFirst().orElseThrow();
         departments().setValue(Set.of(autoRegistered));
@@ -353,7 +353,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noDepartmentChosen_when_searching_then_theUserIsToldAndNothingMatches() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         departments().setValue(Set.of());
 
         search();
@@ -364,7 +364,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_allDepartmentsChosen_when_addingADepartment_then_allIsDropped() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         Department all = departments().getValue().iterator().next();
 
         departments().setValue(Set.of(all, oncology));
@@ -374,7 +374,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aDepartmentChosen_when_addingAllDepartments_then_onlyAllRemains() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         Department all = departments().getValue().iterator().next();
         departments().setValue(Set.of(oncology));
 
@@ -385,7 +385,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_twoDepartmentsChosen_when_droppingOne_then_theOtherStays() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         departments().setValue(Set.of(oncology, clinic));
 
         departments().setValue(Set.of(clinic));
@@ -395,7 +395,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aDepartmentChosen_when_choosingAllAlone_then_allIsKept() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         Department all = departments().getListDataView().getItems().findFirst().orElseThrow();
         departments().setValue(Set.of(oncology));
         departments().setValue(Set.of(all));
@@ -409,7 +409,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_consoleUser_when_init_then_theGridHasTranslatedSortableColumns() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         Grid<Status> grid = grid();
         assertTrue(grid.isAllRowsVisible(), "the page scrolls, not the grid (#26)");
@@ -431,7 +431,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_rows_when_rendering_then_eachCellShowsItsStatusField() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         assertEquals(2, test(grid()).size());
         assertEquals("AAA111", cellText(0, 0));
@@ -449,7 +449,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
             data.rows.add(status(i, "C" + i, "Not Started"));
         }
         data.total = 12;
-        build("elicit_user");
+        build("survey_user");
 
         assertEquals(10, test(grid()).size(), "a page holds ten rows by default");
     }
@@ -471,7 +471,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         login.user = user("search.tester", oncology);
         data.rows = new ArrayList<>(List.of(autoRegistered(41, "SELF0001", "Finished"), autoRegistered(42, "SELF0002", "In Progress")));
         data.total = 2;
-        build("elicit_admin");
+        build("survey_admin");
 
         assertEquals(t("searchView.filter.autoRegistered"), cellText(0, 1), "where the department would be");
         assertInstanceOf(Span.class, cellComponent(0, COL_EDIT), "no subject to edit");
@@ -486,7 +486,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         login.user = user("search.tester", oncology);
         data.rows = new ArrayList<>(List.of(autoRegistered(42, "SELF0002", "In Progress")));
         data.total = 1;
-        build("elicit_user");
+        build("survey_user");
 
         assertEquals(0, actionCell(0).getComponentCount(), "nothing this user may do with it");
     }
@@ -496,7 +496,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         login.user = user("search.tester", oncology);
         data.rows = new ArrayList<>(List.of(status(1, "A", "Paused"), status(2, "B", null)));
         data.total = 2;
-        build("elicit_user");
+        build("survey_user");
 
         assertEquals("Paused", cellText(0, COL_STATUS));
         assertEquals("", cellText(1, COL_STATUS));
@@ -509,7 +509,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
         data.rows = new ArrayList<>(List.of(status(1, "A", "Not Started"), status(2, "B", "In Progress"),
                 status(3, "C", "Finished")));
         data.total = 3;
-        build("elicit_user");
+        build("survey_user");
 
         assertEquals(spanish("searchView.status.notStarted"), cellText(0, COL_STATUS));
         assertEquals(spanish("searchView.status.inProgress"), cellText(1, COL_STATUS));
@@ -518,7 +518,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_sortedColumns_when_fetching_then_theSortIsHandedToTheDataSourceInOrder() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         test(grid()).sortByColumn(4, SortDirection.DESCENDING);
         test(grid()).sortByColumn(0, SortDirection.ASCENDING);
@@ -536,7 +536,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noSort_when_fetching_then_theDataSourceGetsNone() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         data.fetched.clear();
         data.only = 0;
@@ -547,7 +547,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aRow_when_editing_then_theRegisterViewOpensByTheSubjectsRecordId() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         Button edit = assertInstanceOf(Button.class, cellComponent(1, COL_EDIT));
         assertEquals(t("common.edit"), edit.getElement().getProperty("title"));
@@ -562,7 +562,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_finishedRowForAnAdministrator_when_rendering_then_everyActionIsOffered() {
-        buildWithRows("elicit_admin");
+        buildWithRows("survey_admin");
 
         HorizontalLayout cell = actionCell(0);
         assertEquals(1, cell.getComponentCount(), "no submit button before an action is chosen");
@@ -574,7 +574,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_buildActionOptions_when_statusAndRoleVary_then_onlyTheAllowedActionsAreListed() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         assertEquals(List.of(SearchView.ACTION_SEND_EMAIL, SearchView.ACTION_PRINT_REPORTS),
                 view.buildActionOptions(status(9, "X", "Finished")));
@@ -584,7 +584,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anActionChosen_when_clearingIt_then_theSubmitButtonGoesAndNoRowIsActive() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         ComboBox<String> box = actionBox(cell);
 
@@ -604,7 +604,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_oneRowActive_when_choosingOnAnother_then_onlyTheSecondStaysActive() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout first = actionCell(0);
         HorizontalLayout second = actionCell(1);
         actionBox(first).setValue(SearchView.ACTION_SEND_EMAIL);
@@ -620,7 +620,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theActiveRow_when_itIsRenderedAgain_then_itKeepsItsChoiceAndSubmitButton() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         actionBox(actionCell(1)).setValue(SearchView.ACTION_PRINT_REPORTS);
 
         HorizontalLayout again = assertInstanceOf(HorizontalLayout.class, renderCell(1, COL_ACTION));
@@ -634,7 +634,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_sendEmailChosen_when_submitting_then_theEmailIsSentAndTheRowIsReset() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
 
@@ -650,7 +650,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_theMailServerRefuses_when_submitting_then_theFailureIsReported() {
         emailAnswer = false;
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
 
@@ -663,7 +663,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     /** UC-004 A2, NFR-023: the user is given a reference, never the failure's own text. */
     void given_sendingThrows_when_submitting_then_aReferenceIsReportedInsteadOfTheMessage() {
         emailFailure = new IllegalStateException("smtp down");
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
 
@@ -674,7 +674,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_printReportsChosen_when_submitting_then_theReportsAreGenerated() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_PRINT_REPORTS);
 
@@ -689,7 +689,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     /** UC-005 A3, NFR-023: the user is given a reference, never the failure's own text. */
     void given_reportGenerationThrows_when_submitting_then_aReferenceIsReported() {
         reportFailure = new IllegalStateException("no report");
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_PRINT_REPORTS);
 
@@ -700,7 +700,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_exportChosen_when_submitting_then_theExportOpensInANewWindow() {
-        buildWithRows("elicit_admin");
+        buildWithRows("survey_admin");
         HorizontalLayout cell = actionCell(1);
         actionBox(cell).setValue(SearchView.ACTION_EXPORT);
         ExecutedJavaScript sent = ExecutedJavaScript.capture();
@@ -718,7 +718,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noActionChosen_when_submitting_then_nothingHappens() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
         Button submit = submit(cell);
@@ -735,7 +735,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_otherRowActive_when_choosingOnAnother_then_theGridIsRefreshedOnlyForTheSwitch() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout first = actionCell(0);
         HorizontalLayout second = actionCell(1);
         int[] refreshes = {0};
@@ -751,7 +751,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anotherRowBecameActive_when_submittingTheFirst_then_theActiveRowIsKept() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout first = actionCell(0);
         HorizontalLayout second = actionCell(1);
         actionBox(first).setValue(SearchView.ACTION_SEND_EMAIL);
@@ -772,7 +772,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
             data.rows.add(status(i, "C" + i, "Not Started"));
         }
         data.total = 12;
-        build("elicit_user");
+        build("survey_user");
         assertEquals(10, test(grid()).size());
         int[] refreshes = {0};
         grid().getDataProvider().addDataProviderListener(e -> refreshes[0]++);
@@ -794,7 +794,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_consoleUser_when_init_then_theLayoutIsCompactAndAligned() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         HorizontalLayout bar = assertInstanceOf(HorizontalLayout.class, departments().getParent().orElseThrow());
         assertTrue(bar.isPadding());
@@ -837,7 +837,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_thePaginationPageChanges_when_notified_then_theGridIsRefreshed() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         int[] refreshes = {0};
         grid().getDataProvider().addDataProviderListener(e -> refreshes[0]++);
 
@@ -848,7 +848,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theSchedulerTicks_when_itsTaskRuns_then_theGridIsRefreshed() throws Exception {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         int[] refreshes = {0};
         grid().getDataProvider().addDataProviderListener(e -> refreshes[0]++);
         VaadinSession session = VaadinSession.getCurrent();
@@ -878,7 +878,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_anActionChosen_when_theAutomaticRefreshIsDue_then_theListIsLeftAloneAndSubmitStillRuns() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         HorizontalLayout cell = actionCell(0);
         actionBox(cell).setValue(SearchView.ACTION_SEND_EMAIL);
         Button submit = submit(cell);
@@ -893,7 +893,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theChosenActionCleared_when_theAutomaticRefreshIsDue_then_theListIsRefreshed() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         ComboBox<String> box = actionBox(actionCell(0));
         box.setValue(SearchView.ACTION_SEND_EMAIL);
         box.clear();
@@ -903,7 +903,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theActiveRowNoLongerListedAfterASearch_when_theAutomaticRefreshIsDue_then_theListIsRefreshed() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         actionBox(actionCell(0)).setValue(SearchView.ACTION_SEND_EMAIL);
 
         // The search no longer finds the row the action was chosen on.
@@ -918,7 +918,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theActiveRowStillListedAfterASearch_when_theAutomaticRefreshIsDue_then_theListIsLeftAlone() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         actionBox(actionCell(0)).setValue(SearchView.ACTION_SEND_EMAIL);
 
         test(byId(view, "search-button", Button.class)).click();
@@ -931,7 +931,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theView_when_detached_then_theRefreshTaskIsCancelledAndTheSchedulerStopped() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         ScheduledFuture<?> task = field(view, "refreshTask");
         ScheduledExecutorService scheduler = field(view, "scheduler");
 
@@ -943,7 +943,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_noConsoleRecord_when_detached_then_theSchedulerIsStoppedAll_the_same() {
-        build("elicit_user");
+        build("survey_user");
         ScheduledExecutorService scheduler = field(view, "scheduler");
         assertNull(field(view, "refreshTask"));
 
@@ -954,7 +954,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_theView_when_askedForItsTitle_then_theTranslatedTitleIsGiven() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         assertEquals(t("searchView.pageTitle"), view.getPageTitle());
     }
@@ -962,7 +962,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_noSurveyInstalled_when_entering_then_theEmptyStateLeadsTheViewForAnAdministrator() {
         presence.installed = false;
-        buildWithRows("elicit_admin");
+        buildWithRows("survey_admin");
 
         view.beforeEnter(null);
 
@@ -975,7 +975,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_noSurveyInstalled_when_enteringAsAUser_then_theEmptyStateOffersNoLink() {
         presence.installed = false;
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         view.refreshMissingSurveyNotice();
 
@@ -987,7 +987,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_theEmptyStateShown_when_aSurveyIsInstalled_then_theNextEntryRemovesIt() {
         presence.installed = false;
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         view.refreshMissingSurveyNotice();
         int withNotice = view.getComponentCount();
 
@@ -1001,7 +1001,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
     @Test
     void given_noSurveyInstalled_when_enteringTwice_then_theEmptyStateIsShownOnce() {
         presence.installed = false;
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
 
         view.refreshMissingSurveyNotice();
         view.refreshMissingSurveyNotice();
@@ -1012,7 +1012,7 @@ class SearchViewUnitTest extends PlainAdminViewTestSupport {
 
     @Test
     void given_aSurveyInstalled_when_entering_then_noEmptyStateIsShown() {
-        buildWithRows("elicit_user");
+        buildWithRows("survey_user");
         int before = view.getComponentCount();
 
         view.beforeEnter(null);

@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- The user is authenticated with the `elicit_user` or `elicit_admin` role (UC-001).
+- The user is authenticated with the `survey_user` or `survey_admin` role (UC-001).
 - The subject's survey is finished.
 - The survey has one or more report definitions.
 

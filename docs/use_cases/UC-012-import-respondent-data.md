@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator presents a valid bearer token and holds the `elicit_admin` role (UC-001).
+- The administrator presents a valid bearer token and holds the `survey_admin` role (UC-001).
 - The file is a valid respondent export produced by UC-011.
 - Every subject in the file names a department the administrator is assigned to (BR-186).
 

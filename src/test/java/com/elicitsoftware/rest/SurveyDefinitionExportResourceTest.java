@@ -40,9 +40,9 @@ class SurveyDefinitionExportResourceTest {
     private static final String EXPORT_PATH = "/api/secured/survey/export";
     private static final int NONEXISTENT_ID = 999999;
 
-    /** UC-001/UC-008: an elicit_admin reaches the resource (404 for a missing id, not 401/403). */
+    /** UC-001/UC-008: an survey_admin reaches the resource (404 for a missing id, not 401/403). */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void adminRoleIsAuthorized() {
         given()
                 .queryParam("id", NONEXISTENT_ID)
@@ -53,7 +53,7 @@ class SurveyDefinitionExportResourceTest {
 
     /** UC-001/UC-008: an authenticated non-admin is forbidden (403). */
     @Test
-    @TestSecurity(user = "bob", roles = {"elicit_user"})
+    @TestSecurity(user = "bob", roles = {"survey_user"})
     void nonAdminRoleIsForbidden() {
         given()
                 .queryParam("id", NONEXISTENT_ID)
@@ -75,7 +75,7 @@ class SurveyDefinitionExportResourceTest {
 
     /** UC-013: a request with no id query parameter is rejected before the service is called. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void missingIdReturnsBadRequest() {
         given()
                 .when().get(EXPORT_PATH)
@@ -86,7 +86,7 @@ class SurveyDefinitionExportResourceTest {
 
     /** UC-013: a nonexistent survey id returns 404 with the service's exception message. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void nonexistentSurveyReturnsNotFound() {
         given()
                 .queryParam("id", NONEXISTENT_ID)
@@ -98,14 +98,14 @@ class SurveyDefinitionExportResourceTest {
 
     /** UC-013: exporting the bootstrap-seeded survey succeeds with the expected file headers. */
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void existingSurveyExportsSuccessfully() {
         given()
                 .queryParam("id", 1)
                 .when().get(EXPORT_PATH)
                 .then()
                 .statusCode(200)
-                .header("Content-Disposition", containsString("survey_1_definition.elicit"))
+                .header("Content-Disposition", containsString("survey_1_definition.esurvey"))
                 .body(containsString("# ELICIT_SURVEY_EXPORT_V1"));
     }
 }

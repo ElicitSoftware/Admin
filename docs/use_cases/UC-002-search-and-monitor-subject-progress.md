@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The user is authenticated and holds the `elicit_user` or `elicit_admin` role (UC-001).
+- The user is authenticated and holds the `survey_user` or `survey_admin` role (UC-001).
 - The user is affiliated with at least one department.
 
 ## Main Success Scenario

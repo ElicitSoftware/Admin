@@ -55,13 +55,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>The {@code ELICIT_EXPORT_V2} format carries no site-local ids: the cross-instance cases
  * below stand up a second survey that shares survey 1's element keys (the situation two Elicit
- * instances deploying the same {@code .elicit} lineage are in) and check every reference is
+ * instances deploying the same {@code .esurvey} lineage are in) and check every reference is
  * re-resolved by key and version (BR-099/BR-103), never copied.</p>
  */
 @QuarkusTest
 @QuarkusTestResource(PostgresTestResource.class)
 // UC-012 BR-186: the importing administrator is assigned to the departments the fixtures create.
-@TestSecurity(user = RespondentImportServiceTest.ADMIN, roles = {"elicit_admin"})
+@TestSecurity(user = RespondentImportServiceTest.ADMIN, roles = {"survey_admin"})
 class RespondentImportServiceTest {
 
     static final String ADMIN = "rx.import.admin";
@@ -220,7 +220,7 @@ class RespondentImportServiceTest {
     }
 
     /**
-     * Stands up a second survey the way another instance that deployed the same {@code .elicit}
+     * Stands up a second survey the way another instance that deployed the same {@code .esurvey}
      * lineage would look: its own survey_key, and question / section-question / relationship
      * rows that reuse survey 1's element keys (at version 0) under fresh surrogate ids. Survey 1's
      * rows are then moved to fresh keys: (key, version) is UNIQUE in the Survey schema, so within

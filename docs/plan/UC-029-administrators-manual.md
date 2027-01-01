@@ -59,7 +59,7 @@ running console; the numbering is the capture order.
 | 1 | What the console manages | `01-navigation` | department, user, role, subject, respondent, access code, message template, survey definition. Access code, never "token" (C-011, BR-001) |
 | 2 | Signing in | `02-sign-in`, `03-department-required` | the identity provider; the blocking notice of UC-028 and how it is cleared |
 | 3 | Departments | `04-departments`, `05-edit-department` | UC-006; the first department is assigned to its creator (C-016) |
-| 4 | Users and roles | `06-users`, `07-edit-user` | UC-008, UC-016; `elicit_admin` vs `elicit_user`, department assignment |
+| 4 | Users and roles | `06-users`, `07-edit-user` | UC-008, UC-016; `survey_admin` vs `survey_user`, department assignment |
 | 5 | Message templates | `08-message-templates`, `09-edit-message-template` | UC-007; the `<ACCESS_CODE>` placeholder |
 | 6 | Registering subjects | `10-register-subject`, `11-register-result` | UC-003 and the access code it issues (UC-015) |
 | 7 | Inviting and reminding | `12-search-email-action` | UC-004 |
@@ -129,7 +129,7 @@ Traceable to UC-029 by name and comment, following Author's three:
 | Test | Asserts |
 | --- | --- |
 | `AdminManualTest` | the packaged resource is found and opens; `isAvailable()` is true in a build that carries it |
-| `ManualResourceTest` | `/api/manual` answers `application/pdf` to `elicit_admin` **and** to `elicit_user` (BR-006), and refuses a reader holding neither (A4) |
+| `ManualResourceTest` | `/api/manual` answers `application/pdf` to `survey_admin` **and** to `survey_user` (BR-006), and refuses a reader holding neither (A4) |
 | `MissingManualTest` | with `admin.manual.resource` pointed at nothing: 404, and `isAvailable()` false so the navigation omits the entry (A1) |
 
 A fourth, `ManualNavigationTest`, asserts the dialog of UC-028 offers the manual link when the

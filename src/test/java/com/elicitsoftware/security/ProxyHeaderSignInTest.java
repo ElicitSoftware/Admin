@@ -28,14 +28,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * UC-033: a trusted proxy's {@code X-Forwarded-User} names the person; the roles come from
  * {@code survey.user_roles} in the {@code DATABASE} mode. The seeded {@code admin} account holds
- * {@code elicit_admin} there (V0.0.11).
+ * {@code survey_admin} there (V0.0.11).
  */
 @QuarkusTest
 @TestProfile(ProxyHeaderTestProfile.class)
 @QuarkusTestResource(PostgresTestResource.class)
 class ProxyHeaderSignInTest {
 
-    /** A GET guarded by {@code @RolesAllowed("elicit_admin")}. */
+    /** A GET guarded by {@code @RolesAllowed("survey_admin")}. */
     private static final String ADMIN_ONLY = "/api/secured/survey/export";
 
     @Inject
@@ -53,14 +53,14 @@ class ProxyHeaderSignInTest {
     @Test
     void theHeaderNamesThePersonAndTheDatabaseGivesTheRole() {
         int status = status(as("admin"));
-        assertTrue(status != 401 && status != 403 && status != 302, "admin holds elicit_admin in the database: " + status);
+        assertTrue(status != 401 && status != 403 && status != 302, "admin holds survey_admin in the database: " + status);
     }
 
     /** UC-033 BR-194: the header grants no role by itself. */
     @Test
     void aNameTheDatabaseDoesNotKnowGetsNothing() {
         assertEquals(403, status(as("proxy.stranger")));
-        assertEquals(403, status(as("user")), "user holds elicit_user only");
+        assertEquals(403, status(as("user")), "user holds survey_user only");
     }
 
     /** UC-033 A2: no header, or an empty one, is no sign-in. */

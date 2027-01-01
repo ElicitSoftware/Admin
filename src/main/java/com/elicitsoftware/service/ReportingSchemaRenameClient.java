@@ -36,7 +36,7 @@ import java.util.regex.Pattern;
  * Asks the Survey application to rename a survey's reporting schema (UC-030; Survey UC-010).
  * <p>
  * The console never touches a reporting schema itself (BR-117): it connects as
- * {@code surveyadmin_user}, which owns none of them, and the name lives on the survey row that
+ * {@code survey_db_admin}, which owns none of them, and the name lives on the survey row that
  * Survey's build maintains. Survey's {@code POST /api/etl/schema/<key>/rename?name=<new>}
  * validates the name, renames the schema and records the new name in one transaction, so a
  * failure leaves the old name everywhere.

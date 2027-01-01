@@ -99,7 +99,7 @@ import jakarta.inject.Inject;
  *
  * <p>The view implements responsive design with RTL support for Arabic locales and
  * includes comprehensive error handling for all operations. Access is restricted to
- * users with "elicit_user" role, and department filtering respects user permissions.</p>
+ * users with "survey_user" role, and department filtering respects user permissions.</p>
  *
  * <p><strong>Technical Features:</strong></p>
  * <ul>
@@ -116,7 +116,7 @@ import jakarta.inject.Inject;
  * @see com.elicitsoftware.service.ReportingService
  */
 @Route(value = "", layout = MainLayout.class)
-@RolesAllowed({"elicit_user", "elicit_admin"})
+@RolesAllowed({"survey_user", "survey_admin"})
 
 public class SearchView extends VerticalLayout implements HasDynamicTitle, BeforeEnterObserver {
 
@@ -675,7 +675,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
      * Builds the list of actions offered for a subject's row in the Action column.
      * "Print Reports" only appears once the survey is finished, and "Export" (for moving this
      * respondent's data to another Elicit instance, see {@code RespondentExportResource}) only
-     * appears for {@code elicit_admin}.
+     * appears for {@code survey_admin}.
      *
      * @param status the row's status record
      * @return the action keys to offer, in display order (labels come from
@@ -690,7 +690,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
         if ("Finished".equals(status.getStatus())) {
             actionOptions.add(ACTION_PRINT_REPORTS);
         }
-        if (identity.hasRole("elicit_admin")) {
+        if (identity.hasRole("survey_admin")) {
             actionOptions.add(ACTION_EXPORT);
         }
         return actionOptions;
@@ -951,7 +951,7 @@ public class SearchView extends VerticalLayout implements HasDynamicTitle, Befor
             missingSurveyNotice = null;
         }
         if (!surveyPresence.isSurveyInstalled()) {
-            missingSurveyNotice = MissingSurveyNotice.emptyState(identity.hasRole("elicit_admin"));
+            missingSurveyNotice = MissingSurveyNotice.emptyState(identity.hasRole("survey_admin"));
             addComponentAsFirst(missingSurveyNotice);
         }
     }

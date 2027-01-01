@@ -69,15 +69,15 @@ class RoleSecurityIdentityAugmentorUnitTest {
     @Test
     void given_anAnonymousIdentity_when_augmented_then_itIsReturnedUntouched() {
         SecurityIdentity anonymous = QuarkusSecurityIdentity.builder().setAnonymous(true).build();
-        assertSame(anonymous, augment(augmentor(AuthorizationMode.DATABASE, Set.of("elicit_admin")), anonymous));
+        assertSame(anonymous, augment(augmentor(AuthorizationMode.DATABASE, Set.of("survey_admin")), anonymous));
         assertEquals(0, lookups);
     }
 
     @Test
     void given_anOidcElicitRole_when_augmented_then_itIsExpandedAndStampedOidc() {
-        SecurityIdentity result = augment(augmentor(AuthorizationMode.DATABASE, Set.of()), identity("elicit_user", "offline_access"));
+        SecurityIdentity result = augment(augmentor(AuthorizationMode.DATABASE, Set.of()), identity("survey_user", "offline_access"));
 
-        assertEquals(Set.of("elicit_user", "offline_access"), result.getRoles());
+        assertEquals(Set.of("survey_user", "offline_access"), result.getRoles());
         assertEquals("oidc", result.getAttribute("roleSource"));
         assertEquals("alice", result.getPrincipal().getName());
         assertEquals(0, lookups, "OIDC roles win: the database is not consulted");
@@ -85,7 +85,7 @@ class RoleSecurityIdentityAugmentorUnitTest {
 
     @Test
     void given_noElicitRoleInOidcMode_when_augmented_then_noRoleIsAddedAndTheDatabaseIsNotAsked() {
-        SecurityIdentity result = augment(augmentor(AuthorizationMode.OIDC, Set.of("elicit_admin")), identity("offline_access"));
+        SecurityIdentity result = augment(augmentor(AuthorizationMode.OIDC, Set.of("survey_admin")), identity("offline_access"));
 
         assertEquals(Set.of("offline_access"), result.getRoles());
         assertEquals("oidc", result.getAttribute("roleSource"));
@@ -94,10 +94,10 @@ class RoleSecurityIdentityAugmentorUnitTest {
 
     @Test
     void given_noElicitRoleInDatabaseMode_when_augmented_then_theDatabaseSuppliesTheRoles() {
-        SecurityIdentity result = augment(augmentor(AuthorizationMode.DATABASE, Set.of("elicit_user")), identity("offline_access"));
+        SecurityIdentity result = augment(augmentor(AuthorizationMode.DATABASE, Set.of("survey_user")), identity("offline_access"));
 
         assertEquals(1, lookups);
-        assertTrue(result.getRoles().contains("elicit_user"));
+        assertTrue(result.getRoles().contains("survey_user"));
         assertEquals("database", result.getAttribute("roleSource"));
     }
 
@@ -114,13 +114,13 @@ class RoleSecurityIdentityAugmentorUnitTest {
 
     @Test
     void given_aUserWithADatabaseRole_when_lookedUp_then_theRoleIsExpandedAndStampedDatabase() {
-        ScriptedEntityManager db = new ScriptedEntityManager(call -> List.of("elicit_admin"));
+        ScriptedEntityManager db = new ScriptedEntityManager(call -> List.of("survey_admin"));
         UserRoleDatabaseLookup lookup = new UserRoleDatabaseLookup();
         lookup.entityManager = db.entityManager();
 
         SecurityIdentity result = lookup.augment(identity("offline_access"));
 
-        assertEquals(Set.of("elicit_admin", "elicit_user", "offline_access"), result.getRoles());
+        assertEquals(Set.of("survey_admin", "survey_user", "offline_access"), result.getRoles());
         assertEquals("database", result.getAttribute("roleSource"));
         assertEquals("alice", db.calls().get(0).param("username"));
         assertTrue(db.calls().get(0).is("u.active = true"), "only active users are looked up");

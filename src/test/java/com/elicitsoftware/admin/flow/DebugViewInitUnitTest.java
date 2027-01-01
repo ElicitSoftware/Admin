@@ -47,9 +47,9 @@ class DebugViewInitUnitTest extends PlainSmallViewTestSupport {
                 new Class<?>[]{SecurityIdentity.class}, (proxy, method, args) -> switch (method.getName()) {
                     case "getPrincipal" -> principal;
                     case "isAnonymous" -> false;
-                    case "getRoles" -> Set.of("elicit_admin");
+                    case "getRoles" -> Set.of("survey_admin");
                     case "getAttribute" -> RoleSecurityIdentityAugmentor.ROLE_SOURCE_ATTRIBUTE.equals(args[0]) ? "oidc" : null;
-                    case "hasRole" -> "elicit_admin".equals(args[0]);
+                    case "hasRole" -> "survey_admin".equals(args[0]);
                     default -> throw new UnsupportedOperationException(method.getName());
                 });
     }
@@ -94,7 +94,7 @@ class DebugViewInitUnitTest extends PlainSmallViewTestSupport {
     private static String identityLines() {
         return t("debugView.user", "ada") + "\n"
                 + t("debugView.isAnonymous", false) + "\n"
-                + t("debugView.roles", Set.of("elicit_admin")) + "\n"
+                + t("debugView.roles", Set.of("survey_admin")) + "\n"
                 + t("debugView.signIn", t("debugView.signIn.provider")) + "\n"
                 + t("debugView.authorizationMode", "OIDC") + "\n"
                 + t("debugView.roleSource", "oidc") + "\n"

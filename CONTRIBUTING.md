@@ -72,7 +72,7 @@ and the test suite honest about what's actually verified. Existing tests and rec
 - **Dependency Injection**: CDI (Jakarta EE)
 - **REST APIs**: JAX-RS via `quarkus-rest` (RESTEasy Reactive)
 - **Authentication**: OIDC (Keycloak for local dev/test; any OIDC-compliant provider in
-  production). Three roles: `elicit_user`, `elicit_admin`, `elicit_importer` — see
+  production). Three roles: `survey_user`, `survey_admin`, `survey_importer` — see
   `com.elicitsoftware.security.ElicitRoles`.
 
 ### Frontend Technologies
@@ -233,7 +233,7 @@ review's finding #7 (`docs/plan/code-review-quarkus-vaadin.md`) is exactly the p
 
 ```java
 @Route(value = "departments", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class DepartmentsView extends VerticalLayout {
 
     @Inject
@@ -288,7 +288,7 @@ void statusesWithSameIdDeduplicateInSet() {
 class RespondentExportSecurityTest {
 
     @Test
-    @TestSecurity(user = "admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "admin", roles = {"survey_admin"})
     void adminRoleIsAuthorized() {
         given()
             .queryParam("id", 999999)
@@ -422,12 +422,12 @@ for running and monitoring them:
 - **Department & message template management** — departments own default message templates;
   templates support a `<TOKEN>` placeholder substituted with the respondent's real token when
   an email is sent.
-- **User & role management** — `elicit_user`/`elicit_admin`/`elicit_importer`, sourced from
+- **User & role management** — `survey_user`/`survey_admin`/`survey_importer`, sourced from
   OIDC by default, with an optional database fallback (`survey.authorization.mode=DATABASE`)
   managed via `survey.user_roles`.
 - **Reporting** — generates PDF reports (family-history/cancer-risk style reports) from a
   configurable, admin-defined external report-service URL per survey (`ReportDefinition`).
-- **Import/export** — a custom pipe-delimited `.elicit` format for moving respondent data and
+- **Import/export** — a custom pipe-delimited `.esurvey` format for moving respondent data and
   whole survey definitions between environments.
 
 ### Key Entities (see `docs/entity_model.md` for the full ER diagram)

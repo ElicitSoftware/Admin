@@ -50,19 +50,19 @@ const OUT = process.env.MANUAL_IMAGES
 /**
  * The survey the figures install, and the finished respondents figure 15 needs. Both come from
  * `fixtures/`, so the capture depends on nothing outside this repository. MANUAL_SURVEY_DEFINITION
- * points it at another definition — `../../../../FHHS/family-history-survey.elicit` in an umbrella
+ * points it at another definition — `../../../../FHHS/family-history-survey.esurvey` in an umbrella
  * checkout — but then the respondent fixtures no longer match it and figure 15 falls back to
  * whatever the deployment already has.
  */
 const FIXTURES = path.resolve(import.meta.dirname, 'fixtures');
 const DEFINITION = process.env.MANUAL_SURVEY_DEFINITION
   ? path.resolve(process.env.MANUAL_SURVEY_DEFINITION)
-  : path.join(FIXTURES, 'household-survey.elicit');
+  : path.join(FIXTURES, 'household-survey.esurvey');
 /** Three respondents who finished the fixture survey, exported from the multi-site e2e run. */
 const RESPONDENT_FIXTURES = [
-  'respondent-marcus-bell.elicit',
-  'respondent-nadia-okafor.elicit',
-  'respondent-theo-lindqvist.elicit',
+  'respondent-marcus-bell.esurvey',
+  'respondent-nadia-okafor.esurvey',
+  'respondent-theo-lindqvist.esurvey',
 ].map((name) => path.join(FIXTURES, name));
 
 /**
@@ -135,8 +135,8 @@ const DEPARTMENT = {
 
 /** One non-default account per console role (UC-008, UC-016). */
 const ACCOUNTS = [
-  { username: 'manual.admin', firstName: 'Avery', lastName: 'Stone', role: 'elicit_admin' },
-  { username: 'manual.user', firstName: 'Robin', lastName: 'Patel', role: 'elicit_user' },
+  { username: 'manual.admin', firstName: 'Avery', lastName: 'Stone', role: 'survey_admin' },
+  { username: 'manual.user', firstName: 'Robin', lastName: 'Patel', role: 'survey_user' },
 ];
 
 /**

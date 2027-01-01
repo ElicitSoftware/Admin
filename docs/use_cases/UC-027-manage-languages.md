@@ -4,13 +4,13 @@
 
 **Use Case ID:** UC-027
 **Use Case Name:** Manage Languages
-**Primary Actor:** Survey Administrator (with the `elicit_admin` role)
+**Primary Actor:** Survey Administrator (with the `survey_admin` role)
 **Goal:** Add, replace or remove a language for the admin console and for the survey application by uploading a translation file through the console, so that a site can offer a new language without anyone touching the server.
 **Status:** Draft
 
 ## Preconditions
 
-- The administrator is authenticated (UC-001) and holds the `elicit_admin` role; administrators without that role do not see the Languages screen.
+- The administrator is authenticated (UC-001) and holds the `survey_admin` role; administrators without that role do not see the Languages screen.
 - The console and the survey application read their translations from the deployment's translations directory (UC-026), which is writable by the console.
 - The console ships English only; every other language is a file in that directory.
 
@@ -66,7 +66,7 @@
 
 ### A5: The administrator lacks the role
 
-**Trigger:** An administrator without the `elicit_admin` role opens the Languages address directly (step 1).
+**Trigger:** An administrator without the `survey_admin` role opens the Languages address directly (step 1).
 **Flow:**
 
 1. The system shows the unauthorized screen; nothing is listed.
@@ -87,7 +87,7 @@
 
 ### BR-001: Only the administrator role manages languages
 
-The Languages screen, its navigation entry and every upload or removal require the `elicit_admin` role. Survey users see neither the entry nor the screen.
+The Languages screen, its navigation entry and every upload or removal require the `survey_admin` role. Survey users see neither the entry nor the screen.
 
 ### BR-002: English is built in and cannot be removed
 

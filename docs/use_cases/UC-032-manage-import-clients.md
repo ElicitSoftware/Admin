@@ -10,8 +10,8 @@
 
 ## Preconditions
 
-- The administrator is authenticated and holds the `elicit_admin` role (UC-001).
-- The client exists in the identity provider and holds the `elicit_importer` role there and no other ElicitSurvey role.
+- The administrator is authenticated and holds the `survey_admin` role (UC-001).
+- The client exists in the identity provider and holds the `survey_importer` role there and no other ElicitSurvey role.
 
 ## Main Success Scenario
 
@@ -55,7 +55,7 @@
 
 ### A5: Not an administrator
 
-**Trigger:** A user without the `elicit_admin` role opens the page or its edit form.
+**Trigger:** A user without the `survey_admin` role opens the page or its edit form.
 **Flow:**
 
 1. The system denies access (UC-001 A2). The navigation does not offer the page.
@@ -97,4 +97,4 @@ Deleting an import client removes its record and its department assignments. Sub
 
 ## Reference
 
-Derived from `ImportClientsView`, `EditImportClientView`, `ImportClient`, `ImportClientService`, `DepartmentScope`, and the migration `V0.0.25__Add_Import_Clients.sql` (`survey.import_clients`, `survey.import_client_departments`). The role `elicit_importer` itself is assigned in the identity provider, not here; see UC-010 for what the record admits and UC-016 for the roles a user can hold.
+Derived from `ImportClientsView`, `EditImportClientView`, `ImportClient`, `ImportClientService`, `DepartmentScope`, and the migration `V0.0.25__Add_Import_Clients.sql` (`survey.import_clients`, `survey.import_client_departments`). The role `survey_importer` itself is assigned in the identity provider, not here; see UC-010 for what the record admits and UC-016 for the roles a user can hold.

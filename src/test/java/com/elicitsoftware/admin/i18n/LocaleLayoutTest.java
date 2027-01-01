@@ -88,7 +88,7 @@ class LocaleLayoutTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = "locale.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "locale.tester", roles = {"survey_user"})
     void langQueryParameter_selectsLanguageAndRemembersIt() {
         seedUser("locale.tester");
         UI.getCurrent().navigate("", QueryParameters.of("lang", "ar"));
@@ -109,7 +109,7 @@ class LocaleLayoutTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = "locale.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "locale.tester", roles = {"survey_user"})
     void switcher_listsShippedLocales_andTracksCurrent() {
         seedUser("locale.tester");
         navigate(SearchView.class);

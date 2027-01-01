@@ -108,7 +108,7 @@ class DefaultAccountWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-021 step 4: an administrator sees the banner while a seeded account exists. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void adminSeesBannerWhileSeededAccountsExist() {
         seedSessionUser("warning.admin");
         accounts.accounts = List.of("admin", "user");
@@ -124,7 +124,7 @@ class DefaultAccountWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-021 A1: with no seeded account, the routed view is the content itself. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void noBannerOnceAccountsAreRenamed() {
         seedSessionUser("warning.admin");
         accounts.accounts = List.of();
@@ -139,7 +139,7 @@ class DefaultAccountWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-021 A2: a non-administrator is not warned, since only an administrator can rename. */
     @Test
-    @TestSecurity(user = "warning.user", roles = {"elicit_user"})
+    @TestSecurity(user = "warning.user", roles = {"survey_user"})
     void nonAdminIsNotWarned() {
         seedSessionUser("warning.user");
         accounts.accounts = List.of("admin", "user");
@@ -153,7 +153,7 @@ class DefaultAccountWarningTest extends QuarkusBrowserlessTest {
 
     /** UC-021 BR-086: the banner follows the stored state across navigations, without a restart. */
     @Test
-    @TestSecurity(user = "warning.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "warning.admin", roles = {"survey_admin"})
     void bannerFollowsTheStoredStateAcrossNavigations() {
         seedSessionUser("warning.admin");
         MainLayout layout = attachLayout();

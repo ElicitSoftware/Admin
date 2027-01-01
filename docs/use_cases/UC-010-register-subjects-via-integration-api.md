@@ -11,7 +11,7 @@
 ## Preconditions
 
 - The client presents a valid bearer token from the OIDC provider.
-- The token carries the `elicit_importer` role and neither `elicit_admin` nor `elicit_user` (BR-034, BR-170).
+- The token carries the `survey_importer` role and neither `survey_admin` nor `survey_user` (BR-034, BR-170).
 - The referenced survey and the target department (with its message templates) exist.
 - The client's principal has an active import client record (UC-032), assigned to every department it registers into (BR-137). The record carries the client's principal name; for a Keycloak service account that is `service-account-<client id>`.
 
@@ -71,7 +71,7 @@
 
 ### A7: The caller is not an import client
 
-**Trigger:** The token carries `elicit_importer` but its principal has no active import client record, or the token also carries `elicit_admin` or `elicit_user`; or the token does not carry `elicit_importer` at all (before step 1).
+**Trigger:** The token carries `survey_importer` but its principal has no active import client record, or the token also carries `survey_admin` or `survey_user`; or the token does not carry `survey_importer` at all (before step 1).
 **Flow:**
 
 1. The system refuses the whole request as forbidden, whichever of the three forms it took, reads no record and stores nothing (BR-034, BR-170).
@@ -106,7 +106,7 @@
 
 ### BR-034: The API is for import clients only
 
-Single-subject registration, batch registration and CSV import accept the `elicit_importer` role and no other. A person registers subjects on the Register page (UC-003), whose CSV upload is a console function under the user's own role and department assignments and not a use of this API.
+Single-subject registration, batch registration and CSV import accept the `survey_importer` role and no other. A person registers subjects on the Register page (UC-003), whose CSV upload is a console function under the user's own role and department assignments and not a use of this API.
 
 ### BR-191: One record, the same nine fields in the same order
 
@@ -156,7 +156,7 @@ The department rule reads from two places. A machine client registers where its 
 
 ### BR-170: An import client is its record and the one role
 
-A caller is an import client when its token carries `elicit_importer`, carries neither `elicit_admin` nor `elicit_user`, and its principal has an active import client record. A token with `elicit_importer` for a principal that has no such record, or whose record is inactive, is refused, and so is one that carries a console role beside it. The refusal is of the whole request, before any record is read, so it is the same for a single subject, a batch and a CSV import.
+A caller is an import client when its token carries `survey_importer`, carries neither `survey_admin` nor `survey_user`, and its principal has an active import client record. A token with `survey_importer` for a principal that has no such record, or whose record is inactive, is refused, and so is one that carries a console role beside it. The refusal is of the whole request, before any record is read, so it is the same for a single subject, a batch and a CSV import.
 
 ### BR-164: The answer does not disclose a stored subject
 

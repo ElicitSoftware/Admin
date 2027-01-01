@@ -58,7 +58,7 @@ import java.io.Serializable;
  * UiSessionLogin sessionLogin;
  *
  * User currentUser = sessionLogin.getUser();
- * if (sessionLogin.hasRole("elicit_admin")) {
+ * if (sessionLogin.hasRole("survey_admin")) {
  *     // Show admin features
  * }
  * }</pre>

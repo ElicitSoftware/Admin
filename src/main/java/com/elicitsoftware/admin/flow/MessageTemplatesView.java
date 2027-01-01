@@ -39,7 +39,7 @@ import java.util.List;
  * </ul>
  * 
  * <p>The view is accessible at the "/message-templates" route and requires 
- * "elicit_admin" role for access. It includes functionality to create new templates
+ * "survey_admin" role for access. It includes functionality to create new templates
  * and edit existing ones through navigation to the edit view.</p>
  * 
  * <p>Key features:</p>
@@ -55,7 +55,7 @@ import java.util.List;
  * @see EditMessageTemplatesView
  */
 @Route(value = "message-templates", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class MessageTemplatesView extends VerticalLayout {
 
     /** Grid component for displaying message templates in a tabular format. */

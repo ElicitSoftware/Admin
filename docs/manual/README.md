@@ -67,7 +67,7 @@ version (UC-029 BR-004). The PDF lands at
 `src/main/resources/manual/elicit-admin-manual.pdf` — deliberately **not** under
 `META-INF/resources`, which Quarkus would serve with no role check. It reaches
 the browser only through `ManualResource` (`/api/manual`), which requires
-`elicit_admin` **or** `elicit_user` (UC-029 BR-006, A4).
+`survey_admin` **or** `survey_user` (UC-029 BR-006, A4).
 
 There is no TeX installation to maintain: the script typesets inside a TeX Live
 container (`TEXLIVE_IMAGE`, default `texlive/texlive:latest`), which is where IBM
@@ -131,8 +131,8 @@ Survey app — so `capture/fixtures/` carries them:
 
 | fixture | what it is |
 | --- | --- |
-| `household-survey.elicit` | the survey the figures install: the Household Survey from the umbrella's multi-site e2e run, two steps and six questions, small enough to read in a figure |
-| `respondent-marcus-bell.elicit`, `respondent-nadia-okafor.elicit`, `respondent-theo-lindqvist.elicit` | three respondents who finished it, exported from that same run (`ELICIT_EXPORT_V2`) |
+| `household-survey.esurvey` | the survey the figures install: the Household Survey from the umbrella's multi-site e2e run, two steps and six questions, small enough to read in a figure |
+| `respondent-marcus-bell.esurvey`, `respondent-nadia-okafor.esurvey`, `respondent-theo-lindqvist.esurvey` | three respondents who finished it, exported from that same run (`ELICIT_EXPORT_V2`) |
 
 `ensureFinishedRespondents()` imports the three when the deployment has no
 finished respondent. Their subjects carry the department **code** the walk
@@ -143,7 +143,7 @@ the answers are the e2e run's own.
 
 The definition the figures install is deliberately *not* the Family History
 Survey: the capture then depends on nothing outside this repository.
-`MANUAL_SURVEY_DEFINITION=…/FHHS/family-history-survey.elicit` switches it back
+`MANUAL_SURVEY_DEFINITION=…/FHHS/family-history-survey.esurvey` switches it back
 in an umbrella checkout, but the respondent fixtures no longer match that survey,
 so figure 15 falls back to whatever the deployment already has. `MANUAL_SURVEY`
 (the name the Register and Export screens list, and the name the example message

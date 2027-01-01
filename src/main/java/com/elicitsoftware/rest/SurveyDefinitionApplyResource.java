@@ -61,7 +61,7 @@ public class SurveyDefinitionApplyResource {
      * @return JSON reporting which action was taken and the underlying service's own result
      */
     @POST
-    @RolesAllowed("elicit_admin")
+    @RolesAllowed("survey_admin")
     @Consumes(MediaType.MULTIPART_FORM_DATA)
     @Produces(MediaType.APPLICATION_JSON)
     public Response applySurvey(MultipartBody multipartBody) {

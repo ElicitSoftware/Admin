@@ -132,7 +132,7 @@ class EditDepartmentViewTest extends QuarkusBrowserlessTest {
 
     /** UC-028 BR-113 / step 5: saving a new department assigns it to the administrator who created it. */
     @Test
-    @TestSecurity(user = "uc028.deptadmin", roles = {"elicit_admin"})
+    @TestSecurity(user = "uc028.deptadmin", roles = {"survey_admin"})
     void savingANewDepartmentAssignsItToTheCreator() {
         QuarkusTransaction.requiringNew().run(() -> {
             User user = new User();

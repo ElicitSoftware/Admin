@@ -128,7 +128,7 @@ class ParticipationViewUnitTest extends PlainAdminViewTestSupport {
     private ParticipationView newView() {
         view = new ParticipationView();
         view.uiSessionLogin = login(login);
-        view.identity = identity("participation.viewer", "elicit_user");
+        view.identity = identity("participation.viewer", "survey_user");
         view.smallCell = 5;
         view.participationService = new ParticipationService() {
             @Override

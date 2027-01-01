@@ -268,7 +268,7 @@ class SurveyDefinitionImportServiceTest {
                 .replace(markKey.toString(), "");
 
         SurveyDefinitionImportService.ImportResult result =
-                surveyDefinitionImportService.importFromFile(toStream(simulatedFreshInstanceExport), "test.elicit");
+                surveyDefinitionImportService.importFromFile(toStream(simulatedFreshInstanceExport), "test.esurvey");
 
         assertTrue(result.isSuccess(), () -> "import errors: " + result.getErrors());
         assertEquals(1, result.getCounts().get("surveys"));
@@ -360,7 +360,7 @@ class SurveyDefinitionImportServiceTest {
         String exported = surveyDefinitionExportService.exportSurvey(fixture.sourceSurveyId());
 
         RuntimeException ex = assertThrows(RuntimeException.class,
-                () -> surveyDefinitionImportService.importFromFile(toStream(exported), "duplicate.elicit"));
+                () -> surveyDefinitionImportService.importFromFile(toStream(exported), "duplicate.esurvey"));
 
         assertTrue(ex.getMessage().contains("use Update instead"), ex.getMessage());
         assertEquals(1L, queryLong("SELECT count(*) FROM survey.surveys WHERE survey_key = ?1", fixture.surveyKey()),
@@ -373,7 +373,7 @@ class SurveyDefinitionImportServiceTest {
     void malformedHeaderReturnsFailedResultWithoutThrowing() {
         String content = "surveys: 1|Name|1|Title|||||\n";
 
-        SurveyDefinitionImportService.ImportResult result = surveyDefinitionImportService.importFromFile(toStream(content), "test.elicit");
+        SurveyDefinitionImportService.ImportResult result = surveyDefinitionImportService.importFromFile(toStream(content), "test.esurvey");
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("valid format header"), result.getErrors().toString());
@@ -385,7 +385,7 @@ class SurveyDefinitionImportServiceTest {
     void unknownTableNameIsCollectedAsErrorWithoutThrowing() {
         String content = "# ELICIT_SURVEY_EXPORT_V1\n\nfoobar: 1|2\n";
 
-        SurveyDefinitionImportService.ImportResult result = surveyDefinitionImportService.importFromFile(toStream(content), "test.elicit");
+        SurveyDefinitionImportService.ImportResult result = surveyDefinitionImportService.importFromFile(toStream(content), "test.esurvey");
 
         assertFalse(result.isSuccess());
         assertTrue(result.getErrors().get(0).contains("Unknown table: foobar"), result.getErrors().toString());
@@ -403,7 +403,7 @@ class SurveyDefinitionImportServiceTest {
                 + "select_items: 1|22222222-2222-2222-2222-222222222222|999|Text|1|CODE||||||\n";
 
         RuntimeException ex = assertThrows(RuntimeException.class,
-                () -> surveyDefinitionImportService.importFromFile(toStream(content), "test.elicit"));
+                () -> surveyDefinitionImportService.importFromFile(toStream(content), "test.esurvey"));
 
         assertTrue(ex.getMessage().contains("No ID mapping found"), ex.getMessage());
     }
@@ -419,7 +419,7 @@ class SurveyDefinitionImportServiceTest {
                 + "steps: 2|" + java.util.UUID.randomUUID() + "|2|Retired Step|D||0|1970-01-01 00:00:00+00|2026-09-17 12:00:00+00||\n";
 
         SurveyDefinitionImportService.ImportResult result =
-                surveyDefinitionImportService.importFromFile(toStream(content), "retire.elicit");
+                surveyDefinitionImportService.importFromFile(toStream(content), "retire.esurvey");
 
         assertTrue(result.isSuccess(), () -> "import errors: " + result.getErrors());
         assertEquals(1, result.getCounts().get("steps"));
@@ -446,7 +446,7 @@ class SurveyDefinitionImportServiceTest {
         java.util.UUID key = java.util.UUID.randomUUID();
 
         assertTrue(surveyDefinitionImportService.importFromFile(
-                toStream(surveyFile(key, "Path Fallback: Survey 7", "")), "old.elicit").isSuccess());
+                toStream(surveyFile(key, "Path Fallback: Survey 7", "")), "old.esurvey").isSuccess());
 
         assertEquals("path-fallback-survey-7", urlPathOf(key));
     }
@@ -458,7 +458,7 @@ class SurveyDefinitionImportServiceTest {
         java.util.UUID key = java.util.UUID.randomUUID();
 
         assertTrue(surveyDefinitionImportService.importFromFile(
-                toStream(surveyFile(key, "ImpPath", "|en||my_own-path")), "path.elicit").isSuccess());
+                toStream(surveyFile(key, "ImpPath", "|en||my_own-path")), "path.esurvey").isSuccess());
 
         assertEquals("my_own-path", urlPathOf(key));
         int id = (int) queryLong("SELECT id FROM survey.surveys WHERE survey_key = ?1", key);
@@ -473,10 +473,10 @@ class SurveyDefinitionImportServiceTest {
     void anAddressPathAnotherSurveyHoldsIsRefused() {
         java.util.UUID first = java.util.UUID.randomUUID();
         java.util.UUID second = java.util.UUID.randomUUID();
-        surveyDefinitionImportService.importFromFile(toStream(surveyFile(first, "ImpTakenA", "|en||taken-path")), "a.elicit");
+        surveyDefinitionImportService.importFromFile(toStream(surveyFile(first, "ImpTakenA", "|en||taken-path")), "a.esurvey");
 
         RuntimeException ex = assertThrows(RuntimeException.class, () -> surveyDefinitionImportService
-                .importFromFile(toStream(surveyFile(second, "ImpTakenB", "|en||taken-path")), "b.elicit"));
+                .importFromFile(toStream(surveyFile(second, "ImpTakenB", "|en||taken-path")), "b.esurvey"));
 
         assertTrue(ex.getMessage().contains("taken-path") && ex.getMessage().contains("ImpTakenA"), ex.getMessage());
         assertEquals(0L, queryLong("SELECT count(*) FROM survey.surveys WHERE survey_key = ?1", second));
@@ -489,7 +489,7 @@ class SurveyDefinitionImportServiceTest {
         for (String bad : new String[]{"report", "Has Space", "UPPER", "-lead"}) {
             java.util.UUID key = java.util.UUID.randomUUID();
             RuntimeException ex = assertThrows(RuntimeException.class, () -> surveyDefinitionImportService
-                    .importFromFile(toStream(surveyFile(key, "ImpBad", "|en||" + bad)), "bad.elicit"), bad);
+                    .importFromFile(toStream(surveyFile(key, "ImpBad", "|en||" + bad)), "bad.esurvey"), bad);
             assertTrue(ex.getMessage().contains(bad), ex.getMessage());
             assertEquals(0L, queryLong("SELECT count(*) FROM survey.surveys WHERE survey_key = ?1", key));
         }

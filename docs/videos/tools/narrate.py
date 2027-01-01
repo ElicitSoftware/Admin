@@ -31,7 +31,7 @@ PAUSE = 1.0
 AFTER = 0.2
 # Words written for the eye, respelled for the voice before it is phonemized.
 RESPELL = {
-    ".elicit": " dot elicit",
+    ".esurvey": " dot e survey",
     "ID": "I D",
     "IDs": "I Ds",
     "OIDC": "O I D C",

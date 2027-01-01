@@ -43,7 +43,7 @@ class DepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = "scope.bean.assigned", roles = {"elicit_user"})
+    @TestSecurity(user = "scope.bean.assigned", roles = {"survey_user"})
     void given_aConsoleRecordAssignedToOneDepartment_when_asked_then_onlyThatDepartmentIsPermitted() {
         Department own = DepartmentFixtures.department(token());
         Department other = DepartmentFixtures.department(token());
@@ -56,7 +56,7 @@ class DepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = "scope.bean.changing", roles = {"elicit_user"})
+    @TestSecurity(user = "scope.bean.changing", roles = {"survey_user"})
     void given_aDepartmentRemovedAfterTheFirstQuestion_when_askedAgain_then_theAnswerFollowsTheDatabase() {
         Department first = DepartmentFixtures.department(token());
         Department second = DepartmentFixtures.department(token());
@@ -70,7 +70,7 @@ class DepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = "scope.bean.inactive", roles = {"elicit_user"})
+    @TestSecurity(user = "scope.bean.inactive", roles = {"survey_user"})
     void given_anInactiveConsoleRecord_when_asked_then_noDepartmentIsPermitted() {
         Department own = DepartmentFixtures.department(token());
         DepartmentFixtures.consoleRecord("scope.bean.inactive", false, own);
@@ -79,7 +79,7 @@ class DepartmentScopeTest {
     }
 
     @Test
-    @TestSecurity(user = "scope.bean.unassigned", roles = {"elicit_user"})
+    @TestSecurity(user = "scope.bean.unassigned", roles = {"survey_user"})
     void given_aConsoleRecordWithNoDepartment_when_asked_then_noDepartmentIsPermitted() {
         Department any = DepartmentFixtures.department(token());
         DepartmentFixtures.consoleRecord("scope.bean.unassigned", true);
@@ -89,7 +89,7 @@ class DepartmentScopeTest {
 
     /** UC-010 BR-137: a principal with no console record is permitted no department, whatever its role. */
     @Test
-    @TestSecurity(user = "scope.bean.norecord", roles = {"elicit_importer"})
+    @TestSecurity(user = "scope.bean.norecord", roles = {"survey_importer"})
     void given_noConsoleRecord_when_asked_then_noDepartmentIsPermitted() {
         Department any = DepartmentFixtures.department(token());
         DepartmentFixtures.noConsoleRecord("scope.bean.norecord");
@@ -100,7 +100,7 @@ class DepartmentScopeTest {
 
     /** UC-010 BR-137: a machine client registers where its import client record (UC-032) is assigned. */
     @Test
-    @TestSecurity(user = "service-account-scope-bean", roles = {"elicit_importer"})
+    @TestSecurity(user = "service-account-scope-bean", roles = {"survey_importer"})
     void given_anImportClientAssignedToOneDepartment_when_asked_then_onlyThatDepartmentIsPermitted() {
         Department own = DepartmentFixtures.department(token());
         Department other = DepartmentFixtures.department(token());
@@ -113,7 +113,7 @@ class DepartmentScopeTest {
 
     /** UC-010 BR-170, UC-032 BR-167: an inactive import client is no import client. */
     @Test
-    @TestSecurity(user = "service-account-scope-off", roles = {"elicit_importer"})
+    @TestSecurity(user = "service-account-scope-off", roles = {"survey_importer"})
     void given_anInactiveImportClient_when_asked_then_itIsRefusedAndNoDepartmentIsPermitted() {
         Department own = DepartmentFixtures.department(token());
         DepartmentFixtures.importClient("service-account-scope-off", false, own);
@@ -124,7 +124,7 @@ class DepartmentScopeTest {
 
     /** UC-010 BR-170: the role without a record is refused. */
     @Test
-    @TestSecurity(user = "service-account-scope-none", roles = {"elicit_importer"})
+    @TestSecurity(user = "service-account-scope-none", roles = {"survey_importer"})
     void given_theImporterRoleAndNoRecord_when_asked_then_itIsNotAnImportClient() {
         DepartmentFixtures.noImportClient("service-account-scope-none");
 
@@ -133,7 +133,7 @@ class DepartmentScopeTest {
 
     /** UC-010 BR-170: the record without the role, or with a console role beside it, is refused. */
     @Test
-    @TestSecurity(user = "service-account-scope-mixed", roles = {"elicit_importer", "elicit_user"})
+    @TestSecurity(user = "service-account-scope-mixed", roles = {"survey_importer", "survey_user"})
     void given_anImportClientWhoseIdentityAlsoCarriesAConsoleRole_when_asked_then_itIsRefused() {
         Department own = DepartmentFixtures.department(token());
         DepartmentFixtures.importClient("service-account-scope-mixed", true, own);
@@ -148,7 +148,7 @@ class DepartmentScopeTest {
      * not give it a user's departments.
      */
     @Test
-    @TestSecurity(user = "service-account-scope-both", roles = {"elicit_user"})
+    @TestSecurity(user = "service-account-scope-both", roles = {"survey_user"})
     void given_aNameHeldByBothKindsOfRecord_when_askedAsAUser_then_theConsoleRecordIsNotConsulted() {
         Department own = DepartmentFixtures.department(token());
         DepartmentFixtures.consoleRecord("service-account-scope-both", true, own);

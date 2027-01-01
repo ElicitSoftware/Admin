@@ -49,7 +49,7 @@ class RegisterViewFieldLengthTest extends QuarkusBrowserlessTest {
     private RegisterView view;
 
     @BeforeEach
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void setUp() {
         Department own = DepartmentFixtures.department(Long.toString(System.nanoTime(), 36));
         User user = DepartmentFixtures.consoleRecord(USERNAME, true, own);
@@ -101,7 +101,7 @@ class RegisterViewFieldLengthTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_namesOfExactlyTheLimit_when_validated_then_noFieldIsInError() throws Exception {
         textField("register-first-name").setValue("F".repeat(50));
         textField("register-middle-name").setValue("M".repeat(50));
@@ -112,28 +112,28 @@ class RegisterViewFieldLengthTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_anOverlongFirstName_when_validated_then_itsLimitIsNamed() throws Exception {
         assertEquals(List.of("First name can be at most 50 characters"),
                 errorsWith(textField("register-first-name"), "F".repeat(51)));
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_anOverlongLastName_when_validated_then_itsLimitIsNamed() throws Exception {
         assertEquals(List.of("Last name can be at most 50 characters"),
                 errorsWith(textField("register-last-name"), "L".repeat(51)));
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_anOverlongMiddleName_when_validated_then_itsLimitIsNamed() throws Exception {
         assertEquals(List.of("Middle name can be at most 50 characters"),
                 errorsWith(textField("register-middle-name"), "M".repeat(51)));
     }
 
     @Test
-    @TestSecurity(user = USERNAME, roles = {"elicit_user"})
+    @TestSecurity(user = USERNAME, roles = {"survey_user"})
     void given_anOverlongEmail_when_validated_then_itsLimitIsNamed() throws Exception {
         String label = "d".repeat(63);
         String address = "a".repeat(60) + "@" + label + "." + label + "." + label + ".org";

@@ -17,9 +17,9 @@ import java.util.Set;
 
 /**
  * The three roles Elicit Admin recognizes, from any source (OIDC or database), and the
- * cumulative hierarchy between them: {@code elicit_admin} implies {@code elicit_user} and
- * {@code elicit_importer}; {@code elicit_user} implies {@code elicit_importer};
- * {@code elicit_importer} implies only itself.
+ * cumulative hierarchy between them: {@code survey_admin} implies {@code survey_user} and
+ * {@code survey_importer}; {@code survey_user} implies {@code survey_importer};
+ * {@code survey_importer} implies only itself.
  *
  * <p>The bundled Keycloak realm declares all three client roles {@code composite: false}, so this
  * hierarchy is not expressed on the identity-provider side -- {@link #expand} computes it
@@ -30,14 +30,14 @@ import java.util.Set;
 public final class ElicitRoles {
 
     /** The administrator role; implies {@link #USER}. */
-    public static final String ADMIN = "elicit_admin";
+    public static final String ADMIN = "survey_admin";
     /** The standard user role; implies only itself. */
-    public static final String USER = "elicit_user";
+    public static final String USER = "survey_user";
     /**
      * The importer role, held by import clients only (UC-032): it admits a machine client to the
      * registration API and no user holds it, by implication or by assignment.
      */
-    public static final String IMPORTER = "elicit_importer";
+    public static final String IMPORTER = "survey_importer";
 
     /** All roles Elicit Admin recognizes. */
     public static final Set<String> ALL = Set.of(ADMIN, USER, IMPORTER);

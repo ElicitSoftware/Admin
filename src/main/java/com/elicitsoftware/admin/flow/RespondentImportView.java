@@ -36,13 +36,13 @@ import java.util.List;
  * capability over REST.
  */
 @Route(value = "respondent-import", layout = MainLayout.class)
-@RolesAllowed("elicit_admin")
+@RolesAllowed("survey_admin")
 public class RespondentImportView extends VerticalLayout {
 
     @Inject
     RespondentImportService respondentImportService;
 
-    /** Builds the view: a title, an introduction and an upload that accepts one {@code .elicit} file of up to 5 MB. */
+    /** Builds the view: a title, an introduction and an upload that accepts one {@code .esurvey} file of up to 5 MB. */
     public RespondentImportView() {
         setSizeFull();
 
@@ -51,7 +51,7 @@ public class RespondentImportView extends VerticalLayout {
 
         Upload upload = new Upload();
         upload.setId("respondent-import-upload");
-        upload.setAcceptedFileExtensions(".elicit");
+        upload.setAcceptedFileExtensions(".esurvey");
         upload.setMaxFiles(1);
         upload.setMaxFileSize(5 * 1024 * 1024); // 5MB limit
 

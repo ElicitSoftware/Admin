@@ -57,8 +57,8 @@
   <p>
     The authentication and authorization for Admin is controlled by an Open ID Connect (OIDC) server. For testing, we use Keycloak. However, any OIDC compliant software can be used. There are three pre-defined roles:
     <ul>
-    <li>elicit_user</li>
-    <li>elicit_admin</li>
+    <li>survey_user</li>
+    <li>survey_admin</li>
     <li>elicit_token *</li>
      * Designed to be used by automation systems for adding subjects.
     </ul>
@@ -66,8 +66,8 @@
       <thead>
         <tr>
           <th>Permission</th>
-          <th>elicit_user</th>
-          <th>elicit_admin</th>
+          <th>survey_user</th>
+          <th>survey_admin</th>
           <th>elicit_token</th>
         </tr>
       </thead>
@@ -251,7 +251,7 @@ After a survey definition is installed or updated (`/api/secured/survey/apply`, 
 
 Calls to Survey's `/api` paths, and report requests to a trusted origin, carry the deployment's service token as `Authorization: Bearer`. Set `SURVEY_SERVICE_TOKEN` (at least 32 characters; `openssl rand -hex 32`) to the same value on every ElicitSurvey service. Without it Admin starts but reports not ready (`service-token` check on `/q/health/ready`) and does not make those calls. A report address from a survey definition receives the token only when its origin is `SURVEY_URL`'s or is listed in `SURVEY_SERVICE_TRUSTED_ORIGINS` (comma-separated `scheme://host[:port]`, empty by default). Dev mode uses the development value the compose stack supplies.
 
-A subject is registered, opened for editing or changed only in a department the signed-in account's console user record is assigned to (NFR-021). A machine client of the registration API is not a user: it is entered on the Import Clients page (UC-032) under its principal name (for a Keycloak service account, `service-account-<client id>`) with the departments it registers into, and a principal with neither record registers in none. The registration API is for import clients only: its three endpoints accept the `elicit_importer` role and no other, no user holds that role by implication or by assignment, and a token that carries it without an active import client record, or beside `elicit_user` or `elicit_admin`, is answered 403 (UC-010 BR-034, BR-170). People register subjects on the Register page, whose CSV upload runs under their own role and departments. For a subject that already exists the API answers with the outcome, the external ID and the department only; the access code is returned for a subject the call created (UC-010 BR-164). The rule is applied on the server for the registration form, the CSV upload and the registration API (`/api/secured/add/subject`, `/add/subjects`, `/add/csv`): a single request for another department is answered 403, and a batch or CSV record for one is reported as not permitted while the other records proceed (UC-010 BR-137). The edit screen is addressed by the subject's record id, `/register/<id>`; no console address carries an access code (NFR-022).
+A subject is registered, opened for editing or changed only in a department the signed-in account's console user record is assigned to (NFR-021). A machine client of the registration API is not a user: it is entered on the Import Clients page (UC-032) under its principal name (for a Keycloak service account, `service-account-<client id>`) with the departments it registers into, and a principal with neither record registers in none. The registration API is for import clients only: its three endpoints accept the `survey_importer` role and no other, no user holds that role by implication or by assignment, and a token that carries it without an active import client record, or beside `survey_user` or `survey_admin`, is answered 403 (UC-010 BR-034, BR-170). People register subjects on the Register page, whose CSV upload runs under their own role and departments. For a subject that already exists the API answers with the outcome, the external ID and the department only; the access code is returned for a subject the call created (UC-010 BR-164). The rule is applied on the server for the registration form, the CSV upload and the registration API (`/api/secured/add/subject`, `/add/subjects`, `/add/csv`): a single request for another department is answered 403, and a batch or CSV record for one is reported as not permitted while the other records proceed (UC-010 BR-137). The edit screen is addressed by the subject's record id, `/register/<id>`; no console address carries an access code (NFR-022).
 
 The Participation page (`/participation`, UC-031) counts one survey's respondents in the user's departments and summarizes the questions the survey's author marked for the administrator report. Any count from 1 to one below `SURVEY_PARTICIPATION_SMALL_CELL` (`survey.participation.small-cell`, default `5`) is shown as "< k" on the page and in its CSV and PDF; `1` turns suppression off. A respondent in progress with no activity for `SURVEY_PARTICIPATION_STALLED_DAYS` days (`survey.participation.stalled-days`, default `14`) is counted as stalled. The page's charts are SVG drawn by Admin itself, with no charting dependency.
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

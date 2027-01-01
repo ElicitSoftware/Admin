@@ -66,7 +66,7 @@ class SubjectRulesRegistrationTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aMalformedEmail_when_oneSubjectIsPosted_then_itIsRefusedNamingTheEmailAndNothingIsCreated() {
         String xid = "RULES-" + token + "-1";
         long before = respondents();
@@ -82,7 +82,7 @@ class SubjectRulesRegistrationTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_noEmail_when_oneSubjectIsPosted_then_theEmailIsRequired() {
         String xid = "RULES-" + token + "-2";
 
@@ -97,7 +97,7 @@ class SubjectRulesRegistrationTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aBatchWithOneMalformedRecord_when_posted_then_onlyThatOneIsRefused() {
         String bad = "RULES-" + token + "-3";
         String good = "RULES-" + token + "-4";
@@ -116,7 +116,7 @@ class SubjectRulesRegistrationTest {
     }
 
     @Test
-    @TestSecurity(user = CLIENT, roles = {"elicit_importer"})
+    @TestSecurity(user = CLIENT, roles = {"survey_importer"})
     void given_aCsvWithAMalformedEmailAndAMalformedPhone_when_uploaded_then_thoseLinesAreRefusedAndTheOtherIsImported() {
         String badEmail = "RULES-" + token + "-5";
         String badPhone = "RULES-" + token + "-6";

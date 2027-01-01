@@ -177,7 +177,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 steps 2-3 / BR-110: an administrator with no department is blocked and offered the remedy. */
     @Test
-    @TestSecurity(user = "uc028.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "uc028.admin", roles = {"survey_admin"})
     void administratorWithoutADepartmentIsBlockedAndOfferedDepartments() {
         persistUserWithoutDepartment("uc028.admin");
         MainLayout layout = attachLayout();
@@ -198,7 +198,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 A1: a user with no department is told to ask an administrator and can only log out. */
     @Test
-    @TestSecurity(user = "uc028.user", roles = {"elicit_user"})
+    @TestSecurity(user = "uc028.user", roles = {"survey_user"})
     void userWithoutADepartmentIsBlockedWithLogoutOnly() {
         persistUserWithoutDepartment("uc028.user");
         MainLayout layout = attachLayout();
@@ -215,7 +215,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 BR-111: the Departments and Edit Department screens stay usable for an administrator. */
     @Test
-    @TestSecurity(user = "uc028.remedy", roles = {"elicit_admin"})
+    @TestSecurity(user = "uc028.remedy", roles = {"survey_admin"})
     void remedyScreensAreNeverBlockedForAnAdministrator() {
         persistUserWithoutDepartment("uc028.remedy");
         MainLayout layout = attachLayout();
@@ -235,7 +235,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 A2/step 6/BR-114: an assignment made elsewhere clears the dialog on the next navigation. */
     @Test
-    @TestSecurity(user = "uc028.assigned", roles = {"elicit_admin"})
+    @TestSecurity(user = "uc028.assigned", roles = {"survey_admin"})
     void dialogClearsOnTheNextNavigationOnceADepartmentIsAssigned() {
         persistUserWithoutDepartment("uc028.assigned");
         MainLayout layout = attachLayout();
@@ -255,7 +255,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 (ordinary case): a user with a department sees no dialog and no wrapper. */
     @Test
-    @TestSecurity(user = "uc028.fine", roles = {"elicit_user"})
+    @TestSecurity(user = "uc028.fine", roles = {"survey_user"})
     void userWithADepartmentIsNotBlocked() {
         seedSessionUser("uc028.fine", true);
         MainLayout layout = attachLayout();
@@ -269,7 +269,7 @@ class MissingDepartmentDialogTest extends QuarkusBrowserlessTest {
 
     /** UC-028 A4: a principal with no console record is left to UC-001's handling, not blocked. */
     @Test
-    @TestSecurity(user = "uc028.norecord", roles = {"elicit_user"})
+    @TestSecurity(user = "uc028.norecord", roles = {"survey_user"})
     void principalWithNoConsoleRecordIsNotBlocked() {
         seedSessionUser("uc028.norecord", false);
         VaadinSession.getCurrent().setAttribute("user", null);

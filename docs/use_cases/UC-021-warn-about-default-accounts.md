@@ -34,7 +34,7 @@
 
 ### A2: The signed-in user is not an administrator
 
-**Trigger:** The console user holds `elicit_user` only (step 4).
+**Trigger:** The console user holds `survey_user` only (step 4).
 **Flow:**
 
 1. The system shows no banner to that user; only administrators can act on it.

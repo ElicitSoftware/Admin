@@ -11,7 +11,7 @@
 
 -- Records which authored revision of a survey definition each import/update applied.
 --
--- The revision is the exporting system's timestamp at the moment the .elicit file was
+-- The revision is the exporting system's timestamp at the moment the .esurvey file was
 -- written, carried in the file's "# survey_revision:" header. It is the only identifier
 -- in the format that is comparable ACROSS deployments: version numbers on the Type 2
 -- structural tables are derived locally at each site (see SurveyDefinitionUpdateService),
@@ -26,7 +26,7 @@ ALTER TABLE survey.survey_log
     ADD COLUMN IF NOT EXISTS revision timestamp with time zone;
 
 COMMENT ON COLUMN survey.survey_log.revision IS
-    'Export timestamp of the .elicit file this row applied, from its "# survey_revision:" header; NULL if the file predates the header or failed before it was read.';
+    'Export timestamp of the .esurvey file this row applied, from its "# survey_revision:" header; NULL if the file predates the header or failed before it was read.';
 
 -- Supports "latest revision applied for this survey_key", the query that answers which
 -- revision a site is running. Partial: rows with no revision can never be the answer.

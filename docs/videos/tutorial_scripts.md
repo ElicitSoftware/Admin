@@ -22,13 +22,13 @@ administrator's manual (`docs/manual/elicit-admin-manual.tex`).
   never a token. A "subject" is a person you registered; a "respondent" is that person as the
   survey sees them. Say "department", "message template", "survey definition", and "apply" a
   definition.
-- **Said aloud:** `tools/narrate.py` respells what is written for the eye (`RESPELL`: ".elicit"
-  is said "dot elicit", "OIDC" is spelled out) and corrects what the voice misreads (`SAID`).
+- **Said aloud:** `tools/narrate.py` respells what is written for the eye (`RESPELL`: ".esurvey"
+  is said "dot e survey", "OIDC" is spelled out) and corrects what the voice misreads (`SAID`).
 
 ## What the series sets up
 
 The department **Riverside Clinic** (code `RIV`), one message template, the **Census Household
-Survey** (`fixtures/census-household-survey.elicit`, the umbrella's census sample exported from
+Survey** (`fixtures/census-household-survey.esurvey`, the umbrella's census sample exported from
 Author), the user `robin.patel`, the subject Dana Winters and the ten subjects of
 `fixtures/subjects.csv`. Before video 8, off camera, six of them finish the survey and two stop
 part-way (`tools/respondent.mjs`), so the later videos have every status to show.
@@ -89,11 +89,11 @@ the identity provider's sign-in page.
 ## 4. Install a survey
 
 **Length:** 0:53. **Start:** the state at the end of video 3, signed in, on Search Subjects.
-**Before recording:** `fixtures/census-household-survey.elicit`.
+**Before recording:** `fixtures/census-household-survey.esurvey`.
 
 | On screen | Narration |
 |---|---|
-| Pointer on the notice No survey is installed. | A survey is built in the Author tool and arrives here as a dot elicit file. Until one is installed, the console says so on every screen. |
+| Pointer on the notice No survey is installed. | A survey is built in the Author tool and arrives here as a dot e survey file. Until one is installed, the console says so on every screen. |
 | Click Admin, then Apply Survey Definition. | Open Admin, Apply Survey Definition. |
 | Click Upload and pick the file. | Choose Upload and select the file. You don't say whether it's a new survey or a revision: the file identifies itself. |
 | The result New Survey Installed. Pointer on its lines. | The result: installed as a new survey, with the records it brought. Reporting schema rebuilt means the reporting tables are ready too. Nothing needs restarting. |
@@ -114,7 +114,7 @@ the identity provider's sign-in page.
 | Click Add User. Type `robin.patel`, Robin, Patel. | Choose Add User. The username must match the person's account in the identity provider. That's what ties the two together. |
 | Pointer on Active. | Leave Active ticked. Clearing it later keeps the account, but stops it signing in. |
 | Choose Riverside Clinic under Departments. | Choose the departments the account may reach. |
-| Open Role. Pointer on `elicit_user`, then `elicit_admin`. Choose `elicit_user`. | And the role. A user does the day's work: searching, registering, and participation. An administrator reaches everything. Choose the highest role the person needs. |
+| Open Role. Pointer on `survey_user`, then `survey_admin`. Choose `survey_user`. | And the role. A user does the day's work: searching, registering, and participation. An administrator reaches everything. Choose the highest role the person needs. |
 | Click Save. Pointer on the note above the list. | Save. Where a site keeps roles in its identity provider, this screen assigns departments only. The note above the list says which case you are in. Next: registering subjects. |
 
 ---
@@ -224,7 +224,7 @@ Marcus Bell found.
 |---|---|
 | Pointer on the row of Marcus Bell, Finished. | A respondent can be moved from one ElicitSurvey site to another: a clinic sending its finished respondents to a study's main site, say. Both sites must have the same survey installed. |
 | Under Action, choose Export. Click Submit. | At the sending site, find the respondent, choose Export in their Action column, then Submit. |
-| Pointer on the respondent's access code. | The browser downloads a dot elicit file holding that one respondent: their answers, their subject record, their department's code, and their access code. |
+| Pointer on the respondent's access code. | The browser downloads a dot e survey file holding that one respondent: their answers, their subject record, their department's code, and their access code. |
 | Click Admin, then Import Respondent. Pointer on Upload. | At the receiving site, open Admin, Import Respondent, choose Upload, and select the file. |
 | Pointer on the page's text. | Three things must be true there, or the import is refused with the reason. The same survey is installed. A department with the same code exists. And the access code isn't already in use. |
 | Hold. | An imported respondent arrives as they left: finished stays finished. Next: exporting a definition. |

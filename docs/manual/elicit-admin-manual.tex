@@ -79,7 +79,7 @@ The console names eight things, and this manual uses those names and no others.
         address, and the message template sent to its subjects. Every
         console account is granted one or more departments, and sees only their subjects.
   \item A \term{user} is a console account. A \term{role} is what that account may do:
-        \val{elicit_admin} or \val{elicit_user}.
+        \val{survey_admin} or \val{survey_user}.
   \item A \term{subject} is a person you have registered — a name, an email address, a
         department. A \term{respondent} is that same person as the survey sees them: their
         progress, their answers, the moment they finished.
@@ -155,8 +155,8 @@ Two other screens can meet you after the identity provider has accepted you:
   \item[“there is no user named … in the application”] The identity provider knows your
         account, but the console has no user record for it, or the record is not active. An
         administrator adds or reactivates it on \ui{Users} (Chapter~\ref{sec:users}).
-  \item[\ui{Access Restricted}] Your account holds neither \val{elicit_user} nor
-        \val{elicit_admin}. Ask whoever administers the identity provider for the role.
+  \item[\ui{Access Restricted}] Your account holds neither \val{survey_user} nor
+        \val{survey_admin}. Ask whoever administers the identity provider for the role.
 \end{description}
 
 \elicitpart{Setting up the console}{The groundwork an administrator lays before anyone can be
@@ -273,15 +273,15 @@ the account sees; \ui{Role} decides what it may do with them.}
 \subsection{What each role reaches}
 
 \begin{itemize}
-  \item \val{elicit_admin} — the whole console: departments, users, message templates,
+  \item \val{survey_admin} — the whole console: departments, users, message templates,
         survey definitions, the System screens, and the export action of Chapter~\ref{sec:move}.
-  \item \val{elicit_user} — \ui{Search Subjects}, \ui{Register Subjects} and
+  \item \val{survey_user} — \ui{Search Subjects}, \ui{Register Subjects} and
         \ui{Participation}, for the departments the account holds, and this manual.
 \end{itemize}
 
-Choose the account's \emph{highest} role: \val{elicit_admin} implies \val{elicit_user}.
+Choose the account's \emph{highest} role: \val{survey_admin} implies \val{survey_user}.
 
-A third role, \val{elicit_importer}, is not a user's and is not offered here. It belongs to
+A third role, \val{survey_importer}, is not a user's and is not offered here. It belongs to
 the systems that feed subjects in through the registration API, which are entered on a page of
 their own (Section~\ref{sec:import-clients}), so that such a system is not also an account that
 can read subjects.
@@ -329,10 +329,10 @@ client's tokens carry; \ui{Departments} decides where it may register subjects.}
 The subjects it registered are kept.
 
 \begin{elicitnote}[What the record does and does not do]
-The client holds \val{elicit_importer} in the identity provider, and no other ElicitSurvey role;
+The client holds \val{survey_importer} in the identity provider, and no other ElicitSurvey role;
 this page says only into which departments it registers. The registration API refuses a client
 that has the role and no active record here, a client whose token also carries
-\val{elicit_admin} or \val{elicit_user}, and every caller without the role, users
+\val{survey_admin} or \val{survey_user}, and every caller without the role, users
 included: people register subjects on \ui{Register Subjects}. A name is a user or an import
 client, never both, so each of the two screens refuses a name the other holds, and an import
 client record gives no access to the console.
@@ -672,7 +672,7 @@ imported from it at the other. Both deployments must have the same survey instal
 \screenshot{16-respondent-export}{The \ui{Export} action. It is offered to administrators
 only, which is why a user does not see it on the same row.}
 
-The browser downloads a \file{.elicit} file holding that one respondent: their answers, their
+The browser downloads a \file{.esurvey} file holding that one respondent: their answers, their
 subject record, the code of the department they belong to, their access code, and whether they
 have finished. It does not hold the survey definition.
 
@@ -680,7 +680,7 @@ have finished. It does not hold the survey definition.
 
 \begin{enumerate}
   \item Open \ui{Admin} $>$ \ui{Import Respondent} on the receiving deployment.
-  \item Choose \ui{Upload} and select the \file{.elicit} file.
+  \item Choose \ui{Upload} and select the \file{.esurvey} file.
 \end{enumerate}
 
 \screenshot{17-respondent-import}{The import screen. One respondent file at a time; the
@@ -705,7 +705,7 @@ answers read as they answered them.
 \section{Installing and updating a survey}\adminonly
 \label{sec:install}
 
-A survey is built in the Author tool and arrives here as a \file{.elicit} definition file. The
+A survey is built in the Author tool and arrives here as a \file{.esurvey} definition file. The
 same file installs it on a deployment that has never seen it and updates one that has — you do
 not have to say which.
 
@@ -713,7 +713,7 @@ not have to say which.
 
 \begin{enumerate}
   \item Open \ui{Admin} $>$ \ui{Apply Survey Definition}.
-  \item Choose \ui{Upload} and select the \file{.elicit} file.
+  \item Choose \ui{Upload} and select the \file{.esurvey} file.
 \end{enumerate}
 
 \screenshot{18-apply-survey-definition}{The apply screen. The file identifies itself, so

@@ -64,7 +64,7 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
     private SurveyDefinitionApplyView view;
 
     @BeforeEach
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void setUp() {
         view = CDI.current().select(SurveyDefinitionApplyView.class).get();
         UI.getCurrent().add(view);
@@ -91,24 +91,24 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
         return find(Dialog.class).single();
     }
 
-    /** UC-018: the view is restricted to elicit_admin. */
+    /** UC-018: the view is restricted to survey_admin. */
     @Test
     void viewRequiresAdminRole() {
         RolesAllowed rolesAllowed = SurveyDefinitionApplyView.class.getAnnotation(RolesAllowed.class);
         assertNotNull(rolesAllowed, "SurveyDefinitionApplyView must declare @RolesAllowed");
-        assertArrayEquals(new String[]{"elicit_admin"}, rolesAllowed.value());
+        assertArrayEquals(new String[]{"survey_admin"}, rolesAllowed.value());
     }
 
-    /** UC-018: the view renders a header and an upload control accepting only .elicit files. */
+    /** UC-018: the view renders a header and an upload control accepting only .esurvey files. */
     @Test
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void viewRendersUploadControl() {
         assertTrue(find(H3.class, view).all().stream()
                 .anyMatch(h -> view.getTranslation("surveyDefinitionApplyView.title").equals(h.getText())));
 
         Upload upload = find(Upload.class, view).single();
         assertEquals("survey-apply-upload", upload.getId().orElse(null));
-        assertEquals(List.of(".elicit"), upload.getAcceptedFileExtensions());
+        assertEquals(List.of(".esurvey"), upload.getAcceptedFileExtensions());
         assertEquals(1, upload.getMaxFiles());
     }
 
@@ -118,14 +118,14 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void unknownKeyReportsAsNewSurveyInstalled() {
         Survey source = newSurveyWithStep("ApplyViewNew");
         String file = exportService.exportSurvey(source.id)
                 .replace(source.surveyKey.toString(), UUID.randomUUID().toString())
                 .replace("ApplyViewNew", "ApplyViewArrived");
 
-        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.elicit");
+        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.esurvey");
 
         assertEquals(view.getTranslation("surveyDefinitionApplyView.newSurveyInstalled"), openDialog().getHeaderTitle());
     }
@@ -136,12 +136,12 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void knownKeyReportsAsSurveyUpdated() {
         Survey survey = newSurveyWithStep("ApplyViewExisting");
         String file = exportService.exportSurvey(survey.id).replace("Step A", "Step A revised");
 
-        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "upd.elicit");
+        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "upd.esurvey");
 
         assertEquals(view.getTranslation("surveyDefinitionApplyView.surveyUpdated"), openDialog().getHeaderTitle());
     }
@@ -154,14 +154,14 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void failedReportingRebuildIsShownWithoutChangingTheOutcome() {
         Survey source = newSurveyWithStep("ApplyViewRebuild");
         String file = exportService.exportSurvey(source.id)
                 .replace(source.surveyKey.toString(), UUID.randomUUID().toString())
                 .replace("ApplyViewRebuild", "ApplyViewRebuildArrived");
 
-        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.elicit");
+        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.esurvey");
 
         Dialog dialog = openDialog();
         assertEquals("New Survey Installed", dialog.getHeaderTitle());
@@ -179,14 +179,14 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
      */
     @Test
     @TestTransaction
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void summaryLinesAreSeparateElements() {
         Survey source = newSurveyWithStep("ApplyViewLines");
         String file = exportService.exportSurvey(source.id)
                 .replace(source.surveyKey.toString(), UUID.randomUUID().toString())
                 .replace("ApplyViewLines", "ApplyViewLinesArrived");
 
-        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.elicit");
+        view.handleUpload(file.getBytes(StandardCharsets.UTF_8), "new.esurvey");
 
         Dialog dialog = openDialog();
         List<String> messages = messagesIn(dialog);
@@ -207,9 +207,9 @@ class SurveyDefinitionApplyViewTest extends QuarkusBrowserlessTest {
     /** UC-018 A3: a file that isn't a survey definition is reported, not applied. */
     @Test
     @TestTransaction
-    @TestSecurity(user = "apply.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "apply.admin", roles = {"survey_admin"})
     void nonDefinitionFileReportsFailure() {
-        view.handleUpload("not an elicit file".getBytes(StandardCharsets.UTF_8), "junk.elicit");
+        view.handleUpload("not an elicit file".getBytes(StandardCharsets.UTF_8), "junk.esurvey");
 
         assertEquals(view.getTranslation("surveyDefinitionApplyView.applyFailed"), openDialog().getHeaderTitle());
     }

@@ -63,7 +63,7 @@ class SurveyDefinitionApplyResourceUnitTest {
     private static MultipartBody body(InputStream file) {
         MultipartBody body = new MultipartBody();
         body.file = file;
-        body.fileName = "f.elicit";
+        body.fileName = "f.esurvey";
         return body;
     }
 
@@ -90,7 +90,7 @@ class SurveyDefinitionApplyResourceUnitTest {
         assertEquals(new SurveyDefinitionApplyResource.ApplyResponse(true, "UPDATE", "Applied", "detail", "rebuilt"),
                 entity(response));
         assertArrayEquals("abc".getBytes(StandardCharsets.UTF_8), (byte[]) applied.get(0));
-        assertEquals("f.elicit", applied.get(1));
+        assertEquals("f.esurvey", applied.get(1));
     }
 
     @Test

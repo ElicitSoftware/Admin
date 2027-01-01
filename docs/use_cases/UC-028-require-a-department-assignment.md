@@ -31,7 +31,7 @@
 
 ### A1: The signed-in user is not an administrator
 
-**Trigger:** The console user holds `elicit_user` only (step 2).
+**Trigger:** The console user holds `survey_user` only (step 2).
 **Flow:**
 
 1. The dialog explains that an administrator must assign them to a department. It offers

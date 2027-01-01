@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- The user is signed in to the console with the `elicit_user` or `elicit_admin` role (UC-001) and belongs to at least one department (UC-028).
+- The user is signed in to the console with the `survey_user` or `survey_admin` role (UC-001) and belongs to at least one department (UC-028).
 - At least one survey is installed (UC-014 or UC-018; UC-019 otherwise).
 
 ## Main Success Scenario

@@ -94,7 +94,7 @@ class SurveyDefinitionSiteServiceWarningTest {
                 .replace("SiteServiceImport", "SiteServiceImportArrived");
 
         SurveyDefinitionApplyService.ApplyResult result =
-                applyService.apply(file.getBytes(StandardCharsets.UTF_8), "site-services.elicit");
+                applyService.apply(file.getBytes(StandardCharsets.UTF_8), "site-services.esurvey");
 
         assertTrue(result.success(), () -> "apply failed: " + result.message());
         assertEquals(SurveyDefinitionApplyService.ApplyResult.Action.IMPORT, result.action());
@@ -111,7 +111,7 @@ class SurveyDefinitionSiteServiceWarningTest {
         String file = fileNamingServices(survey);
 
         SurveyDefinitionUpdateService.UpdateResult result = updateService.updateFromFile(
-                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "site-services.elicit", survey.id);
+                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "site-services.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update failed: " + result.getErrors());
         assertEquals(List.of(UNMAPPED), result.getWarnings());
@@ -130,7 +130,7 @@ class SurveyDefinitionSiteServiceWarningTest {
                 + "\nreports: 901|" + UUID.randomUUID() + "|Proband|d|{service:FHHS}/proband/report|1\n";
 
         SurveyDefinitionImportService.ImportResult result = importService.importFromFile(
-                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "malformed.elicit");
+                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "malformed.esurvey");
 
         assertTrue(result.isSuccess(), () -> "import failed: " + result.getErrors());
         assertEquals(List.of("The address {service:FHHS}/proband/report names a site service in a form that is not"
@@ -145,7 +145,7 @@ class SurveyDefinitionSiteServiceWarningTest {
                 + "\nreports: 901|" + UUID.randomUUID() + "|Summary|d|{service:mapped-test}/summary|1\n";
 
         SurveyDefinitionUpdateService.UpdateResult result = updateService.updateFromFile(
-                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "mapped.elicit", survey.id);
+                new ByteArrayInputStream(file.getBytes(StandardCharsets.UTF_8)), "mapped.esurvey", survey.id);
 
         assertTrue(result.isSuccess(), () -> "update failed: " + result.getErrors());
         assertEquals(List.of(), result.getWarnings());

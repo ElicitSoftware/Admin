@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- For manual send: the user is authenticated with the `elicit_user` or `elicit_admin` role and is viewing a subject (UC-002).
+- For manual send: the user is authenticated with the `survey_user` or `survey_admin` role and is viewing a subject (UC-002).
 - The subject has an email address, and the department has default message templates configured.
 - A mail server is configured and reachable.
 

@@ -173,7 +173,7 @@ A role granted to a user. Serves as the database fallback when the identity prov
 | Attribute | Description                     | Data Type | Length/Precision | Validation Rules                    |
 |-----------|---------------------------------|-----------|------------------|-------------------------------------|
 | userId    | User the role is granted to     | Long      |                  | Not Null, Foreign Key (users.id)    |
-| roleName  | Granted role name               | String    | 100              | Not Null, Check: one of `elicit_admin`, `elicit_user` |
+| roleName  | Granted role name               | String    | 100              | Not Null, Check: one of `survey_admin`, `survey_user` |
 
 *Primary key is the composite of userId and roleName.*
 

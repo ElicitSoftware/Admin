@@ -191,7 +191,7 @@ class SurveyDefinitionExportViewUnitTest extends PlainSmallViewTestSupport {
     void given_nameAndRevision_when_fileNamed_then_itIsSafeNameStampAndExtension() {
         OffsetDateTime revision = OffsetDateTime.of(2026, 3, 4, 5, 6, 7, 0, ZoneOffset.UTC);
 
-        assertEquals("Family_History_20260304-0506.elicit",
+        assertEquals("Family_History_20260304-0506.esurvey",
                 SurveyDefinitionExportView.fileNameFor("Family History", revision));
     }
 

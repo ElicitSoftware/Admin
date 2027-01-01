@@ -49,7 +49,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
     private ParticipationView view;
 
     @BeforeEach
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void setUp() {
         User user = new User();
         user.setId(1);
@@ -68,7 +68,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
 
     /** UC-031 steps 2 to 5: the filter and the four sections are drawn for the seeded survey. */
     @Test
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void pageRendersTheSectionsForAConsoleUser() {
         assertNotNull(view.surveyPicker.getValue(), "the first installed survey is chosen");
         List<String> headings = find(H4.class, view.results).all().stream().map(H4::getText).toList();
@@ -78,7 +78,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
 
     /** UC-031 BR-120: only "All departments", the user's own departments and the auto-registered are offered. */
     @Test
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void departmentFilterOffersOnlyTheUsersDepartments() {
         assertEquals(List.of("Participation Dept", "Auto-registered"), view.chosenDepartments().stream().map(d -> d.name).toList());
         assertEquals(List.of(1L, -2L), view.filter().departmentIds());
@@ -86,7 +86,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
 
     /** UC-031 BR-120: clearing the department filter falls back to all departments and recomputes. */
     @Test
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void clearingTheDepartmentsRecomputesForAll() {
         Department mine = view.chosenDepartments().get(0);
         view.departmentPicker.setValue(Set.of(mine));
@@ -99,7 +99,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
 
     /** UC-031 A3: a reversed range marks the field and recomputes nothing. */
     @Test
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void reversedRangeIsRefused() {
         Object before = view.shown;
         view.fromPicker.setValue(LocalDate.of(2026, 2, 1));
@@ -112,7 +112,7 @@ class ParticipationViewTest extends QuarkusBrowserlessTest {
 
     /** UC-031 BR-126: the CSV download is the figures on screen, UTF-8 with a byte order mark. */
     @Test
-    @TestSecurity(user = "participation.tester", roles = {"elicit_user"})
+    @TestSecurity(user = "participation.tester", roles = {"survey_user"})
     void csvDownloadCarriesTheFilterAndTheTables() throws IOException {
         DownloadResponse response = view.csvDownload();
         assertEquals("text/csv", response.getContentType());

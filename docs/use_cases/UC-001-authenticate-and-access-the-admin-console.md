@@ -64,7 +64,7 @@
 
 ### BR-001: Recognized application roles
 
-The application recognizes exactly three roles: `elicit_admin`, `elicit_user`, and `elicit_importer`. The first two are held by users of the console; `elicit_importer` is held by import clients only (UC-032), admits a machine client to the registration API (UC-010) and opens no console screen. Any other role carried by the identity provider is ignored when deciding whether database role fallback is needed.
+The application recognizes exactly three roles: `survey_admin`, `survey_user`, and `survey_importer`. The first two are held by users of the console; `survey_importer` is held by import clients only (UC-032), admits a machine client to the registration API (UC-010) and opens no console screen. Any other role carried by the identity provider is ignored when deciding whether database role fallback is needed.
 
 ### BR-002: OIDC is the primary authority for roles
 
@@ -76,7 +76,7 @@ Database role lookup returns roles only for a user whose account is marked activ
 
 ### BR-004: Public endpoints
 
-Logout, health checks, metrics, brand static resources, the diagnostic test endpoint, and PDF downloads are reachable without authentication; every other path requires an authenticated session. The roles endpoint is not public: it requires the `elicit_admin` role.
+Logout, health checks, metrics, brand static resources, the diagnostic test endpoint, and PDF downloads are reachable without authentication; every other path requires an authenticated session. The roles endpoint is not public: it requires the `survey_admin` role.
 
 ### BR-005: Database fallback is gated by authorization mode
 
@@ -84,7 +84,7 @@ The local role table is consulted only when `survey.authorization.mode=DATABASE`
 
 ### BR-006: Roles are cumulative
 
-Roles imply a hierarchy, independent of source: `elicit_admin` implies `elicit_user`; `elicit_user` and `elicit_importer` imply only themselves. No user role implies `elicit_importer`. This expansion applies uniformly to roles resolved from OIDC and from the database fallback. Only the raw (unexpanded) role is ever stored in Keycloak or in the local role table; the expanded set exists only at resolution time.
+Roles imply a hierarchy, independent of source: `survey_admin` implies `survey_user`; `survey_user` and `survey_importer` imply only themselves. No user role implies `survey_importer`. This expansion applies uniformly to roles resolved from OIDC and from the database fallback. Only the raw (unexpanded) role is ever stored in Keycloak or in the local role table; the expanded set exists only at resolution time.
 
 ### BR-171: An import client has no console account
 

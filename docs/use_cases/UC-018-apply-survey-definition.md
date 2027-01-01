@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator presents a valid bearer token and holds the `elicit_admin` role (UC-001).
+- The administrator presents a valid bearer token and holds the `survey_admin` role (UC-001).
 - The file is a survey definition produced by UC-013 and carries a stable survey key.
 
 ## Main Success Scenario

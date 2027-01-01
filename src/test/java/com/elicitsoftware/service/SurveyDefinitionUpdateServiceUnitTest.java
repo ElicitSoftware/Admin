@@ -991,12 +991,12 @@ class SurveyDefinitionUpdateServiceUnitTest {
         OffsetDateTime revision = OffsetDateTime.parse("2026-05-06T07:08:09Z");
         Map<String, SurveyDefinitionUpdateService.TableUpdateCounts> counts =
                 Map.of("steps", new SurveyDefinitionUpdateService.TableUpdateCounts(1, 2, 3, 4));
-        call("logAttempt", target(), "f.elicit", true, List.of(), counts, revision);
-        call("logAttempt", target(), "f.elicit", false, List.of("a", "b"), null, revision);
+        call("logAttempt", target(), "f.esurvey", true, List.of(), counts, revision);
+        call("logAttempt", target(), "f.esurvey", false, List.of("a", "b"), null, revision);
 
-        assertEquals(List.of("SUCCESS", 7L, UUID.fromString(SURVEY_KEY), "UPDATE", "f.elicit", String.valueOf(counts), revision),
+        assertEquals(List.of("SUCCESS", 7L, UUID.fromString(SURVEY_KEY), "UPDATE", "f.esurvey", String.valueOf(counts), revision),
                 Arrays.asList(log.get(0)));
-        assertEquals(List.of("FAILURE", 7L, UUID.fromString(SURVEY_KEY), "UPDATE", "f.elicit", "a; b", revision),
+        assertEquals(List.of("FAILURE", 7L, UUID.fromString(SURVEY_KEY), "UPDATE", "f.esurvey", "a; b", revision),
                 Arrays.asList(log.get(1)));
     }
 

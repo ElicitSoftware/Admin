@@ -77,7 +77,7 @@ class DisplayedStringsSweepTest extends QuarkusBrowserlessTest {
     }
 
     @Test
-    @TestSecurity(user = "sweep.admin", roles = {"elicit_admin", "elicit_user"})
+    @TestSecurity(user = "sweep.admin", roles = {"survey_admin", "survey_user"})
     void adminRoutes_haveNoUntranslatedText() {
         seedUser("sweep.admin");
         UI.getCurrent().setLocale(ElicitI18NProvider.PSEUDO_LOCALE);

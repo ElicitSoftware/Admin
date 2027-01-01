@@ -55,7 +55,7 @@ class MissingManualTest {
 
     /** UC-029 A1: a reader who reaches the path anyway is told there is nothing to open. */
     @Test
-    @TestSecurity(user = "manual.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "manual.admin", roles = {"survey_admin"})
     void theEndpointAnswersNotFound() {
         given().when().get("/api/manual").then().statusCode(404);
     }

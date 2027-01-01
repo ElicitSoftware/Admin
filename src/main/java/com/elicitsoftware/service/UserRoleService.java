@@ -56,7 +56,7 @@ public class UserRoleService {
      */
     @Transactional
     public void setRole(long userId, String roleName) {
-        // UC-016 BR-054: elicit_importer is recognized, but it is an import client's, not a user's.
+        // UC-016 BR-054: survey_importer is recognized, but it is an import client's, not a user's.
         if (!ElicitRoles.USER_ROLES.contains(roleName)) {
             throw new IllegalArgumentException("Not a role a user can hold: " + roleName);
         }

@@ -73,7 +73,7 @@ class UiSessionLoginTest extends QuarkusBrowserlessTest {
 
     /** UC-001: an inactive user matching the principal is treated as not found. */
     @Test
-    @TestSecurity(user = "uisessionlogin.inactive", roles = {"elicit_user"})
+    @TestSecurity(user = "uisessionlogin.inactive", roles = {"survey_user"})
     void inactiveUserIsTreatedAsNotFound() {
         QuarkusTransaction.requiringNew().run(() -> {
             User user = new User();
@@ -98,7 +98,7 @@ class UiSessionLoginTest extends QuarkusBrowserlessTest {
      * matches one has no session user, even with a console role and an active user record.
      */
     @Test
-    @TestSecurity(user = "uisessionlogin.machine", roles = {"elicit_admin"})
+    @TestSecurity(user = "uisessionlogin.machine", roles = {"survey_admin"})
     void principalMatchingAnImportClientHasNoSessionUser() {
         QuarkusTransaction.requiringNew().run(() -> {
             User user = new User();
@@ -123,7 +123,7 @@ class UiSessionLoginTest extends QuarkusBrowserlessTest {
 
     /** UC-028 BR-114: refresh() re-reads the record, so a department assigned after sign-in is seen. */
     @Test
-    @TestSecurity(user = "uisessionlogin.refresh", roles = {"elicit_admin"})
+    @TestSecurity(user = "uisessionlogin.refresh", roles = {"survey_admin"})
     void refreshRereadsTheUserFromTheDatabase() {
         QuarkusTransaction.requiringNew().run(() -> {
             User user = new User();
@@ -157,7 +157,7 @@ class UiSessionLoginTest extends QuarkusBrowserlessTest {
 
     /** UC-028 BR-114: refresh() applies the same rule as sign-in, so a deactivated record becomes null. */
     @Test
-    @TestSecurity(user = "uisessionlogin.gone", roles = {"elicit_user"})
+    @TestSecurity(user = "uisessionlogin.gone", roles = {"survey_user"})
     void refreshStoresNullWhenTheRecordIsDeactivated() {
         QuarkusTransaction.requiringNew().run(() -> {
             User user = new User();

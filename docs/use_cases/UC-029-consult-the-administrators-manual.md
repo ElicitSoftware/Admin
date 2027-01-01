@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- The reader is signed in with the `elicit_admin` or the `elicit_user` role.
+- The reader is signed in with the `survey_admin` or the `survey_user` role.
 - The running application was built from an image that carries the manual.
 
 ## Main Success Scenario
@@ -56,7 +56,7 @@
 
 ### A4: The reader holds no console role
 
-**Trigger:** The signed-in reader holds neither `elicit_admin` nor `elicit_user` (step 1)  
+**Trigger:** The signed-in reader holds neither `survey_admin` nor `survey_user` (step 1)  
 **Flow:**
 
 1. The system refuses access to the manual as it refuses the console's views.
@@ -64,7 +64,7 @@
 
 ### A5: The reader holds only the user role
 
-**Trigger:** A reader signed in with `elicit_user` reaches a chapter describing an administrator-only procedure (step 6)  
+**Trigger:** A reader signed in with `survey_user` reaches a chapter describing an administrator-only procedure (step 6)  
 **Flow:**
 
 1. The manual names the role the procedure requires and directs the reader to ask an administrator.
@@ -121,7 +121,7 @@ The manual is typeset in the ElicitSurvey default brand — its logo, colors and
 
 ### BR-006: One manual serves both roles
 
-The manual is offered to `elicit_admin` and `elicit_user` alike. Rather than publishing two documents, it marks every administrator-only procedure where it appears, so that a user reading it is told what their role does not reach instead of finding a screen missing (A5).
+The manual is offered to `survey_admin` and `survey_user` alike. Rather than publishing two documents, it marks every administrator-only procedure where it appears, so that a user reading it is told what their role does not reach instead of finding a screen missing (A5).
 
 ### BR-007: The manual stops at the console's edge
 

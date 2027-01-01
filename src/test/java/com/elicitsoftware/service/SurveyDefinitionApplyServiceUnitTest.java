@@ -41,7 +41,7 @@ class SurveyDefinitionApplyServiceUnitTest {
     }
 
     private SurveyDefinitionApplyService.ApplyResult apply(String content) {
-        return service.apply(content.getBytes(StandardCharsets.UTF_8), "f.elicit");
+        return service.apply(content.getBytes(StandardCharsets.UTF_8), "f.esurvey");
     }
 
     private static void assertRejected(SurveyDefinitionApplyService.ApplyResult result, String message) {

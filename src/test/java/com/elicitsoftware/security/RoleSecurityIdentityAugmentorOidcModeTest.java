@@ -30,13 +30,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
  * applied, so this class boots against the default profile).
  *
  * <p>Traceability: UC-001 BR-005. The seeded {@code admin} user (V0.0.3) has an
- * {@code elicit_admin} row in {@code survey.user_roles} (V0.0.11), but with no OIDC-supplied
+ * {@code survey_admin} row in {@code survey.user_roles} (V0.0.11), but with no OIDC-supplied
  * role and OIDC mode active, no database consultation should occur and no role should be
  * granted.</p>
  *
  * <p><strong>2026-09 audit finding #6:</strong> this test previously exercised the augmentor
  * indirectly through the (formerly public) {@code GET /api/secured/roles} diagnostic endpoint.
- * That endpoint was first restricted to {@code elicit_admin} and has since been removed; the
+ * That endpoint was first restricted to {@code survey_admin} and has since been removed; the
  * OIDC diagnostics view (UC-009) shows the same identity to an administrator. The augmentor is
  * invoked directly here instead - a cleaner test that doesn't couple identity
  * augmentation to an unrelated REST resource's authorization policy.</p>
@@ -63,8 +63,8 @@ class RoleSecurityIdentityAugmentorOidcModeTest {
         SecurityIdentity augmented = augmentor.augment(noRoleIdentity, SYNC_CONTEXT)
                 .await().indefinitely();
 
-        assertFalse(augmented.getRoles().contains("elicit_admin"));
-        assertFalse(augmented.getRoles().contains("elicit_user"));
-        assertFalse(augmented.getRoles().contains("elicit_importer"));
+        assertFalse(augmented.getRoles().contains("survey_admin"));
+        assertFalse(augmented.getRoles().contains("survey_user"));
+        assertFalse(augmented.getRoles().contains("survey_importer"));
     }
 }

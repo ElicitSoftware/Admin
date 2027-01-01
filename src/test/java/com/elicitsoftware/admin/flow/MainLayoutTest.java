@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Traceability: UC-001 (Authenticate and Access the Admin Console). {@code MainLayout} builds
  * a different drawer depending on whether a user is present in the Vaadin session and whether
- * they hold {@code elicit_admin}: authenticated users get "Search Subjects"/"Register Subjects"
+ * they hold {@code survey_admin}: authenticated users get "Search Subjects"/"Register Subjects"
  * (plus an Admin section for admins), while an absent session falls back to a Logout-only
  * drawer. The view is obtained through CDI so its {@code @PostConstruct} runs, after seeding the
  * session the same way {@code SearchViewTest} does (bypassing {@code UiSessionLogin}'s own DB
@@ -58,7 +58,7 @@ class MainLayoutTest extends QuarkusBrowserlessTest {
 
     /** UC-001: an authenticated admin sees the Admin section (Departments/Message Templates/Users). */
     @Test
-    @TestSecurity(user = "mainlayout.admin", roles = {"elicit_admin"})
+    @TestSecurity(user = "mainlayout.admin", roles = {"survey_admin"})
     void adminSeesAdminSection() {
         User user = new User();
         user.setId(1);
@@ -89,7 +89,7 @@ class MainLayoutTest extends QuarkusBrowserlessTest {
 
     /** UC-001: an authenticated non-admin does not see the Admin section. */
     @Test
-    @TestSecurity(user = "mainlayout.user", roles = {"elicit_user"})
+    @TestSecurity(user = "mainlayout.user", roles = {"survey_user"})
     void nonAdminDoesNotSeeAdminSection() {
         User user = new User();
         user.setId(2);
@@ -131,7 +131,7 @@ class MainLayoutTest extends QuarkusBrowserlessTest {
 
     /** afterNavigation() (registered via onAttach) runs without error. */
     @Test
-    @TestSecurity(user = "mainlayout.scroll", roles = {"elicit_user"})
+    @TestSecurity(user = "mainlayout.scroll", roles = {"survey_user"})
     void afterNavigationDoesNotThrow() {
         User user = new User();
         user.setId(3);

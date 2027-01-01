@@ -10,7 +10,7 @@
 
 ## Preconditions
 
-- The administrator is authenticated and holds the `elicit_admin` role (UC-001).
+- The administrator is authenticated and holds the `survey_admin` role (UC-001).
 
 ## Main Success Scenario
 
